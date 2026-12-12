@@ -65,14 +65,13 @@ fixed-height block), and `Scrollbar` puts the same bar beside a `LazyColumn` or 
 ## Using the library
 
 Each module is its own artifact, `org.boxtheta:ui-<module>`, so an application takes only what it uses. Releases
-will be published to Maven Central once the library is stable; until then, build it from source:
-`./gradlew publishToMavenLocal` installs every module in the local Maven repository (`~/.m2/repository`), and
-`./gradlew publishAllPublicationsToCheckRepository` writes the same files to `build/publish-check`, a Maven
-repository directory that a build can also point at.
+are published to Maven Central, from 0.1.0 on. Compose's own dependencies also need Google's Maven repository. To use
+a build of your own instead, `./gradlew publishToMavenLocal` installs every module in the local Maven repository
+(`~/.m2/repository`), and `./gradlew publishAllPublicationsToCheckRepository` writes the same files to
+`build/publish-check`, a Maven repository directory that a build can also point at.
 
 ```kotlin
 repositories {
-    mavenLocal() // until the library is on Maven Central
     mavenCentral()
     google()
     // Only for ui-terminal (JediTerm):
@@ -80,9 +79,9 @@ repositories {
 }
 
 dependencies {
-    implementation("org.boxtheta:ui-components:0.1.0-alpha.7") // brings ui-theme
-    implementation("org.boxtheta:ui-terminal:0.1.0-alpha.7")   // optional
-    implementation("org.boxtheta:ui-editors:0.1.0-alpha.7")    // optional: HexEditor, TableEditor
+    implementation("org.boxtheta:ui-components:0.1.0") // brings ui-theme
+    implementation("org.boxtheta:ui-terminal:0.1.0")   // optional
+    implementation("org.boxtheta:ui-editors:0.1.0")    // optional: HexEditor, TableEditor
 }
 ```
 

@@ -13,7 +13,7 @@ plugins {
 
 group = "org.boxtheta"
 // Raised for every publish: the registry does not let a published version be replaced.
-version = "0.1.0-alpha.7"
+version = "0.1.0"
 
 kotlin {
     jvmToolchain(BtVersions.JDK)
