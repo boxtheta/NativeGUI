@@ -1,0 +1,19 @@
+<!-- @dsCard group="Actions" height=400 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Menu — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<div id="sub" class="bt-stack" style="padding-top:150px;align-items:start"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(B.Menu,{label:'Export',open:true,items:[{id:'pdf',label:'Datasheet (PDF)',shortcut:'⌘E'},{id:'csv',label:'Utilization (CSV)'},{id:'vcd',label:'Waveform (VCD)',disabled:true},{separator:true},{id:'del',label:'Delete run',danger:true}]}));
+  // A submenu, opened from the keyboard: Enter on its row.
+  function Open() {
+    React.useEffect(function () { var row = document.querySelector('#sub [aria-haspopup=menu][role=menuitem]'); if (row) row.click(); }, []);
+    return h(B.Menu,{label:'View',open:true,items:[{id:'theme',label:'Theme',items:[{id:'light',label:'Light'},{id:'dark',label:'Dark'},{separator:true},{id:'system',label:'Follow the system'}]},{id:'density',label:'Row density',items:[{id:'compact',label:'Compact'},{id:'comfortable',label:'Comfortable'}]},{separator:true},{id:'status',label:'Status bar',shortcut:'⇧⌘B'}]});
+  }
+  ReactDOM.createRoot(document.getElementById('sub')).render(h(Open));
+</script>
+</body>
+</html>

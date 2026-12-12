@@ -1,0 +1,12 @@
+<!-- @dsCard group="Content" height=210 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>EmptyState — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(B.EmptyState,{title:'No regression runs yet',action:h(B.Button,{variant:'primary'},'Start a run')},'Runs appear here once the nightly job has finished, or when you start one.'));
+</script>
+</body>
+</html>

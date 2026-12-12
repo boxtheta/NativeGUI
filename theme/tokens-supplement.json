@@ -1,0 +1,44 @@
+{
+  "note": "What tokens.json cannot express, states wrongly or lacks. Read by build-logic GenerateTokensTask next to tokens.json; every entry is reported as a build warning. Remove an entry once tokens.json carries it.",
+  "textStyles": {
+    "label": {
+      "uppercase": true,
+      "reason": "design-system README: `label` is always UPPERCASE with its 0.08em tracking (tracking is a token, the case is not)"
+    },
+    "data": {
+      "fontFeatureSettings": "tnum",
+      "reason": "design-system README: `data` always uses tabular-nums"
+    },
+    "data-lg": {
+      "fontFeatureSettings": "tnum",
+      "reason": "bundle.css .bt-readout-value and the reference harness set tabular-nums on data-lg"
+    }
+  },
+  "colors": {},
+  "fontFiles": [
+    {
+      "declared": "fonts/JetBrainsMono-wght].ttf",
+      "dir": "design-system-fonts",
+      "file": "JetBrainsMono[wght].ttf",
+      "reason": "the tokens.json path is malformed (\"-wght]\" for \"[wght]\")"
+    },
+    {
+      "declared": "fonts/JetBrainsMono-Italic-wght].ttf",
+      "dir": "design-system-fonts",
+      "file": "JetBrainsMono-Italic[wght].ttf",
+      "reason": "the tokens.json path is malformed (\"-wght]\" for \"[wght]\")"
+    },
+    {
+      "declared": "fonts/PublicSans-Variable.woff2",
+      "dir": "fonts-override",
+      "file": "PublicSans-Variable.ttf",
+      "reason": "WOFF2 is replaced by a TTF conversion so no platform needs WOFF2 support in Skia"
+    },
+    {
+      "declared": "fonts/PublicSans-Variable-Italic.woff2",
+      "dir": "fonts-override",
+      "file": "PublicSans-Variable-Italic.ttf",
+      "reason": "WOFF2 is replaced by a TTF conversion so no platform needs WOFF2 support in Skia"
+    }
+  ]
+}

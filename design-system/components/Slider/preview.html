@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=180 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Slider — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(B.Slider,{label:'Backlight',defaultValue:60,unit:'%'}),h(B.Slider,{label:'Sample rate',defaultValue:48,min:8,max:96,step:8,unit:'kHz',hint:'Steps of 8 kHz'})));
+</script>
+</body>
+</html>

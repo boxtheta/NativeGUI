@@ -1,0 +1,12 @@
+<!-- @dsCard group="Actions" height=64 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Link — preview</title></head>
+<body>
+<div id="root" class="bt-row"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('p',{className:'body',style:{margin:0}},'Read the ',h(B.Link,{href:'#'},'register map'),' or the ',h(B.Link,{href:'#',external:true},'AMBA AXI4-Stream specification'),'. ',h(B.Link,{href:'#',quiet:true},'Changelog')));
+</script>
+</body>
+</html>

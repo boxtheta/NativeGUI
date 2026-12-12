@@ -1,0 +1,12 @@
+<!-- @dsCard group="Navigation" height=460 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Sidebar — preview</title></head>
+<body>
+<div id="root" style="display:flex;min-height:440px;background:var(--surface-sunken)"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(B.Sidebar,{label:'dma_core',header:h('div',{style:{display:'grid',gap:'2px'}},h('span',{style:{fontWeight:600,fontSize:'15px',color:'var(--ink)'}},'dma_core'),h('span',{style:{fontSize:'12px',color:'var(--ink-faint)'}},'Stream DMA engine · rev C')),sections:[{id:'core',title:'Core',items:[{href:'#',label:'Overview'},{href:'#',label:'Ports',count:14,current:true},{href:'#',label:'Registers',count:9},{href:'#',label:'Timing'}]},{id:'verification',title:'Verification',collapsible:true,items:[{href:'#',label:'Regressions',count:3},{href:'#',label:'Coverage'}]},{id:'releases',title:'Releases',collapsible:true,defaultOpen:false,items:[{href:'#',label:'Revision C'},{href:'#',label:'Revision B'}]}],footer:h(B.StatusPill,{state:'caution'},'In review')}));
+</script>
+</body>
+</html>

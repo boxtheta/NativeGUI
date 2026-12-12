@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=120 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>SegmentedControl — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'bt-row'},h(B.SegmentedControl,{label:'Radix',options:['Dec','Hex','Bin'],defaultValue:'Hex'}),h(B.SegmentedControl,{label:'Theme',size:'sm',options:[{value:'light',label:'Light'},{value:'dark',label:'Dark'},{value:'auto',label:'Auto',disabled:true}]})));
+</script>
+</body>
+</html>

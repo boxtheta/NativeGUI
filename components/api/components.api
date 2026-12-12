@@ -1,0 +1,1855 @@
+public final class org/boxtheta/ui/components/AccordionItem {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function2;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function2;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getContent ()Lkotlin/jvm/functions/Function2;
+	public final fun getDefaultOpen ()Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getInteractionSource ()Landroidx/compose/foundation/interaction/MutableInteractionSource;
+	public final fun getTitle ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class org/boxtheta/ui/components/AccordionKt {
+	public static final fun Accordion (Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/util/Set;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/AlertKt {
+	public static final fun Alert (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/Tone;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun Alert (Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/Tone;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/BadgeKt {
+	public static final fun Badge (Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/BadgeTone;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun Badge (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/BadgeTone;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/BadgeTone : java/lang/Enum {
+	public static final field Neutral Lorg/boxtheta/ui/components/BadgeTone;
+	public static final field Signal Lorg/boxtheta/ui/components/BadgeTone;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/BadgeTone;
+	public static fun values ()[Lorg/boxtheta/ui/components/BadgeTone;
+}
+
+public final class org/boxtheta/ui/components/BracketKt {
+	public static final fun Bracket (Landroidx/compose/ui/Modifier;Ljava/lang/String;ZLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/BreadcrumbItem {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/foundation/interaction/MutableInteractionSource;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/foundation/interaction/MutableInteractionSource;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lkotlin/jvm/functions/Function0;
+	public final fun component4 ()Landroidx/compose/foundation/interaction/MutableInteractionSource;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/foundation/interaction/MutableInteractionSource;)Lorg/boxtheta/ui/components/BreadcrumbItem;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/BreadcrumbItem;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/foundation/interaction/MutableInteractionSource;ILjava/lang/Object;)Lorg/boxtheta/ui/components/BreadcrumbItem;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHref ()Ljava/lang/String;
+	public final fun getInteractionSource ()Landroidx/compose/foundation/interaction/MutableInteractionSource;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/BreadcrumbsKt {
+	public static final fun Breadcrumbs (Ljava/util/List;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/BtWidthClass : java/lang/Enum {
+	public static final field Compact Lorg/boxtheta/ui/components/BtWidthClass;
+	public static final field Companion Lorg/boxtheta/ui/components/BtWidthClass$Companion;
+	public static final field Expanded Lorg/boxtheta/ui/components/BtWidthClass;
+	public static final field Medium Lorg/boxtheta/ui/components/BtWidthClass;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/BtWidthClass;
+	public static fun values ()[Lorg/boxtheta/ui/components/BtWidthClass;
+}
+
+public final class org/boxtheta/ui/components/BtWidthClass$Companion {
+	public final fun of-0680j_4 (F)Lorg/boxtheta/ui/components/BtWidthClass;
+}
+
+public final class org/boxtheta/ui/components/BtWidthClassSpec {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/components/BtWidthClassSpec;
+	public final fun getExpandedMin-D9Ej5fM ()F
+	public final fun getMediumMin-D9Ej5fM ()F
+}
+
+public final class org/boxtheta/ui/components/BtWindowDecoration : java/lang/Enum {
+	public static final field Auto Lorg/boxtheta/ui/components/BtWindowDecoration;
+	public static final field Custom Lorg/boxtheta/ui/components/BtWindowDecoration;
+	public static final field Native Lorg/boxtheta/ui/components/BtWindowDecoration;
+	public static final field None Lorg/boxtheta/ui/components/BtWindowDecoration;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun resolve (Z)Lorg/boxtheta/ui/components/BtWindowDecoration;
+	public static synthetic fun resolve$default (Lorg/boxtheta/ui/components/BtWindowDecoration;ZILjava/lang/Object;)Lorg/boxtheta/ui/components/BtWindowDecoration;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/BtWindowDecoration;
+	public static fun values ()[Lorg/boxtheta/ui/components/BtWindowDecoration;
+}
+
+public final class org/boxtheta/ui/components/ButtonKt {
+	public static final fun Button (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/ButtonVariant;Lorg/boxtheta/ui/components/ButtonSize;ZZLjava/lang/String;Landroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/runtime/Composer;II)V
+	public static final fun Button (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/ButtonVariant;Lorg/boxtheta/ui/components/ButtonSize;ZZLjava/lang/String;Landroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/ButtonSize : java/lang/Enum {
+	public static final field Lg Lorg/boxtheta/ui/components/ButtonSize;
+	public static final field Md Lorg/boxtheta/ui/components/ButtonSize;
+	public static final field Sm Lorg/boxtheta/ui/components/ButtonSize;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/ButtonSize;
+	public static fun values ()[Lorg/boxtheta/ui/components/ButtonSize;
+}
+
+public final class org/boxtheta/ui/components/ButtonVariant : java/lang/Enum {
+	public static final field Danger Lorg/boxtheta/ui/components/ButtonVariant;
+	public static final field Ghost Lorg/boxtheta/ui/components/ButtonVariant;
+	public static final field Primary Lorg/boxtheta/ui/components/ButtonVariant;
+	public static final field Secondary Lorg/boxtheta/ui/components/ButtonVariant;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/ButtonVariant;
+	public static fun values ()[Lorg/boxtheta/ui/components/ButtonVariant;
+}
+
+public final class org/boxtheta/ui/components/CardKt {
+	public static final fun Card (Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun Card (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/CheckboxKt {
+	public static final fun Checkbox (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/Boolean;Lkotlin/jvm/functions/Function1;ZZLjava/lang/String;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/runtime/Composer;II)V
+	public static final fun CheckboxMark (ZLandroidx/compose/ui/Modifier;ZZLandroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/CodeBlockKt {
+	public static final fun CodeBlock (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/ComboboxKt {
+	public static final fun Combobox-A819N5k (Ljava/lang/String;Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/Boolean;Lkotlin/jvm/functions/Function1;Landroidx/compose/foundation/interaction/MutableInteractionSource;FLandroidx/compose/runtime/Composer;III)V
+	public static final fun ComboboxOfStrings (Ljava/lang/String;Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/Boolean;Lkotlin/jvm/functions/Function1;Landroidx/compose/foundation/interaction/MutableInteractionSource;FLandroidx/compose/runtime/Composer;III)V
+}
+
+public final class org/boxtheta/ui/components/ContextMenuKt {
+	public static final fun ContextMenu--jowfBo (Ljava/util/List;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Landroidx/compose/ui/unit/DpOffset;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ContextMenu-T60SxPE (Ljava/util/List;Landroidx/compose/ui/unit/DpOffset;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/DataTableColumn {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ZZZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function4;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ZZZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function4;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getMono ()Z
+	public final fun getNumeric ()Z
+	public final fun getRender ()Lkotlin/jvm/functions/Function4;
+	public final fun getSortValue ()Lkotlin/jvm/functions/Function1;
+	public final fun getSortable ()Z
+	public final fun getText ()Lkotlin/jvm/functions/Function1;
+	public final fun getValue ()Lkotlin/jvm/functions/Function1;
+}
+
+public final class org/boxtheta/ui/components/DataTableKt {
+	public static final fun DataTable (Ljava/util/List;Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ljava/lang/Object;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lorg/boxtheta/ui/components/DataTableSort;Lorg/boxtheta/ui/components/DataTableSort;Lkotlin/jvm/functions/Function1;ZLandroidx/compose/foundation/lazy/LazyListState;ZLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;ZLkotlin/jvm/functions/Function1;Lorg/boxtheta/ui/components/DataTableScroller;ZLjava/util/Map;Ljava/util/Map;Lkotlin/jvm/functions/Function1;Lorg/boxtheta/ui/components/DataTableSelectionMode;Ljava/util/Set;Lkotlin/jvm/functions/Function1;ZLandroidx/compose/runtime/Composer;IIII)V
+	public static final fun DataTableCellText-cf5BqRc (Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/ui/text/font/FontWeight;Landroidx/compose/runtime/Composer;II)V
+	public static final fun getLocalDataTableRowStyle ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun rememberDataTableScroller (Landroidx/compose/runtime/Composer;I)Lorg/boxtheta/ui/components/DataTableScroller;
+}
+
+public final class org/boxtheta/ui/components/DataTableRowInk : java/lang/Enum {
+	public static final field Default Lorg/boxtheta/ui/components/DataTableRowInk;
+	public static final field Faint Lorg/boxtheta/ui/components/DataTableRowInk;
+	public static final field Muted Lorg/boxtheta/ui/components/DataTableRowInk;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/DataTableRowInk;
+	public static fun values ()[Lorg/boxtheta/ui/components/DataTableRowInk;
+}
+
+public final class org/boxtheta/ui/components/DataTableRowStyle {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lorg/boxtheta/ui/components/DataTableRowInk;ZLorg/boxtheta/ui/components/DataTableRowTone;Ljava/lang/String;)V
+	public synthetic fun <init> (Lorg/boxtheta/ui/components/DataTableRowInk;ZLorg/boxtheta/ui/components/DataTableRowTone;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/boxtheta/ui/components/DataTableRowInk;
+	public final fun component2 ()Z
+	public final fun component3 ()Lorg/boxtheta/ui/components/DataTableRowTone;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Lorg/boxtheta/ui/components/DataTableRowInk;ZLorg/boxtheta/ui/components/DataTableRowTone;Ljava/lang/String;)Lorg/boxtheta/ui/components/DataTableRowStyle;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/DataTableRowStyle;Lorg/boxtheta/ui/components/DataTableRowInk;ZLorg/boxtheta/ui/components/DataTableRowTone;Ljava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/components/DataTableRowStyle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInk ()Lorg/boxtheta/ui/components/DataTableRowInk;
+	public final fun getStateDescription ()Ljava/lang/String;
+	public final fun getStrikethrough ()Z
+	public final fun getTone ()Lorg/boxtheta/ui/components/DataTableRowTone;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/DataTableRowTone : java/lang/Enum {
+	public static final field Fault Lorg/boxtheta/ui/components/DataTableRowTone;
+	public static final field None Lorg/boxtheta/ui/components/DataTableRowTone;
+	public static final field Ok Lorg/boxtheta/ui/components/DataTableRowTone;
+	public static final field Signal Lorg/boxtheta/ui/components/DataTableRowTone;
+	public static final field Warn Lorg/boxtheta/ui/components/DataTableRowTone;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/DataTableRowTone;
+	public static fun values ()[Lorg/boxtheta/ui/components/DataTableRowTone;
+}
+
+public final class org/boxtheta/ui/components/DataTableScroller {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun scrollToRow (Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class org/boxtheta/ui/components/DataTableSelectionMode : java/lang/Enum {
+	public static final field Multiple Lorg/boxtheta/ui/components/DataTableSelectionMode;
+	public static final field Single Lorg/boxtheta/ui/components/DataTableSelectionMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/DataTableSelectionMode;
+	public static fun values ()[Lorg/boxtheta/ui/components/DataTableSelectionMode;
+}
+
+public final class org/boxtheta/ui/components/DataTableSort {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lorg/boxtheta/ui/components/SortDirection;)V
+	public synthetic fun <init> (Ljava/lang/String;Lorg/boxtheta/ui/components/SortDirection;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lorg/boxtheta/ui/components/SortDirection;
+	public final fun copy (Ljava/lang/String;Lorg/boxtheta/ui/components/SortDirection;)Lorg/boxtheta/ui/components/DataTableSort;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/DataTableSort;Ljava/lang/String;Lorg/boxtheta/ui/components/SortDirection;ILjava/lang/Object;)Lorg/boxtheta/ui/components/DataTableSort;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDir ()Lorg/boxtheta/ui/components/SortDirection;
+	public final fun getKey ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/DescriptionItem {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lorg/boxtheta/ui/components/DescriptionItem;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/DescriptionItem;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/components/DescriptionItem;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getMono ()Z
+	public final fun getTerm ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/DescriptionListKt {
+	public static final fun DescriptionList (Ljava/util/List;Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/DescriptionListLayout;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/DescriptionListLayout : java/lang/Enum {
+	public static final field Rows Lorg/boxtheta/ui/components/DescriptionListLayout;
+	public static final field Stacked Lorg/boxtheta/ui/components/DescriptionListLayout;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/DescriptionListLayout;
+	public static fun values ()[Lorg/boxtheta/ui/components/DescriptionListLayout;
+}
+
+public final class org/boxtheta/ui/components/DialogKt {
+	public static final fun Dialog-f8-ukHw (Ljava/lang/String;Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function0;ZLandroidx/compose/ui/focus/FocusRequester;Lkotlin/jvm/functions/Function2;FLandroidx/compose/ui/focus/FocusRequester;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/DividerKt {
+	public static final fun Divider (Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun Divider (Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/DividerOrientation;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun getSeparatorOrientation ()Landroidx/compose/ui/semantics/SemanticsPropertyKey;
+	public static final fun separator (Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;Lorg/boxtheta/ui/components/DividerOrientation;)V
+	public static synthetic fun separator$default (Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;Lorg/boxtheta/ui/components/DividerOrientation;ILjava/lang/Object;)V
+}
+
+public final class org/boxtheta/ui/components/DividerOrientation : java/lang/Enum {
+	public static final field Horizontal Lorg/boxtheta/ui/components/DividerOrientation;
+	public static final field Vertical Lorg/boxtheta/ui/components/DividerOrientation;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/DividerOrientation;
+	public static fun values ()[Lorg/boxtheta/ui/components/DividerOrientation;
+}
+
+public final class org/boxtheta/ui/components/DrawerKt {
+	public static final fun Drawer (Ljava/lang/String;Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function0;Lorg/boxtheta/ui/components/DrawerSide;ZLandroidx/compose/ui/focus/FocusRequester;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/focus/FocusRequester;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/DrawerSide : java/lang/Enum {
+	public static final field Left Lorg/boxtheta/ui/components/DrawerSide;
+	public static final field Right Lorg/boxtheta/ui/components/DrawerSide;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/DrawerSide;
+	public static fun values ()[Lorg/boxtheta/ui/components/DrawerSide;
+}
+
+public final class org/boxtheta/ui/components/EmptyStateKt {
+	public static final fun EmptyState (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun EmptyState (Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/FieldRowKt {
+	public static final fun FieldRow-uFdPcIQ (Landroidx/compose/ui/Modifier;FLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
+public abstract interface class org/boxtheta/ui/components/FieldRowScope {
+	public fun weight (Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;
+	public static synthetic fun weight$default (Lorg/boxtheta/ui/components/FieldRowScope;Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class org/boxtheta/ui/components/FieldRowScope$DefaultImpls {
+	public static fun weight (Lorg/boxtheta/ui/components/FieldRowScope;Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;
+	public static synthetic fun weight$default (Lorg/boxtheta/ui/components/FieldRowScope;Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class org/boxtheta/ui/components/FieldsetKt {
+	public static final fun Fieldset (Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;ZZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun getLocalBtFieldsetEnabled ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class org/boxtheta/ui/components/GaugeKt {
+	public static final fun Gauge (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/Double;DDLjava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/components/GaugeSweep;Lorg/boxtheta/ui/components/GaugeSize;Ljava/util/List;Lorg/boxtheta/ui/components/Status;Ljava/lang/Double;IZLjava/lang/String;Ljava/lang/String;ZZZLjava/lang/String;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class org/boxtheta/ui/components/GaugeSize : java/lang/Enum {
+	public static final field Lg Lorg/boxtheta/ui/components/GaugeSize;
+	public static final field Md Lorg/boxtheta/ui/components/GaugeSize;
+	public static final field Sm Lorg/boxtheta/ui/components/GaugeSize;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/GaugeSize;
+	public static fun values ()[Lorg/boxtheta/ui/components/GaugeSize;
+}
+
+public final class org/boxtheta/ui/components/GaugeSweep : java/lang/Enum {
+	public static final field Full Lorg/boxtheta/ui/components/GaugeSweep;
+	public static final field Half Lorg/boxtheta/ui/components/GaugeSweep;
+	public final fun getDegrees ()I
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/GaugeSweep;
+	public static fun values ()[Lorg/boxtheta/ui/components/GaugeSweep;
+}
+
+public final class org/boxtheta/ui/components/GaugeZone {
+	public static final field $stable I
+	public fun <init> (DDLorg/boxtheta/ui/components/Status;)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()Lorg/boxtheta/ui/components/Status;
+	public final fun copy (DDLorg/boxtheta/ui/components/Status;)Lorg/boxtheta/ui/components/GaugeZone;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/GaugeZone;DDLorg/boxtheta/ui/components/Status;ILjava/lang/Object;)Lorg/boxtheta/ui/components/GaugeZone;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFrom ()D
+	public final fun getState ()Lorg/boxtheta/ui/components/Status;
+	public final fun getTo ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/IconButtonKt {
+	public static final fun IconButton (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/ButtonVariant;Lorg/boxtheta/ui/components/ButtonSize;ZZLjava/lang/String;Landroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/KbdKt {
+	public static final fun Kbd (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun Kbd (Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun Kbd (Ljava/util/List;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public abstract interface class org/boxtheta/ui/components/KeyboardAction {
+}
+
+public final class org/boxtheta/ui/components/KeyboardAction$Backspace : org/boxtheta/ui/components/KeyboardAction {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/components/KeyboardAction$Backspace;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/KeyboardAction$Clear : org/boxtheta/ui/components/KeyboardAction {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/components/KeyboardAction$Clear;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/KeyboardAction$Enter : org/boxtheta/ui/components/KeyboardAction {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/components/KeyboardAction$Enter;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/KeyboardAction$Insert : org/boxtheta/ui/components/KeyboardAction {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lorg/boxtheta/ui/components/KeyboardAction$Insert;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/KeyboardAction$Insert;Ljava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/components/KeyboardAction$Insert;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/KeyboardAction$MoveCaret : org/boxtheta/ui/components/KeyboardAction {
+	public static final field $stable I
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lorg/boxtheta/ui/components/KeyboardAction$MoveCaret;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/KeyboardAction$MoveCaret;IILjava/lang/Object;)Lorg/boxtheta/ui/components/KeyboardAction$MoveCaret;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDelta ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/KeyboardAction$ToggleMask : org/boxtheta/ui/components/KeyboardAction {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/components/KeyboardAction$ToggleMask;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/KeyboardKey {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lorg/boxtheta/ui/components/KeyboardKeyKind;FLjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Lorg/boxtheta/ui/components/KeyboardKeyKind;FLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lorg/boxtheta/ui/components/KeyboardKeyKind;
+	public final fun component3 ()F
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lorg/boxtheta/ui/components/KeyboardKeyKind;FLjava/lang/String;)Lorg/boxtheta/ui/components/KeyboardKey;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/KeyboardKey;Ljava/lang/String;Lorg/boxtheta/ui/components/KeyboardKeyKind;FLjava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/components/KeyboardKey;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKind ()Lorg/boxtheta/ui/components/KeyboardKeyKind;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getWeight ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class org/boxtheta/ui/components/KeyboardKeyKind {
+}
+
+public final class org/boxtheta/ui/components/KeyboardKeyKind$Backspace : org/boxtheta/ui/components/KeyboardKeyKind {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/components/KeyboardKeyKind$Backspace;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/KeyboardKeyKind$CaretLeft : org/boxtheta/ui/components/KeyboardKeyKind {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/components/KeyboardKeyKind$CaretLeft;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/KeyboardKeyKind$CaretRight : org/boxtheta/ui/components/KeyboardKeyKind {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/components/KeyboardKeyKind$CaretRight;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/KeyboardKeyKind$Clear : org/boxtheta/ui/components/KeyboardKeyKind {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/components/KeyboardKeyKind$Clear;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/KeyboardKeyKind$Enter : org/boxtheta/ui/components/KeyboardKeyKind {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/components/KeyboardKeyKind$Enter;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/KeyboardKeyKind$Layer : org/boxtheta/ui/components/KeyboardKeyKind {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lorg/boxtheta/ui/components/KeyboardKeyKind$Layer;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/KeyboardKeyKind$Layer;Ljava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/components/KeyboardKeyKind$Layer;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLayer ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/KeyboardKeyKind$Shift : org/boxtheta/ui/components/KeyboardKeyKind {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/components/KeyboardKeyKind$Shift;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/KeyboardKeyKind$Text : org/boxtheta/ui/components/KeyboardKeyKind {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lorg/boxtheta/ui/components/KeyboardKeyKind$Text;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/KeyboardKeyKind$Text;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/components/KeyboardKeyKind$Text;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOutput ()Ljava/lang/String;
+	public final fun getShiftedOutput ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/KeyboardKeyKind$ToggleMask : org/boxtheta/ui/components/KeyboardKeyKind {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lorg/boxtheta/ui/components/KeyboardKeyKind$ToggleMask;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/KeyboardKeyKind$ToggleMask;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/components/KeyboardKeyKind$ToggleMask;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUnmaskedLabel ()Ljava/lang/String;
+	public final fun getUnmaskedName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/KeyboardLayer {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lorg/boxtheta/ui/components/KeyboardLayer;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/KeyboardLayer;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lorg/boxtheta/ui/components/KeyboardLayer;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getRows ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/KeyboardLayout {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lorg/boxtheta/ui/components/KeyboardLayout;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/KeyboardLayout;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lorg/boxtheta/ui/components/KeyboardLayout;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLayers ()Ljava/util/List;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun layer (Ljava/lang/String;)Lorg/boxtheta/ui/components/KeyboardLayer;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/KeyboardLayouts {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/components/KeyboardLayouts;
+	public static final field LETTERS Ljava/lang/String;
+	public static final field SYMBOLS Ljava/lang/String;
+	public final fun getInteger ()Lorg/boxtheta/ui/components/KeyboardLayout;
+	public final fun getNumeric ()Lorg/boxtheta/ui/components/KeyboardLayout;
+	public final fun getQwerty ()Lorg/boxtheta/ui/components/KeyboardLayout;
+	public final fun getQwertz ()Lorg/boxtheta/ui/components/KeyboardLayout;
+}
+
+public final class org/boxtheta/ui/components/KeyboardState {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lorg/boxtheta/ui/components/ShiftState;)V
+	public synthetic fun <init> (Ljava/lang/String;Lorg/boxtheta/ui/components/ShiftState;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getLayer ()Ljava/lang/String;
+	public final fun getShift ()Lorg/boxtheta/ui/components/ShiftState;
+	public final fun press (Lorg/boxtheta/ui/components/KeyboardKey;Ljava/lang/Long;)Lorg/boxtheta/ui/components/KeyboardAction;
+	public static synthetic fun press$default (Lorg/boxtheta/ui/components/KeyboardState;Lorg/boxtheta/ui/components/KeyboardKey;Ljava/lang/Long;ILjava/lang/Object;)Lorg/boxtheta/ui/components/KeyboardAction;
+	public final fun setLayer (Ljava/lang/String;)V
+	public final fun setShift (Lorg/boxtheta/ui/components/ShiftState;)V
+}
+
+public final class org/boxtheta/ui/components/LinkKt {
+	public static final fun Link (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;ZZLandroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun Link (Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;ZZLandroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/LoaderKt {
+	public static final fun Loader (Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/LoaderSize;Lorg/boxtheta/ui/components/LoaderVariant;Ljava/lang/String;ZZZLandroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/LoaderSize : java/lang/Enum {
+	public static final field Lg Lorg/boxtheta/ui/components/LoaderSize;
+	public static final field Md Lorg/boxtheta/ui/components/LoaderSize;
+	public static final field Xl Lorg/boxtheta/ui/components/LoaderSize;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/LoaderSize;
+	public static fun values ()[Lorg/boxtheta/ui/components/LoaderSize;
+}
+
+public final class org/boxtheta/ui/components/LoaderVariant : java/lang/Enum {
+	public static final field Plain Lorg/boxtheta/ui/components/LoaderVariant;
+	public static final field Tile Lorg/boxtheta/ui/components/LoaderVariant;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/LoaderVariant;
+	public static fun values ()[Lorg/boxtheta/ui/components/LoaderVariant;
+}
+
+public abstract interface class org/boxtheta/ui/components/MenuBarItem {
+}
+
+public final class org/boxtheta/ui/components/MenuBarItem$Action : org/boxtheta/ui/components/MenuBarItem {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lorg/boxtheta/ui/components/MenuShortcut;Ljava/lang/Character;ZZ)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lorg/boxtheta/ui/components/MenuShortcut;Ljava/lang/Character;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lkotlin/jvm/functions/Function0;
+	public final fun component3 ()Lorg/boxtheta/ui/components/MenuShortcut;
+	public final fun component4 ()Ljava/lang/Character;
+	public final fun component5 ()Z
+	public final fun component6 ()Z
+	public final fun copy (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lorg/boxtheta/ui/components/MenuShortcut;Ljava/lang/Character;ZZ)Lorg/boxtheta/ui/components/MenuBarItem$Action;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/MenuBarItem$Action;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lorg/boxtheta/ui/components/MenuShortcut;Ljava/lang/Character;ZZILjava/lang/Object;)Lorg/boxtheta/ui/components/MenuBarItem$Action;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDanger ()Z
+	public final fun getEnabled ()Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getMnemonic ()Ljava/lang/Character;
+	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
+	public final fun getShortcut ()Lorg/boxtheta/ui/components/MenuShortcut;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/MenuBarItem$Radio : org/boxtheta/ui/components/MenuBarItem {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Lorg/boxtheta/ui/components/MenuShortcut;Ljava/lang/Character;Z)V
+	public synthetic fun <init> (Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Lorg/boxtheta/ui/components/MenuShortcut;Ljava/lang/Character;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun component3 ()Lkotlin/jvm/functions/Function0;
+	public final fun component4 ()Lorg/boxtheta/ui/components/MenuShortcut;
+	public final fun component5 ()Ljava/lang/Character;
+	public final fun component6 ()Z
+	public final fun copy (Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Lorg/boxtheta/ui/components/MenuShortcut;Ljava/lang/Character;Z)Lorg/boxtheta/ui/components/MenuBarItem$Radio;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/MenuBarItem$Radio;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Lorg/boxtheta/ui/components/MenuShortcut;Ljava/lang/Character;ZILjava/lang/Object;)Lorg/boxtheta/ui/components/MenuBarItem$Radio;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getMnemonic ()Ljava/lang/Character;
+	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
+	public final fun getSelected ()Z
+	public final fun getShortcut ()Lorg/boxtheta/ui/components/MenuShortcut;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/MenuBarItem$Separator : org/boxtheta/ui/components/MenuBarItem {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/components/MenuBarItem$Separator;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/MenuBarItem$Submenu : org/boxtheta/ui/components/MenuBarItem {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/Character;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/Character;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/Character;
+	public final fun component4 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/lang/Character;Z)Lorg/boxtheta/ui/components/MenuBarItem$Submenu;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/MenuBarItem$Submenu;Ljava/lang/String;Ljava/util/List;Ljava/lang/Character;ZILjava/lang/Object;)Lorg/boxtheta/ui/components/MenuBarItem$Submenu;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public final fun getItems ()Ljava/util/List;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getMnemonic ()Ljava/lang/Character;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/MenuBarItem$Toggle : org/boxtheta/ui/components/MenuBarItem {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Lorg/boxtheta/ui/components/MenuShortcut;Ljava/lang/Character;Z)V
+	public synthetic fun <init> (Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Lorg/boxtheta/ui/components/MenuShortcut;Ljava/lang/Character;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun component3 ()Lkotlin/jvm/functions/Function1;
+	public final fun component4 ()Lorg/boxtheta/ui/components/MenuShortcut;
+	public final fun component5 ()Ljava/lang/Character;
+	public final fun component6 ()Z
+	public final fun copy (Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Lorg/boxtheta/ui/components/MenuShortcut;Ljava/lang/Character;Z)Lorg/boxtheta/ui/components/MenuBarItem$Toggle;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/MenuBarItem$Toggle;Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Lorg/boxtheta/ui/components/MenuShortcut;Ljava/lang/Character;ZILjava/lang/Object;)Lorg/boxtheta/ui/components/MenuBarItem$Toggle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecked ()Z
+	public final fun getEnabled ()Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getMnemonic ()Ljava/lang/Character;
+	public final fun getOnCheckedChange ()Lkotlin/jvm/functions/Function1;
+	public final fun getShortcut ()Lorg/boxtheta/ui/components/MenuShortcut;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/MenuBarKt {
+	public static final fun MenuBar (Ljava/util/List;Lorg/boxtheta/ui/components/MenuBarState;Landroidx/compose/ui/Modifier;ZZLandroidx/compose/runtime/Composer;II)V
+	public static final fun MenuBarStrip (Ljava/util/List;Lorg/boxtheta/ui/components/MenuBarState;Landroidx/compose/ui/Modifier;ZZLandroidx/compose/runtime/Composer;II)V
+	public static final fun NativeMenuBar (Landroidx/compose/ui/window/FrameWindowScope;Ljava/util/List;Landroidx/compose/runtime/Composer;I)V
+	public static final fun menuBarKeys (Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/MenuBarState;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
+	public static final fun rememberMenuBarState (Landroidx/compose/runtime/Composer;I)Lorg/boxtheta/ui/components/MenuBarState;
+}
+
+public final class org/boxtheta/ui/components/MenuBarMenu {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/Character;Ljava/util/List;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Character;Ljava/util/List;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/Character;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/Character;Ljava/util/List;Z)Lorg/boxtheta/ui/components/MenuBarMenu;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/MenuBarMenu;Ljava/lang/String;Ljava/lang/Character;Ljava/util/List;ZILjava/lang/Object;)Lorg/boxtheta/ui/components/MenuBarMenu;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public final fun getItems ()Ljava/util/List;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getMnemonic ()Ljava/lang/Character;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/MenuBarSpec {
+	public static final field $stable I
+	public static final field COLLAPSED_LABEL Ljava/lang/String;
+	public static final field INSTANCE Lorg/boxtheta/ui/components/MenuBarSpec;
+}
+
+public final class org/boxtheta/ui/components/MenuBarState {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun close ()V
+	public final fun fireShortcut-ZmokQxo (Ljava/lang/Object;)Z
+	public final fun focusBar (I)V
+	public static synthetic fun focusBar$default (Lorg/boxtheta/ui/components/MenuBarState;IILjava/lang/Object;)V
+	public final fun getActivePath ()Ljava/util/List;
+	public final fun getHighlightedMenu ()I
+	public final fun getMnemonicsShown ()Z
+	public final fun getOpenMenu ()I
+	public final fun highlight (II)V
+	public final fun isAltDown ()Z
+	public final fun isCollapsed ()Z
+	public final fun isKeyboardActive ()Z
+	public final fun onKeyEvent-ZmokQxo (Ljava/lang/Object;)Z
+	public final fun open (IZ)V
+	public static synthetic fun open$default (Lorg/boxtheta/ui/components/MenuBarState;IZILjava/lang/Object;)V
+}
+
+public abstract interface class org/boxtheta/ui/components/MenuItem {
+}
+
+public final class org/boxtheta/ui/components/MenuItem$Action : org/boxtheta/ui/components/MenuItem {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()Lkotlin/jvm/functions/Function0;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLkotlin/jvm/functions/Function0;)Lorg/boxtheta/ui/components/MenuItem$Action;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/MenuItem$Action;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lorg/boxtheta/ui/components/MenuItem$Action;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDanger ()Z
+	public final fun getEnabled ()Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getOnSelect ()Lkotlin/jvm/functions/Function0;
+	public final fun getShortcut ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/MenuItem$Separator : org/boxtheta/ui/components/MenuItem {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/components/MenuItem$Separator;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/MenuItem$Submenu : org/boxtheta/ui/components/MenuItem {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Z)Lorg/boxtheta/ui/components/MenuItem$Submenu;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/MenuItem$Submenu;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ZILjava/lang/Object;)Lorg/boxtheta/ui/components/MenuItem$Submenu;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getItems ()Ljava/util/List;
+	public final fun getLabel ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/MenuKt {
+	public static final fun Menu (Ljava/lang/String;Ljava/util/List;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Ljava/lang/Boolean;Lkotlin/jvm/functions/Function1;Lorg/boxtheta/ui/components/primitives/OverlayAlign;Lorg/boxtheta/ui/components/ButtonVariant;Lorg/boxtheta/ui/components/ButtonSize;Landroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/MenuShortcut {
+	public static final field $stable I
+	public synthetic fun <init> (JZZZZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JZZZZZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-EK5gGoQ ()J
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()Z
+	public final fun copy-SfgetU0 (JZZZZZ)Lorg/boxtheta/ui/components/MenuShortcut;
+	public static synthetic fun copy-SfgetU0$default (Lorg/boxtheta/ui/components/MenuShortcut;JZZZZZILjava/lang/Object;)Lorg/boxtheta/ui/components/MenuShortcut;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlt ()Z
+	public final fun getCtrl ()Z
+	public final fun getKey-EK5gGoQ ()J
+	public final fun getMeta ()Z
+	public final fun getPrimary ()Z
+	public final fun getShift ()Z
+	public fun hashCode ()I
+	public final fun label (Z)Ljava/lang/String;
+	public static synthetic fun label$default (Lorg/boxtheta/ui/components/MenuShortcut;ZILjava/lang/Object;)Ljava/lang/String;
+	public final fun matches-YhN2O0w (Ljava/lang/Object;Z)Z
+	public static synthetic fun matches-YhN2O0w$default (Lorg/boxtheta/ui/components/MenuShortcut;Ljava/lang/Object;ZILjava/lang/Object;)Z
+	public final fun toKeyShortcut (Z)Landroidx/compose/ui/input/key/KeyShortcut;
+	public static synthetic fun toKeyShortcut$default (Lorg/boxtheta/ui/components/MenuShortcut;ZILjava/lang/Object;)Landroidx/compose/ui/input/key/KeyShortcut;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/NumberFieldKt {
+	public static final fun NumberField-J_wp3Mo (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/Double;Lkotlin/jvm/functions/Function1;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;DLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZLandroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/foundation/interaction/MutableInteractionSource;FLandroidx/compose/runtime/Composer;III)V
+}
+
+public final class org/boxtheta/ui/components/NumericEntryOptions {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Integer;Ljava/lang/String;ZLjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Integer;Ljava/lang/String;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Double;
+	public final fun component2 ()Ljava/lang/Double;
+	public final fun component3 ()Ljava/lang/Double;
+	public final fun component4 ()Ljava/lang/Integer;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Z
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Integer;Ljava/lang/String;ZLjava/lang/String;)Lorg/boxtheta/ui/components/NumericEntryOptions;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/NumericEntryOptions;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Integer;Ljava/lang/String;ZLjava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/components/NumericEntryOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDecimals ()Ljava/lang/Integer;
+	public final fun getMax ()Ljava/lang/Double;
+	public final fun getMin ()Ljava/lang/Double;
+	public final fun getPrompt ()Ljava/lang/String;
+	public final fun getRequired ()Z
+	public final fun getStep ()Ljava/lang/Double;
+	public final fun getUnit ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class org/boxtheta/ui/components/OnScreenKeyboard {
+	public abstract fun open (Lorg/boxtheta/ui/components/OnScreenKeyboardRequest;)V
+}
+
+public final class org/boxtheta/ui/components/OnScreenKeyboardKeysKt {
+	public static final fun NumericKeypad (Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/KeyboardLayout;ZLorg/boxtheta/ui/components/KeyboardState;Landroidx/compose/runtime/Composer;II)V
+	public static final fun TextKeyboard (Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/KeyboardLayout;ZLorg/boxtheta/ui/components/KeyboardState;Ljava/lang/Boolean;Landroidx/compose/runtime/Composer;II)V
+	public static final fun rememberKeyboardState (Lorg/boxtheta/ui/components/KeyboardLayout;Ljava/lang/String;Lorg/boxtheta/ui/components/ShiftState;Landroidx/compose/runtime/Composer;II)Lorg/boxtheta/ui/components/KeyboardState;
+}
+
+public final class org/boxtheta/ui/components/OnScreenKeyboardKt {
+	public static final fun applyKeyboardAction (Landroidx/compose/ui/text/input/TextFieldValue;Lorg/boxtheta/ui/components/KeyboardAction;Ljava/lang/Integer;)Landroidx/compose/ui/text/input/TextFieldValue;
+	public static synthetic fun applyKeyboardAction$default (Landroidx/compose/ui/text/input/TextFieldValue;Lorg/boxtheta/ui/components/KeyboardAction;Ljava/lang/Integer;ILjava/lang/Object;)Landroidx/compose/ui/text/input/TextFieldValue;
+}
+
+public final class org/boxtheta/ui/components/OnScreenKeyboardPanelKt {
+	public static final fun NumericKeypadPanel (Ljava/lang/Double;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lorg/boxtheta/ui/components/NumericEntryOptions;Lorg/boxtheta/ui/components/KeyboardLayout;ZZLorg/boxtheta/ui/components/KeyboardState;Landroidx/compose/runtime/Composer;II)V
+	public static final fun TextKeyboardPanel (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lorg/boxtheta/ui/components/TextEntryOptions;Lorg/boxtheta/ui/components/KeyboardLayout;ZZLorg/boxtheta/ui/components/KeyboardState;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/OnScreenKeyboardPanelSpec {
+	public static final field $stable I
+	public static final field CANCEL Ljava/lang/String;
+	public static final field INSTANCE Lorg/boxtheta/ui/components/OnScreenKeyboardPanelSpec;
+	public static final field NUMERIC_PROMPT Ljava/lang/String;
+	public static final field TEXT_PROMPT Ljava/lang/String;
+	public static final field USE_TEXT Ljava/lang/String;
+	public static final field USE_VALUE Ljava/lang/String;
+	public final fun getMultiLineHeight-D9Ej5fM ()F
+	public final fun getNumericWidth-D9Ej5fM ()F
+	public final fun getTextWidth-D9Ej5fM ()F
+}
+
+public abstract interface class org/boxtheta/ui/components/OnScreenKeyboardRequest {
+	public abstract fun getTitle ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/OnScreenKeyboardRequest$Numeric : org/boxtheta/ui/components/OnScreenKeyboardRequest {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/Double;Lorg/boxtheta/ui/components/NumericEntryOptions;Lkotlin/jvm/functions/Function1;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/Double;
+	public final fun component3 ()Lorg/boxtheta/ui/components/NumericEntryOptions;
+	public final fun component4 ()Lkotlin/jvm/functions/Function1;
+	public final fun copy (Ljava/lang/String;Ljava/lang/Double;Lorg/boxtheta/ui/components/NumericEntryOptions;Lkotlin/jvm/functions/Function1;)Lorg/boxtheta/ui/components/OnScreenKeyboardRequest$Numeric;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/OnScreenKeyboardRequest$Numeric;Ljava/lang/String;Ljava/lang/Double;Lorg/boxtheta/ui/components/NumericEntryOptions;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lorg/boxtheta/ui/components/OnScreenKeyboardRequest$Numeric;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOnConfirm ()Lkotlin/jvm/functions/Function1;
+	public final fun getOptions ()Lorg/boxtheta/ui/components/NumericEntryOptions;
+	public fun getTitle ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/Double;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/OnScreenKeyboardRequest$Text : org/boxtheta/ui/components/OnScreenKeyboardRequest {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/components/TextEntryOptions;Lkotlin/jvm/functions/Function1;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lorg/boxtheta/ui/components/TextEntryOptions;
+	public final fun component4 ()Lkotlin/jvm/functions/Function1;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/components/TextEntryOptions;Lkotlin/jvm/functions/Function1;)Lorg/boxtheta/ui/components/OnScreenKeyboardRequest$Text;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/OnScreenKeyboardRequest$Text;Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/components/TextEntryOptions;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lorg/boxtheta/ui/components/OnScreenKeyboardRequest$Text;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOnConfirm ()Lkotlin/jvm/functions/Function1;
+	public final fun getOptions ()Lorg/boxtheta/ui/components/TextEntryOptions;
+	public fun getTitle ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/OnScreenKeyboardSpec {
+	public static final field $stable I
+	public static final field DOUBLE_TAP_MS J
+	public static final field INSTANCE Lorg/boxtheta/ui/components/OnScreenKeyboardSpec;
+	public static final field LONG_PRESS_MS J
+	public static final field REPEAT_DELAY_MS J
+	public static final field REPEAT_INTERVAL_MS J
+	public static final field REVEAL_LAST_CHARACTER_MS J
+	public static final field SHIFT_LOCKED Ljava/lang/String;
+	public static final field SHIFT_ON Ljava/lang/String;
+	public final fun getKeyBottomBorder-D9Ej5fM ()F
+	public final fun getKeyHeight-D9Ej5fM ()F
+	public final fun getMinKeyWidth-D9Ej5fM ()F
+	public final fun getNumericKeyHeight-D9Ej5fM ()F
+}
+
+public final class org/boxtheta/ui/components/OnScreenKeyboardWhileOpen : java/lang/Enum {
+	public static final field Ignore Lorg/boxtheta/ui/components/OnScreenKeyboardWhileOpen;
+	public static final field Replace Lorg/boxtheta/ui/components/OnScreenKeyboardWhileOpen;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/OnScreenKeyboardWhileOpen;
+	public static fun values ()[Lorg/boxtheta/ui/components/OnScreenKeyboardWhileOpen;
+}
+
+public final class org/boxtheta/ui/components/OnScreenKeyboardWindowKt {
+	public static final fun NumericKeypadWindow (ZLjava/lang/String;Ljava/lang/Double;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lorg/boxtheta/ui/components/NumericEntryOptions;Lorg/boxtheta/ui/components/KeyboardLayout;ZLandroidx/compose/runtime/Composer;II)V
+	public static final fun OnScreenKeyboardProvider (ZLorg/boxtheta/ui/components/KeyboardLayout;Lorg/boxtheta/ui/components/KeyboardLayout;ZLorg/boxtheta/ui/components/OnScreenKeyboardWhileOpen;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun TextKeyboardWindow (ZLjava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lorg/boxtheta/ui/components/TextEntryOptions;Lorg/boxtheta/ui/components/KeyboardLayout;ZLandroidx/compose/runtime/Composer;II)V
+	public static final fun getLocalOnScreenKeyboard ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public abstract interface class org/boxtheta/ui/components/PaginationEntry {
+}
+
+public final class org/boxtheta/ui/components/PaginationEntry$Gap : org/boxtheta/ui/components/PaginationEntry {
+	public static final field $stable I
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lorg/boxtheta/ui/components/PaginationEntry$Gap;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/PaginationEntry$Gap;ZILjava/lang/Object;)Lorg/boxtheta/ui/components/PaginationEntry$Gap;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAfterCurrent ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/PaginationEntry$Page : org/boxtheta/ui/components/PaginationEntry {
+	public static final field $stable I
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lorg/boxtheta/ui/components/PaginationEntry$Page;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/PaginationEntry$Page;IILjava/lang/Object;)Lorg/boxtheta/ui/components/PaginationEntry$Page;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNumber ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/PaginationKt {
+	public static final fun Pagination (ILandroidx/compose/ui/Modifier;Ljava/lang/Integer;Lkotlin/jvm/functions/Function1;ILandroidx/compose/runtime/Composer;II)V
+	public static final fun paginationItems (II)Ljava/util/List;
+}
+
+public final class org/boxtheta/ui/components/PopoverKt {
+	public static final fun Popover (Ljava/lang/String;Lkotlin/jvm/functions/Function3;Landroidx/compose/ui/Modifier;Ljava/lang/Boolean;ZLkotlin/jvm/functions/Function1;Lorg/boxtheta/ui/components/PopoverSide;Lorg/boxtheta/ui/components/primitives/OverlayAlign;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/PopoverSide : java/lang/Enum {
+	public static final field Bottom Lorg/boxtheta/ui/components/PopoverSide;
+	public static final field Top Lorg/boxtheta/ui/components/PopoverSide;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/PopoverSide;
+	public static fun values ()[Lorg/boxtheta/ui/components/PopoverSide;
+}
+
+public abstract interface class org/boxtheta/ui/components/PopoverTriggerScope {
+	public abstract fun getOpen ()Z
+	public abstract fun toggle ()V
+}
+
+public final class org/boxtheta/ui/components/ProgressBarKt {
+	public static final fun ProgressBar (Ljava/lang/Float;Landroidx/compose/ui/Modifier;FLjava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/components/ProgressTone;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/ProgressTone : java/lang/Enum {
+	public static final field Caution Lorg/boxtheta/ui/components/ProgressTone;
+	public static final field Fault Lorg/boxtheta/ui/components/ProgressTone;
+	public static final field Nominal Lorg/boxtheta/ui/components/ProgressTone;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/ProgressTone;
+	public static fun values ()[Lorg/boxtheta/ui/components/ProgressTone;
+}
+
+public final class org/boxtheta/ui/components/RadioGroupKt {
+	public static final fun RadioGroup (Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Ljava/lang/String;ZZLjava/util/Map;Landroidx/compose/runtime/Composer;II)V
+	public static final fun RadioGroupOfStrings (Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Ljava/lang/String;ZZLjava/util/Map;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/ReadoutKt {
+	public static final fun Readout (Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lorg/boxtheta/ui/components/Status;Ljava/lang/String;ZLandroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/ResponsiveKt {
+	public static final fun BtResponsive (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun getLocalBtWidthClass ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class org/boxtheta/ui/components/ResponsiveShellKt {
+	public static final fun ResponsiveShell (Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ResponsiveShell (Lkotlin/jvm/functions/Function3;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
+public abstract interface class org/boxtheta/ui/components/ResponsiveShellScope {
+	public abstract fun closeDrawer ()V
+	public abstract fun getWidthClass ()Lorg/boxtheta/ui/components/BtWidthClass;
+	public abstract fun isDrawer ()Z
+}
+
+public final class org/boxtheta/ui/components/ResponsiveShellSpec {
+	public static final field $stable I
+	public static final field DEFAULT_DRAWER_TITLE Ljava/lang/String;
+	public static final field INSTANCE Lorg/boxtheta/ui/components/ResponsiveShellSpec;
+	public static final field MENU_LABEL Ljava/lang/String;
+	public final fun getDrawerClasses ()Ljava/util/Set;
+}
+
+public final class org/boxtheta/ui/components/RingGaugeKt {
+	public static final fun RingGauge (Ljava/lang/Double;Landroidx/compose/ui/Modifier;DLjava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/components/RingGaugeSize;Lorg/boxtheta/ui/components/ProgressTone;ZLandroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/RingGaugeSize : java/lang/Enum {
+	public static final field Lg Lorg/boxtheta/ui/components/RingGaugeSize;
+	public static final field Md Lorg/boxtheta/ui/components/RingGaugeSize;
+	public static final field Sm Lorg/boxtheta/ui/components/RingGaugeSize;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/RingGaugeSize;
+	public static fun values ()[Lorg/boxtheta/ui/components/RingGaugeSize;
+}
+
+public final class org/boxtheta/ui/components/ScrollAreaKt {
+	public static final fun ScrollArea (Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/ScrollAxes;Landroidx/compose/foundation/ScrollState;Landroidx/compose/foundation/ScrollState;ZLjava/lang/String;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/ScrollAxes : java/lang/Enum {
+	public static final field Both Lorg/boxtheta/ui/components/ScrollAxes;
+	public static final field Horizontal Lorg/boxtheta/ui/components/ScrollAxes;
+	public static final field Vertical Lorg/boxtheta/ui/components/ScrollAxes;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/ScrollAxes;
+	public static fun values ()[Lorg/boxtheta/ui/components/ScrollAxes;
+}
+
+public final class org/boxtheta/ui/components/ScrollbarKt {
+	public static final fun Scrollbar (Landroidx/compose/foundation/ScrollState;Landroidx/compose/foundation/gestures/Orientation;Landroidx/compose/ui/Modifier;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/runtime/Composer;II)V
+	public static final fun Scrollbar (Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/gestures/Orientation;Landroidx/compose/ui/Modifier;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/runtime/Composer;II)V
+	public static final fun Scrollbar (Landroidx/compose/foundation/v2/ScrollbarAdapter;Landroidx/compose/foundation/gestures/Orientation;Landroidx/compose/ui/Modifier;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/ScrollbarSpec {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/components/ScrollbarSpec;
+	public final fun getMinThumbLength-D9Ej5fM ()F
+	public final fun getThickness-D9Ej5fM ()F
+}
+
+public final class org/boxtheta/ui/components/SearchFieldKt {
+	public static final fun SearchField-uwHujV0 (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZLandroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function0;FLandroidx/compose/runtime/Composer;III)V
+}
+
+public final class org/boxtheta/ui/components/SegmentedControlKt {
+	public static final fun SegmentedControl (Ljava/lang/String;Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Lorg/boxtheta/ui/components/SegmentedControlSize;ZLandroidx/compose/runtime/Composer;II)V
+	public static final fun SegmentedControlOfStrings (Ljava/lang/String;Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Lorg/boxtheta/ui/components/SegmentedControlSize;ZLandroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/SegmentedControlSize : java/lang/Enum {
+	public static final field Md Lorg/boxtheta/ui/components/SegmentedControlSize;
+	public static final field Sm Lorg/boxtheta/ui/components/SegmentedControlSize;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/SegmentedControlSize;
+	public static fun values ()[Lorg/boxtheta/ui/components/SegmentedControlSize;
+}
+
+public final class org/boxtheta/ui/components/SelectKt {
+	public static final fun Select-2CZ--a4 (Ljava/lang/String;Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLandroidx/compose/foundation/interaction/MutableInteractionSource;ZFLandroidx/compose/runtime/Composer;III)V
+	public static final fun SelectOfStrings (Ljava/lang/String;Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLandroidx/compose/foundation/interaction/MutableInteractionSource;ZFLandroidx/compose/runtime/Composer;III)V
+}
+
+public final class org/boxtheta/ui/components/SelectOption {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lorg/boxtheta/ui/components/SelectOption;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/SelectOption;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/components/SelectOption;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public final fun getHint ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/ShiftState : java/lang/Enum {
+	public static final field Locked Lorg/boxtheta/ui/components/ShiftState;
+	public static final field Off Lorg/boxtheta/ui/components/ShiftState;
+	public static final field OneShot Lorg/boxtheta/ui/components/ShiftState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/ShiftState;
+	public static fun values ()[Lorg/boxtheta/ui/components/ShiftState;
+}
+
+public final class org/boxtheta/ui/components/SidebarItem {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;ZLkotlin/jvm/functions/Function0;Landroidx/compose/foundation/interaction/MutableInteractionSource;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;ZLkotlin/jvm/functions/Function0;Landroidx/compose/foundation/interaction/MutableInteractionSource;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Integer;
+	public final fun component4 ()Z
+	public final fun component5 ()Lkotlin/jvm/functions/Function0;
+	public final fun component6 ()Landroidx/compose/foundation/interaction/MutableInteractionSource;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;ZLkotlin/jvm/functions/Function0;Landroidx/compose/foundation/interaction/MutableInteractionSource;)Lorg/boxtheta/ui/components/SidebarItem;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/SidebarItem;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;ZLkotlin/jvm/functions/Function0;Landroidx/compose/foundation/interaction/MutableInteractionSource;ILjava/lang/Object;)Lorg/boxtheta/ui/components/SidebarItem;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCount ()Ljava/lang/Integer;
+	public final fun getCurrent ()Z
+	public final fun getHref ()Ljava/lang/String;
+	public final fun getInteractionSource ()Landroidx/compose/foundation/interaction/MutableInteractionSource;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/SidebarKt {
+	public static final fun Sidebar (Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/String;ZLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/SidebarSection {
+	public static final field $stable I
+	public fun <init> (Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ZZLandroidx/compose/foundation/interaction/MutableInteractionSource;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ZZLandroidx/compose/foundation/interaction/MutableInteractionSource;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()Landroidx/compose/foundation/interaction/MutableInteractionSource;
+	public final fun copy (Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ZZLandroidx/compose/foundation/interaction/MutableInteractionSource;)Lorg/boxtheta/ui/components/SidebarSection;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/SidebarSection;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ZZLandroidx/compose/foundation/interaction/MutableInteractionSource;ILjava/lang/Object;)Lorg/boxtheta/ui/components/SidebarSection;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCollapsible ()Z
+	public final fun getDefaultOpen ()Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getItems ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getTitleInteractionSource ()Landroidx/compose/foundation/interaction/MutableInteractionSource;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/SkeletonKt {
+	public static final fun Skeleton--jt2gSs (Landroidx/compose/ui/Modifier;ILorg/boxtheta/ui/components/SkeletonWidth;FLandroidx/compose/runtime/Composer;II)V
+}
+
+public abstract interface class org/boxtheta/ui/components/SkeletonWidth {
+	public static final field Companion Lorg/boxtheta/ui/components/SkeletonWidth$Companion;
+}
+
+public final class org/boxtheta/ui/components/SkeletonWidth$Companion {
+	public final fun getFull ()Lorg/boxtheta/ui/components/SkeletonWidth;
+}
+
+public final class org/boxtheta/ui/components/SkeletonWidth$Fixed : org/boxtheta/ui/components/SkeletonWidth {
+	public static final field $stable I
+	public synthetic fun <init> (FLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-D9Ej5fM ()F
+	public final fun copy-0680j_4 (F)Lorg/boxtheta/ui/components/SkeletonWidth$Fixed;
+	public static synthetic fun copy-0680j_4$default (Lorg/boxtheta/ui/components/SkeletonWidth$Fixed;FILjava/lang/Object;)Lorg/boxtheta/ui/components/SkeletonWidth$Fixed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getWidth-D9Ej5fM ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/SkeletonWidth$Percent : org/boxtheta/ui/components/SkeletonWidth {
+	public static final field $stable I
+	public fun <init> (F)V
+	public final fun component1 ()F
+	public final fun copy (F)Lorg/boxtheta/ui/components/SkeletonWidth$Percent;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/SkeletonWidth$Percent;FILjava/lang/Object;)Lorg/boxtheta/ui/components/SkeletonWidth$Percent;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPercent ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/SliderKt {
+	public static final fun Slider (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/Double;Lkotlin/jvm/functions/Function1;Ljava/lang/Double;DDDLjava/lang/String;ZLjava/lang/String;Ljava/lang/String;ZZLandroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class org/boxtheta/ui/components/SortDirection : java/lang/Enum {
+	public static final field Asc Lorg/boxtheta/ui/components/SortDirection;
+	public static final field Desc Lorg/boxtheta/ui/components/SortDirection;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/SortDirection;
+	public static fun values ()[Lorg/boxtheta/ui/components/SortDirection;
+}
+
+public final class org/boxtheta/ui/components/SpinnerKt {
+	public static final fun Spinner-ww6aTOc (Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/SpinnerSize;Ljava/lang/String;JLandroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/SpinnerSize : java/lang/Enum {
+	public static final field Lg Lorg/boxtheta/ui/components/SpinnerSize;
+	public static final field Md Lorg/boxtheta/ui/components/SpinnerSize;
+	public static final field Sm Lorg/boxtheta/ui/components/SpinnerSize;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/SpinnerSize;
+	public static fun values ()[Lorg/boxtheta/ui/components/SpinnerSize;
+}
+
+public final class org/boxtheta/ui/components/SplitPaneKt {
+	public static final fun SplitPane-xb8sC2o (Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/SplitPaneOrientation;Landroidx/compose/ui/unit/Dp;FLkotlin/jvm/functions/Function1;FFLjava/lang/String;Landroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class org/boxtheta/ui/components/SplitPaneOrientation : java/lang/Enum {
+	public static final field Horizontal Lorg/boxtheta/ui/components/SplitPaneOrientation;
+	public static final field Vertical Lorg/boxtheta/ui/components/SplitPaneOrientation;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/SplitPaneOrientation;
+	public static fun values ()[Lorg/boxtheta/ui/components/SplitPaneOrientation;
+}
+
+public final class org/boxtheta/ui/components/Status : java/lang/Enum {
+	public static final field Caution Lorg/boxtheta/ui/components/Status;
+	public static final field Fault Lorg/boxtheta/ui/components/Status;
+	public static final field Info Lorg/boxtheta/ui/components/Status;
+	public static final field Nominal Lorg/boxtheta/ui/components/Status;
+	public static final field Standby Lorg/boxtheta/ui/components/Status;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getGlyph ()Ljava/lang/String;
+	public final fun getWord ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/Status;
+	public static fun values ()[Lorg/boxtheta/ui/components/Status;
+}
+
+public final class org/boxtheta/ui/components/StatusBarAlign : java/lang/Enum {
+	public static final field End Lorg/boxtheta/ui/components/StatusBarAlign;
+	public static final field Start Lorg/boxtheta/ui/components/StatusBarAlign;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/StatusBarAlign;
+	public static fun values ()[Lorg/boxtheta/ui/components/StatusBarAlign;
+}
+
+public final class org/boxtheta/ui/components/StatusBarItem {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/components/StatusBarAlign;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/components/StatusBarAlign;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function2;Ljava/lang/String;Lorg/boxtheta/ui/components/StatusBarAlign;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function2;Ljava/lang/String;Lorg/boxtheta/ui/components/StatusBarAlign;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Ljava/lang/String;Lorg/boxtheta/ui/components/StatusBarAlign;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Ljava/lang/String;Lorg/boxtheta/ui/components/StatusBarAlign;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAlign ()Lorg/boxtheta/ui/components/StatusBarAlign;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Lkotlin/jvm/functions/Function2;
+	public final fun getValue ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class org/boxtheta/ui/components/StatusBarKt {
+	public static final fun StatusBar (Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/StatusColors {
+	public static final field $stable I
+	public synthetic fun <init> (JJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getInk-0d7_KjU ()J
+	public final fun getMark-0d7_KjU ()J
+	public final fun getSoft-0d7_KjU ()J
+}
+
+public final class org/boxtheta/ui/components/StatusPillKt {
+	public static final fun StatusPill (Lorg/boxtheta/ui/components/Status;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun colors (Lorg/boxtheta/ui/components/Status;Landroidx/compose/runtime/Composer;I)Lorg/boxtheta/ui/components/StatusColors;
+}
+
+public final class org/boxtheta/ui/components/StepState : java/lang/Enum {
+	public static final field Current Lorg/boxtheta/ui/components/StepState;
+	public static final field Done Lorg/boxtheta/ui/components/StepState;
+	public static final field Todo Lorg/boxtheta/ui/components/StepState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/StepState;
+	public static fun values ()[Lorg/boxtheta/ui/components/StepState;
+}
+
+public final class org/boxtheta/ui/components/StepperKt {
+	public static final fun Stepper (Ljava/util/List;ILandroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/StepperOrientation;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun Stepper (Ljava/util/List;Ljava/lang/String;Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/StepperOrientation;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/StepperOrientation : java/lang/Enum {
+	public static final field Horizontal Lorg/boxtheta/ui/components/StepperOrientation;
+	public static final field Vertical Lorg/boxtheta/ui/components/StepperOrientation;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/StepperOrientation;
+	public static fun values ()[Lorg/boxtheta/ui/components/StepperOrientation;
+}
+
+public final class org/boxtheta/ui/components/StepperStep {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/boxtheta/ui/components/StepperStep;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/StepperStep;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/components/StepperStep;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/SwitchKt {
+	public static final fun Switch (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/Boolean;Lkotlin/jvm/functions/Function1;ZZZLandroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/TabItem {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getContent ()Lkotlin/jvm/functions/Function2;
+	public final fun getCount ()Ljava/lang/Integer;
+	public final fun getEnabled ()Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getInteractionSource ()Landroidx/compose/foundation/interaction/MutableInteractionSource;
+	public final fun getLabel ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/TabsKt {
+	public static final fun Tabs (Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun getTabPanelOf ()Landroidx/compose/ui/semantics/SemanticsPropertyKey;
+	public static final fun getTabPanelOf (Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)Ljava/lang/String;
+	public static final fun setTabPanelOf (Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;Ljava/lang/String;)V
+}
+
+public final class org/boxtheta/ui/components/TagKt {
+	public static final fun Tag (Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function0;Ljava/lang/String;Landroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun Tag (Ljava/lang/String;Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function0;Landroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/TextEntryOptions {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Integer;ZZLjava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/Integer;ZZLjava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Integer;
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Z
+	public final fun copy (Ljava/lang/Integer;ZZLjava/lang/String;Z)Lorg/boxtheta/ui/components/TextEntryOptions;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/TextEntryOptions;Ljava/lang/Integer;ZZLjava/lang/String;ZILjava/lang/Object;)Lorg/boxtheta/ui/components/TextEntryOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxLength ()Ljava/lang/Integer;
+	public final fun getPassword ()Z
+	public final fun getPrompt ()Ljava/lang/String;
+	public final fun getRevealLastCharacter ()Z
+	public final fun getSingleLine ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/TextFieldKt {
+	public static final fun TextField-mSLTCI4 (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZLandroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function0;FLandroidx/compose/runtime/Composer;III)V
+}
+
+public final class org/boxtheta/ui/components/TextareaKt {
+	public static final fun Textarea-uwHujV0 (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;ILjava/lang/Integer;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZZLandroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function0;ZFLandroidx/compose/runtime/Composer;III)V
+}
+
+public final class org/boxtheta/ui/components/ToastKt {
+	public static final fun Toast (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/Tone;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun Toast (Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/Tone;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ToastRegion (Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/Tone : java/lang/Enum {
+	public static final field Caution Lorg/boxtheta/ui/components/Tone;
+	public static final field Fault Lorg/boxtheta/ui/components/Tone;
+	public static final field Info Lorg/boxtheta/ui/components/Tone;
+	public static final field Nominal Lorg/boxtheta/ui/components/Tone;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getStatus ()Lorg/boxtheta/ui/components/Status;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/Tone;
+	public static fun values ()[Lorg/boxtheta/ui/components/Tone;
+}
+
+public final class org/boxtheta/ui/components/ToolbarKt {
+	public static final fun Toolbar (Ljava/lang/String;Landroidx/compose/ui/Modifier;ZLandroidx/compose/ui/Alignment$Vertical;Lorg/boxtheta/ui/components/ToolbarOverflow;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/ToolbarOverflow : java/lang/Enum {
+	public static final field Menu Lorg/boxtheta/ui/components/ToolbarOverflow;
+	public static final field None Lorg/boxtheta/ui/components/ToolbarOverflow;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/ToolbarOverflow;
+	public static fun values ()[Lorg/boxtheta/ui/components/ToolbarOverflow;
+}
+
+public abstract interface class org/boxtheta/ui/components/ToolbarScope {
+	public abstract fun Separator (Landroidx/compose/runtime/Composer;I)V
+	public abstract fun Spacer (Landroidx/compose/runtime/Composer;I)V
+	public fun align (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Alignment$Vertical;)Landroidx/compose/ui/Modifier;
+	public fun getControlCenter ()Landroidx/compose/ui/Alignment$Vertical;
+	public fun overflowMenuItem (Landroidx/compose/ui/Modifier;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun overflowMenuItem$default (Lorg/boxtheta/ui/components/ToolbarScope;Landroidx/compose/ui/Modifier;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+	public fun weight (Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;
+	public static synthetic fun weight$default (Lorg/boxtheta/ui/components/ToolbarScope;Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class org/boxtheta/ui/components/ToolbarScope$DefaultImpls {
+	public static fun align (Lorg/boxtheta/ui/components/ToolbarScope;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Alignment$Vertical;)Landroidx/compose/ui/Modifier;
+	public static fun getControlCenter (Lorg/boxtheta/ui/components/ToolbarScope;)Landroidx/compose/ui/Alignment$Vertical;
+	public static fun overflowMenuItem (Lorg/boxtheta/ui/components/ToolbarScope;Landroidx/compose/ui/Modifier;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun overflowMenuItem$default (Lorg/boxtheta/ui/components/ToolbarScope;Landroidx/compose/ui/Modifier;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+	public static fun weight (Lorg/boxtheta/ui/components/ToolbarScope;Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;
+	public static synthetic fun weight$default (Lorg/boxtheta/ui/components/ToolbarScope;Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class org/boxtheta/ui/components/TooltipKt {
+	public static final fun Tooltip (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/TooltipSide;Ljava/lang/Boolean;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/TooltipSide : java/lang/Enum {
+	public static final field Bottom Lorg/boxtheta/ui/components/TooltipSide;
+	public static final field Top Lorg/boxtheta/ui/components/TooltipSide;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/TooltipSide;
+	public static fun values ()[Lorg/boxtheta/ui/components/TooltipSide;
+}
+
+public final class org/boxtheta/ui/components/TreeNode {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ZLjava/lang/Integer;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ZLjava/lang/Integer;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Z
+	public final fun component5 ()Ljava/lang/Integer;
+	public final fun component6 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ZLjava/lang/Integer;Z)Lorg/boxtheta/ui/components/TreeNode;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/TreeNode;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ZLjava/lang/Integer;ZILjava/lang/Object;)Lorg/boxtheta/ui/components/TreeNode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChildren ()Ljava/util/List;
+	public final fun getCount ()Ljava/lang/Integer;
+	public final fun getDisabled ()Z
+	public final fun getHasChildren ()Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/TreeViewKt {
+	public static final fun TreeView (Ljava/util/List;Ljava/lang/String;Landroidx/compose/ui/Modifier;ZZLjava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/util/Set;Ljava/util/Set;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;Landroidx/compose/foundation/lazy/LazyListState;Lorg/boxtheta/ui/components/TreeViewLoader;Landroidx/compose/runtime/Composer;III)V
+	public static final fun rememberTreeViewLoader (Landroidx/compose/runtime/Composer;I)Lorg/boxtheta/ui/components/TreeViewLoader;
+}
+
+public final class org/boxtheta/ui/components/TreeViewLoader {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun invalidate (Ljava/lang/String;)V
+	public final fun invalidateAll ()V
+}
+
+public final class org/boxtheta/ui/components/WindowButton : java/lang/Enum {
+	public static final field Close Lorg/boxtheta/ui/components/WindowButton;
+	public static final field Maximize Lorg/boxtheta/ui/components/WindowButton;
+	public static final field Minimize Lorg/boxtheta/ui/components/WindowButton;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/WindowButton;
+	public static fun values ()[Lorg/boxtheta/ui/components/WindowButton;
+}
+
+public abstract interface class org/boxtheta/ui/components/WindowControls {
+	public abstract fun close ()V
+	public abstract fun getCanMaximize ()Z
+	public abstract fun getCanMinimize ()Z
+	public abstract fun isMaximized ()Z
+	public abstract fun minimize ()V
+	public abstract fun moveEnd ()V
+	public abstract fun moveStart-k-4lQ0M (J)V
+	public abstract fun moveTo-k-4lQ0M (J)V
+	public abstract fun toggleMaximize ()V
+}
+
+public final class org/boxtheta/ui/components/WindowKt {
+	public static final fun BtDialogWindow (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/window/DialogState;Ljava/lang/String;Landroidx/compose/ui/graphics/painter/Painter;ZZLorg/boxtheta/ui/components/BtWindowDecoration;ZZZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;III)V
+	public static final fun BtWindow-eSMMocU (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/window/WindowState;Ljava/lang/String;Landroidx/compose/ui/graphics/painter/Painter;Ljava/util/List;ZZLorg/boxtheta/ui/components/BtWindowDecoration;ZZJLorg/boxtheta/ui/components/MenuBarState;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class org/boxtheta/ui/components/WindowText {
+	public static final field $stable I
+	public static final field CLOSE Ljava/lang/String;
+	public static final field INSTANCE Lorg/boxtheta/ui/components/WindowText;
+	public static final field MAXIMIZE Ljava/lang/String;
+	public static final field MINIMIZE Ljava/lang/String;
+	public static final field MOVE_HINT Ljava/lang/String;
+	public static final field RESTORE Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/WindowTitleBarKt {
+	public static final fun WindowTitleBar (Ljava/lang/String;Lorg/boxtheta/ui/components/WindowControls;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/painter/Painter;ZLkotlin/jvm/functions/Function2;Ljava/lang/Boolean;Lkotlin/jvm/functions/Function1;Ljava/util/Map;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/components/primitives/AnchoredPositionProvider : androidx/compose/ui/window/PopupPositionProvider {
+	public static final field $stable I
+	public fun <init> (Lorg/boxtheta/ui/components/primitives/OverlayPlacement;Lorg/boxtheta/ui/components/primitives/OverlayAlign;I)V
+	public fun calculatePosition-llwVHH4 (Landroidx/compose/ui/unit/IntRect;JLandroidx/compose/ui/unit/LayoutDirection;J)J
+}
+
+public final class org/boxtheta/ui/components/primitives/BtCssLineBox {
+	public static final field $stable I
+	public fun <init> (FF)V
+	public final fun component1 ()F
+	public final fun component2 ()F
+	public final fun copy (FF)Lorg/boxtheta/ui/components/primitives/BtCssLineBox;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/primitives/BtCssLineBox;FFILjava/lang/Object;)Lorg/boxtheta/ui/components/primitives/BtCssLineBox;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBaseline ()F
+	public final fun getHeight ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/primitives/BtCssLineMetrics {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun getChildTop ()F
+	public final fun getHeight ()F
+	public final fun isMeasured ()Z
+}
+
+public final class org/boxtheta/ui/components/primitives/BtCssStrut {
+	public static final field $stable I
+	public fun <init> (FF)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAbove ()F
+	public final fun getBelow ()F
+	public final fun getLineHeight ()F
+	public fun hashCode ()I
+	public final fun lineBox (FF)Lorg/boxtheta/ui/components/primitives/BtCssLineBox;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/primitives/BtGlyphs {
+	public static final field $stable I
+	public static final field ALARM Ljava/lang/String;
+	public static final field ARROW_DOWN Ljava/lang/String;
+	public static final field ARROW_RIGHT Ljava/lang/String;
+	public static final field ARROW_UP Ljava/lang/String;
+	public static final field ARROW_UP_RIGHT Ljava/lang/String;
+	public static final field CAUTION Ljava/lang/String;
+	public static final field DISCLOSURE_CLOSED Ljava/lang/String;
+	public static final field DISCLOSURE_OPEN Ljava/lang/String;
+	public static final field FAULT Ljava/lang/String;
+	public static final field INSTANCE Lorg/boxtheta/ui/components/primitives/BtGlyphs;
+	public static final field MINUS Ljava/lang/String;
+	public static final field NOMINAL Ljava/lang/String;
+	public static final field PLUS Ljava/lang/String;
+	public static final field STANDBY Ljava/lang/String;
+	public static final field TIMES Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/primitives/BtStates {
+	public static final field $stable I
+	public static final field DISABLED_ALPHA F
+	public static final field INSTANCE Lorg/boxtheta/ui/components/primitives/BtStates;
+}
+
+public final class org/boxtheta/ui/components/primitives/CaretDirection : java/lang/Enum {
+	public static final field Down Lorg/boxtheta/ui/components/primitives/CaretDirection;
+	public static final field Left Lorg/boxtheta/ui/components/primitives/CaretDirection;
+	public static final field Right Lorg/boxtheta/ui/components/primitives/CaretDirection;
+	public static final field Up Lorg/boxtheta/ui/components/primitives/CaretDirection;
+	public final fun getCssAngle ()F
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/primitives/CaretDirection;
+	public static fun values ()[Lorg/boxtheta/ui/components/primitives/CaretDirection;
+}
+
+public final class org/boxtheta/ui/components/primitives/CssTextKt {
+	public static final fun BtCssInline (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Alignment$Horizontal;Lorg/boxtheta/ui/components/primitives/BtCssLineMetrics;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun BtCssInline (Lorg/boxtheta/ui/components/primitives/BtCssStrut;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Alignment$Horizontal;Lorg/boxtheta/ui/components/primitives/BtCssLineMetrics;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun btCssBaseline-3ABfNKs (Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;
+	public static final fun btCssLineBox-mpE4wyQ (Landroidx/compose/ui/Modifier;J)Landroidx/compose/ui/Modifier;
+	public static final fun btCssStrut (Landroidx/compose/ui/text/TextMeasurer;Landroidx/compose/ui/text/TextStyle;F)Lorg/boxtheta/ui/components/primitives/BtCssStrut;
+	public static synthetic fun btCssStrut$default (Landroidx/compose/ui/text/TextMeasurer;Landroidx/compose/ui/text/TextStyle;FILjava/lang/Object;)Lorg/boxtheta/ui/components/primitives/BtCssStrut;
+	public static final fun btCssTextAdvance (Landroidx/compose/ui/text/TextMeasurer;Ljava/lang/String;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/unit/Density;)F
+	public static final fun btCssTextMinContent (Landroidx/compose/ui/text/TextMeasurer;Ljava/lang/String;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/unit/Density;)F
+	public static final fun btCssTextWidth (Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
+	public static final fun rememberBtCssStrut (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/runtime/Composer;I)Lorg/boxtheta/ui/components/primitives/BtCssStrut;
+	public static final fun rememberBtTextWidth (Ljava/lang/String;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/runtime/Composer;I)F
+}
+
+public final class org/boxtheta/ui/components/primitives/DisclosureKt {
+	public static final fun Disclosure-seJ8HY0 (Landroidx/compose/ui/Modifier;Ljava/lang/Boolean;ZLkotlin/jvm/functions/Function1;ZLandroidx/compose/ui/Modifier;ZFLandroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function5;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class org/boxtheta/ui/components/primitives/FieldFrameKt {
+	public static final fun FieldBox (ZZLandroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun FieldFrame-gMrHQkA (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;ZZZFLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun fieldDescriptionStyle (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
+	public static final fun getLocalFieldMaxWidth ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class org/boxtheta/ui/components/primitives/FixedPositionProvider : androidx/compose/ui/window/PopupPositionProvider {
+	public static final field $stable I
+	public synthetic fun <init> (JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun calculatePosition-llwVHH4 (Landroidx/compose/ui/unit/IntRect;JLandroidx/compose/ui/unit/LayoutDirection;J)J
+}
+
+public final class org/boxtheta/ui/components/primitives/FocusRingKt {
+	public static final fun btFocusRing-TN_CM5M (Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/interaction/InteractionSource;FZZLandroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;
+}
+
+public final class org/boxtheta/ui/components/primitives/IntrinsicWidthKt {
+	public static final fun btIntrinsicWidth-3ABfNKs (Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;
+}
+
+public final class org/boxtheta/ui/components/primitives/ListBoxKt {
+	public static final fun ListBoxRow-bdNGguI (Ljava/lang/String;Landroidx/compose/ui/Modifier;ZZZZLjava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/semantics/Role;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ListBoxRow-o4BBrUM (Landroidx/compose/ui/Modifier;ZZZZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/semantics/Role;Landroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;III)V
+	public static final fun revealItem (Landroidx/compose/foundation/lazy/LazyListState;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class org/boxtheta/ui/components/primitives/MarksKt {
+	public static final fun Caret-3IgeMak (Landroidx/compose/ui/Modifier;JFLandroidx/compose/runtime/Composer;II)V
+	public static final fun Glyph-YEplvsA (Ljava/lang/String;Landroidx/compose/ui/Modifier;JJLandroidx/compose/runtime/Composer;II)V
+	public static final fun btSelectionMark (Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
+}
+
+public final class org/boxtheta/ui/components/primitives/OverlayAlign : java/lang/Enum {
+	public static final field End Lorg/boxtheta/ui/components/primitives/OverlayAlign;
+	public static final field Start Lorg/boxtheta/ui/components/primitives/OverlayAlign;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/primitives/OverlayAlign;
+	public static fun values ()[Lorg/boxtheta/ui/components/primitives/OverlayAlign;
+}
+
+public final class org/boxtheta/ui/components/primitives/OverlayDismissReason : java/lang/Enum {
+	public static final field Escape Lorg/boxtheta/ui/components/primitives/OverlayDismissReason;
+	public static final field OutsideClick Lorg/boxtheta/ui/components/primitives/OverlayDismissReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/primitives/OverlayDismissReason;
+	public static fun values ()[Lorg/boxtheta/ui/components/primitives/OverlayDismissReason;
+}
+
+public final class org/boxtheta/ui/components/primitives/OverlayKt {
+	public static final fun AnchoredOverlay-7SJ-wSw (ZLkotlin/jvm/functions/Function1;Lorg/boxtheta/ui/components/primitives/OverlayPlacement;Lorg/boxtheta/ui/components/primitives/OverlayAlign;FZLorg/boxtheta/ui/components/primitives/OverlayLevel;Landroidx/compose/ui/focus/FocusRequester;ZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;III)V
+	public static final fun FixedOverlay-0MGnT7I (ZJLkotlin/jvm/functions/Function1;ZLorg/boxtheta/ui/components/primitives/OverlayLevel;Landroidx/compose/ui/focus/FocusRequester;ZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ModalOverlay (ZLkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/focus/FocusRequester;Landroidx/compose/ui/focus/FocusRequester;ZLandroidx/compose/ui/Alignment;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun PositionedOverlay (ZLandroidx/compose/ui/window/PopupPositionProvider;Lkotlin/jvm/functions/Function1;ZLorg/boxtheta/ui/components/primitives/OverlayLevel;Landroidx/compose/ui/focus/FocusRequester;ZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun btOverlayEnter (Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
+	public static final fun btOverlaySurface-rAjV9yQ (Landroidx/compose/ui/Modifier;FLandroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;
+	public static final fun dismissOnEscape (Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function0;)Landroidx/compose/ui/Modifier;
+	public static final fun getLocalOverlayStack ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class org/boxtheta/ui/components/primitives/OverlayLevel : java/lang/Enum {
+	public static final field Dropdown Lorg/boxtheta/ui/components/primitives/OverlayLevel;
+	public static final field Modal Lorg/boxtheta/ui/components/primitives/OverlayLevel;
+	public static final field Toast Lorg/boxtheta/ui/components/primitives/OverlayLevel;
+	public static final field Tooltip Lorg/boxtheta/ui/components/primitives/OverlayLevel;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getZ ()F
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/primitives/OverlayLevel;
+	public static fun values ()[Lorg/boxtheta/ui/components/primitives/OverlayLevel;
+}
+
+public final class org/boxtheta/ui/components/primitives/OverlayPlacement : java/lang/Enum {
+	public static final field Above Lorg/boxtheta/ui/components/primitives/OverlayPlacement;
+	public static final field Below Lorg/boxtheta/ui/components/primitives/OverlayPlacement;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/primitives/OverlayPlacement;
+	public static fun values ()[Lorg/boxtheta/ui/components/primitives/OverlayPlacement;
+}
+
+public final class org/boxtheta/ui/components/primitives/OverlayStack {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun generationOf (Lorg/boxtheta/ui/components/primitives/OverlayStack$Layer;)I
+	public final fun getOpenLayers ()Ljava/util/List;
+	public final fun registerLayer (Lorg/boxtheta/ui/components/primitives/OverlayLevel;Z)Lorg/boxtheta/ui/components/primitives/OverlayStack$Layer;
+	public final fun unregisterLayer (Lorg/boxtheta/ui/components/primitives/OverlayStack$Layer;)V
+}
+
+public final class org/boxtheta/ui/components/primitives/OverlayStack$Layer {
+	public static final field $stable I
+	public final fun getLevel ()Lorg/boxtheta/ui/components/primitives/OverlayLevel;
+}
+
+public final class org/boxtheta/ui/components/primitives/ProbeBox {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;IFFFF)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3 ()F
+	public final fun component4 ()F
+	public final fun component5 ()F
+	public final fun component6 ()F
+	public final fun copy (Ljava/lang/String;IFFFF)Lorg/boxtheta/ui/components/primitives/ProbeBox;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/components/primitives/ProbeBox;Ljava/lang/String;IFFFFILjava/lang/Object;)Lorg/boxtheta/ui/components/primitives/ProbeBox;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCls ()Ljava/lang/String;
+	public final fun getH ()F
+	public final fun getIndex ()I
+	public final fun getW ()F
+	public final fun getX ()F
+	public final fun getY ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/primitives/ProbeKt {
+	public static final fun btProbe (Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
+	public static final fun getLocalProbeRecorder ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class org/boxtheta/ui/components/primitives/ProbeRecorder {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun boxes ()Ljava/util/List;
+}
+
+public final class org/boxtheta/ui/components/primitives/RovingFocusKt {
+	public static final fun rememberRovingFocusState (ILandroidx/compose/runtime/Composer;II)Lorg/boxtheta/ui/components/primitives/RovingFocusState;
+	public static final fun rovingFocusGroup (Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/primitives/RovingFocusState;ILorg/boxtheta/ui/components/primitives/RovingOrientation;ZLkotlin/jvm/functions/Function1;ZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;
+	public static final fun rovingFocusItem (Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/components/primitives/RovingFocusState;ILandroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
+}
+
+public final class org/boxtheta/ui/components/primitives/RovingFocusState {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun firstEnabled ()I
+	public final fun focus (I)Z
+	public final fun getActiveIndex ()I
+	public final fun getTabStop ()I
+	public final fun lastEnabled ()I
+	public final fun nextEnabled (II)I
+	public final fun setActiveIndex (I)V
+}
+
+public final class org/boxtheta/ui/components/primitives/RovingOrientation : java/lang/Enum {
+	public static final field Horizontal Lorg/boxtheta/ui/components/primitives/RovingOrientation;
+	public static final field Vertical Lorg/boxtheta/ui/components/primitives/RovingOrientation;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/components/primitives/RovingOrientation;
+	public static fun values ()[Lorg/boxtheta/ui/components/primitives/RovingOrientation;
+}
+
+public final class org/boxtheta/ui/components/primitives/TypeAhead {
+	public static final field $stable I
+	public static final field Companion Lorg/boxtheta/ui/components/primitives/TypeAhead$Companion;
+	public static final field DEFAULT_TIMEOUT_MILLIS J
+	public fun <init> (Lkotlinx/coroutines/CoroutineScope;J)V
+	public synthetic fun <init> (Lkotlinx/coroutines/CoroutineScope;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun clear ()V
+	public final fun find (Ljava/util/List;ILkotlin/jvm/functions/Function1;)I
+	public static synthetic fun find$default (Lorg/boxtheta/ui/components/primitives/TypeAhead;Ljava/util/List;ILkotlin/jvm/functions/Function1;ILjava/lang/Object;)I
+	public final fun getQuery ()Ljava/lang/String;
+	public final fun getTimeoutMillis ()J
+	public final fun onKey-jhbQyNo (Ljava/lang/Object;Ljava/util/List;ILkotlin/jvm/functions/Function1;)I
+	public static synthetic fun onKey-jhbQyNo$default (Lorg/boxtheta/ui/components/primitives/TypeAhead;Ljava/lang/Object;Ljava/util/List;ILkotlin/jvm/functions/Function1;ILjava/lang/Object;)I
+	public final fun type (C)Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/components/primitives/TypeAhead$Companion {
+	public final fun typeAheadChar-ZmokQxo (Ljava/lang/Object;)Ljava/lang/Character;
+}
+
+public final class org/boxtheta/ui/components/primitives/TypeAheadKt {
+	public static final fun rememberTypeAhead (JLandroidx/compose/runtime/Composer;II)Lorg/boxtheta/ui/components/primitives/TypeAhead;
+}
+

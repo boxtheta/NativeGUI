@@ -1,0 +1,12 @@
+<!-- @dsCard group="Overlays" height=260 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Popover — preview</title></head>
+<body>
+<div id="root" style="min-height:240px"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'bt-row'},h(B.Popover,{label:'Segment detail',defaultOpen:true,trigger:h(B.Button,null,'Segment 12')},h(B.DescriptionList,{layout:'stacked',items:[{term:'Sequence',description:'41',mono:true},{term:'Live records',description:'118 of 204',mono:true}]}))));
+</script>
+</body>
+</html>

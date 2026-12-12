@@ -1,0 +1,43 @@
+BoxTheta NativeGUI
+Copyright 2026 BoxTheta
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The BoxTheta name and logo are trademarks of BoxTheta. They are not licensed
+under the Apache License; see section 6 of the License.
+
+Third-party components
+----------------------
+
+This product bundles the following fonts, which ship inside the ui-theme jar.
+They are licensed under the SIL Open Font License, Version 1.1, not under the
+Apache License.
+
+  JetBrains Mono
+    Copyright 2020 The JetBrains Mono Project Authors
+    https://github.com/JetBrains/JetBrainsMono
+    Files: design-system/fonts/JetBrainsMono*.ttf
+    Licence: licenses/OFL-1.1-JetBrainsMono.txt
+
+  Public Sans
+    Copyright 2015 The Public Sans Project Authors
+    https://github.com/uswds/public-sans
+    Files: design-system/fonts/PublicSans*.woff2, fonts-override/PublicSans*.ttf
+    (TrueType conversions of the WOFF2 files)
+    Licence: licenses/OFL-1.1-PublicSans.txt
+
+In the ui-theme jar these licence files are under META-INF/licenses/.
+
+The ui-terminal module uses JediTerm, a terminal emulator library by JetBrains
+and contributors. Its authors offer it under the GNU Lesser General Public
+License, Version 3.0, or the Apache License, Version 2.0, at the user's option;
+this product uses it under the Apache License, Version 2.0 (see LICENSE).
+
+  JediTerm (org.jetbrains.jediterm:jediterm-core, jediterm-ui)
+    https://github.com/JetBrains/jediterm
+    Licence: Apache License, Version 2.0 (LICENSE)
+
+JediTerm is used unmodified and is not included in the ui-terminal jar: it is a
+separate dependency, which an application's build resolves, so an application
+may replace it with another interface-compatible version or build of JediTerm.
+Its source code is at the address above.

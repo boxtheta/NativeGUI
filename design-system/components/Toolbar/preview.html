@@ -1,0 +1,33 @@
+<!-- @dsCard group="Actions" height=340 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Toolbar — preview</title></head>
+<body>
+<div id="root" style="padding:var(--space-4) 0"></div>
+<div id="more" style="display:grid;gap:var(--space-4);padding:0 0 var(--space-4)"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(B.Toolbar,{label:'Registry actions'},h(B.SearchField,{label:'Find',hideLabel:true,placeholder:'Find a key'}),h(B.Toolbar.Separator),h(B.Button,null,'New node'),h(B.Button,null,'New value'),h(B.Button,{variant:'ghost'},'Rename'),h(B.Toolbar.Spacer),h(B.SegmentedControl,{label:'Radix',options:['Dec','Hex']}),h(B.IconButton,{label:'Close store',variant:'secondary'},'×')));
+  var I = B.Toolbar.Item;
+  function Overflowing(w) {
+    return h('div',{style:{width:w+'px',maxWidth:'100%'}},
+      h(B.Toolbar,{label:'Registry actions, '+w+' px',overflow:'menu'},
+        h(I,{weight:1},h(B.SearchField,{label:'Filter',hideLabel:true,placeholder:'Filter keys'})),
+        h(B.Toolbar.Separator),
+        h(I,{menuItem:{label:'New node'}},h(B.Button,null,'New node')),
+        h(I,{menuItem:{label:'New value'}},h(B.Button,null,'New value')),
+        h(I,{menuItem:{label:'Rename'}},h(B.Button,{variant:'ghost'},'Rename')),
+        h(B.Toolbar.Separator),
+        h(I,{menuItem:{label:'Delete'}},h(B.Button,{variant:'ghost'},'Delete'))));
+  }
+  ReactDOM.createRoot(document.getElementById('more')).render(h(React.Fragment,null,
+    Overflowing(760), Overflowing(440),
+    h(B.Toolbar,{label:'Target',verticalAlign:'bottom'},
+      h(B.TextField,{label:'Host',defaultValue:'rig-07'}),
+      h(B.NumberField,{label:'Port',defaultValue:3121,maxWidth:140}),
+      h(B.Switch,{label:'Reconnect',defaultChecked:true}),
+      h(B.Toolbar.Spacer),
+      h(B.Button,{variant:'primary'},'Connect'))));
+</script>
+</body>
+</html>

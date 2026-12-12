@@ -1,0 +1,39 @@
+<!-- @dsCard group="Data" height=1320 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>DataTable — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  function Picker() {
+    var s = React.useState('mtu'), a = React.useState('—');
+    return h(B.DataTable,{caption:'Selectable and sortable. Opened: '+a[0],selectedId:s[0],onSelect:s[1],onActivate:a[1],defaultSort:{key:'name',dir:'asc'},
+      columns:[{key:'name',label:'Name',mono:true,sortable:true},{key:'type',label:'Type',mono:true,sortable:true},{key:'value',label:'Value',mono:true},{key:'size',label:'Size',numeric:true,sortable:true,sortValue:function(r){return r.bytes},render:function(v,r){return r.bytes+' B'}}],
+      rows:[{id:'mtu',name:'mtu',type:'u32',value:'1500',bytes:4},{id:'dhcp',name:'dhcp',type:'bool',value:'true',bytes:1},{id:'mac',name:'mac',type:'bytes',value:'02 00 5e 10 a4 01',bytes:6},{id:'label',name:'label',type:'string',value:'uplink',bytes:6}]});
+  }
+  var IFACES = [{id:'eth0',name:'eth0',state:'up',addr:'10.20.0.14/24',rx:'1 204 881'},{id:'eth1',name:'eth1',state:'up',addr:'10.20.1.14/24',rx:'88 412'},{id:'can0',name:'can0',state:'up',addr:'—',rx:'4 410 027'},{id:'can1',name:'can1',state:'down',addr:'—',rx:'0'},{id:'wlan0',name:'wlan0',state:'disabled',addr:'—',rx:'0'}];
+  var MENU = [{id:'up',label:'Bring up'},{id:'down',label:'Bring down'},{separator:true},{id:'remove',label:'Remove',danger:true}];
+  function Interfaces() {
+    var s = React.useState(['eth0','eth1']), w = React.useState({name:120}), m = React.useState(null);
+    return h(React.Fragment,null,
+      h(B.DataTable,{caption:s[0].length+' of '+IFACES.length+' selected · drag a column edge or press Alt+←/→ on a header',captionInset:true,
+        selectionMode:'multiple',selectedIds:s[0],onSelectionChange:s[1],resizableColumns:true,columnWidths:w[0],onColumnWidthsChange:w[1],
+        onRowContextMenu:function(id,at){m[1](at)},
+        rowStyle:function(r){return r.state==='disabled'?{ink:'faint',strikethrough:true,description:'Disabled'}:r.state==='down'?{ink:'muted'}:null},
+        columns:[{key:'name',label:'Interface',mono:true},{key:'state',label:'State',mono:true},{key:'addr',label:'Address',mono:true},{key:'rx',label:'Rx frames',numeric:true}],rows:IFACES}),
+      h(B.ContextMenu,{label:'Interface',items:MENU,position:m[0],onClose:function(){m[1](null)}}));
+  }
+  var CHANNELS = [{id:'c1',ch:'VDD_CORE',val:'0.851',unit:'V'},{id:'c2',ch:'VDD_IO',val:'3.297',unit:'V'},{id:'c3',ch:'T_DIE',val:'96.4',unit:'°C'},{id:'c4',ch:'I_IN',val:'2.141',unit:'A'},{id:'c5',ch:'FAN_1',val:'0',unit:'rpm'},{id:'c6',ch:'VDD_AUX',val:'1.802',unit:'V'},{id:'c7',ch:'T_BOARD',val:'41.0',unit:'°C'}];
+  var TONE = {c3:{tone:'fault'},c4:{tone:'warn'},c1:{tone:'ok'},c5:{tone:'fault',ink:'muted'},c6:{tone:'signal'}};
+  var chanCols = [{key:'ch',label:'Channel',mono:true},{key:'val',label:'Value',numeric:true},{key:'unit',label:'Unit'}];
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,
+    h(B.DataTable,{caption:'Nightly regression · dma_core · 2026-09-23T02:00Z',selectedId:'t2',columns:[{key:'t',label:'Test',mono:true},{key:'state',label:'State',render:function(v){return h(B.StatusPill,{state:v})}},{key:'seeds',label:'Seeds',numeric:true},{key:'fails',label:'Fails',numeric:true},{key:'cov',label:'Coverage %',numeric:true}],rows:[{id:'t1',t:'dma_basic',state:'nominal',seeds:'200',fails:'0',cov:'98.7'},{id:'t2',t:'dma_backpressure',state:'caution',seeds:'200',fails:'2',cov:'91.2'},{id:'t3',t:'dma_err_inject',state:'fault',seeds:'200',fails:'41',cov:'84.0'}]}),
+    h(Picker),
+    h(B.DataTable,{caption:'Striped rows with row tones: fault, caution, nominal, signal.',zebra:true,selectedId:'c2',columns:chanCols,rows:CHANNELS,rowStyle:function(r){return TONE[r.id]||null}}),
+    h(Interfaces),
+    h('div',{style:{height:200,display:'flex',flexDirection:'column'}},
+      h(B.DataTable,{caption:'fillHeight: the body scrolls under the header.',fillHeight:true,zebra:true,columns:chanCols,rows:CHANNELS,onEmptyContextMenu:function(){}}))));
+</script>
+</body>
+</html>

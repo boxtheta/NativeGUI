@@ -1,0 +1,12 @@
+<!-- @dsCard group="Layout" height=120 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>StatusBar — preview</title></head>
+<body>
+<div id="root" style="padding-top:var(--space-8)"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(B.StatusBar,{items:[{label:'Entries',value:'9'},{label:'Segments',value:'12 / 64'},{label:'Epoch',value:'3'},{label:'Format',value:'0.1'},{label:'Depth',value:'4 / 16',align:'end'}]},h(B.StatusPill,{state:'nominal'},'Read-write')));
+</script>
+</body>
+</html>

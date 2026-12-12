@@ -1,0 +1,12 @@
+<!-- @dsCard group="Content" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Card — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))',gap:'16px'}},h(B.Card,{href:'#',eyebrow:'Data movement',title:'Stream DMA engine',footer:h(React.Fragment,null,h(B.Tag,null,'AXI4-Stream'),h(B.Tag,null,'SystemVerilog'))},'Scatter-gather DMA between AXI4-Stream and AXI4. 452 MHz on UltraScale+ -2.'),h(B.Card,{href:'#',eyebrow:'Interfaces',title:'10G Ethernet MAC',footer:h(B.StatusPill,{state:'caution'},'In review')},'IEEE 802.3 MAC with 64-bit datapath and PTP timestamping.'),h(B.Card,{href:'#',eyebrow:'Software',title:'Fail-safe node runtime',footer:h(React.Fragment,null,h(B.Tag,null,'Rust'),h(B.Tag,null,'Zephyr RTOS'))},'Deterministic scheduler with watchdog supervision. Safe state within 50 ms of a fault.')));
+</script>
+</body>
+</html>

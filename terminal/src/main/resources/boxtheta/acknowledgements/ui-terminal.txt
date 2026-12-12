@@ -1,0 +1,13 @@
+The ui-terminal module uses JediTerm, a terminal emulator library by JetBrains
+and contributors. Its authors offer it under the GNU Lesser General Public
+License, Version 3.0, or the Apache License, Version 2.0, at the user's option;
+BoxTheta NativeGUI uses it under the Apache License, Version 2.0.
+
+  JediTerm (org.jetbrains.jediterm:jediterm-core, jediterm-ui)
+    https://github.com/JetBrains/jediterm
+    Licence: Apache License, Version 2.0
+
+JediTerm is used unmodified and is not included in the ui-terminal jar: it is a
+separate dependency, which an application's build resolves, so an application
+may replace it with another interface-compatible version or build of JediTerm.
+Its source code is at the address above.

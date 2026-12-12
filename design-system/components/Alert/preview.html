@@ -1,0 +1,12 @@
+<!-- @dsCard group="Status" height=210 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Alert — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(B.Alert,{tone:'info',title:'Revision C is in review'},'Two approvals remain before release.'),h(B.Alert,{tone:'caution',title:'Timing margin below 0.2 ns'},'WNS is +0.112 ns on clk_core. Re-run implementation with the updated constraints before release.'),h(B.Alert,{tone:'fault',title:'Regression failed: dma_err_inject'},'41 of 200 seeds fail at the error-response check. Start with seed 17.')));
+</script>
+</body>
+</html>

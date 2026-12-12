@@ -1,0 +1,42 @@
+BoxTheta NativeGUI
+Copyright 2026 BoxTheta
+
+Licensed under the Apache License, Version 2.0:
+https://www.apache.org/licenses/LICENSE-2.0
+
+BoxTheta NativeGUI is built on the following libraries, which are licensed
+under the Apache License, Version 2.0, and which an application that uses
+BoxTheta NativeGUI includes as well:
+
+  Compose Multiplatform (org.jetbrains.compose), published by JetBrains
+    https://github.com/JetBrains/compose-multiplatform
+    Licence: Apache License, Version 2.0
+
+  Kotlin standard library (org.jetbrains.kotlin), published by JetBrains
+    https://github.com/JetBrains/kotlin
+    Licence: Apache License, Version 2.0
+
+  kotlinx.coroutines (org.jetbrains.kotlinx), published by JetBrains
+    https://github.com/Kotlin/kotlinx.coroutines
+    Licence: Apache License, Version 2.0
+
+  Skiko (org.jetbrains.skiko), published by JetBrains
+    https://github.com/JetBrains/skiko
+    Licence: Apache License, Version 2.0
+
+Compose Multiplatform draws with Skiko. Skiko's native libraries (the
+skiko-awt-runtime jars), which an application that uses BoxTheta NativeGUI
+includes as well, contain Skia, which is licensed under the BSD 3-Clause
+License, not under the Apache License:
+
+  Skia
+    Copyright (c) 2011 Google Inc. All rights reserved.
+    https://skia.org
+    Licence: BSD 3-Clause License
+
+Skia's native build also contains third-party libraries under their own
+licences (among them HarfBuzz, ICU, libpng, libjpeg-turbo, libwebp, zlib, Expat
+and, on Linux, FreeType). JetBrains publishes no list of them and the Skiko
+jars carry no notices for them, so this text does not acknowledge them: an
+application that must list them can take them from the DEPS file of the Skia
+version its Skiko is built from (https://github.com/JetBrains/skia).

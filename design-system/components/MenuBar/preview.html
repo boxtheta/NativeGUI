@@ -1,0 +1,31 @@
+<!-- @dsCard group="Actions" height=370 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>MenuBar — preview</title></head>
+<body>
+<div id="root" style="display:grid;gap:var(--space-4);padding:var(--space-4)"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  var menus = [
+    { label: 'File', mnemonic: 'f', items: [{ id: 'open', label: 'Open store…', mnemonic: 'o', shortcut: '⌘O' }, { id: 'save', label: 'Save', mnemonic: 's', shortcut: '⌘S' }, { separator: true }, { id: 'quit', label: 'Quit', mnemonic: 'q', shortcut: '⌘Q' }] },
+    { label: 'Edit', mnemonic: 'e', items: [{ id: 'undo', label: 'Undo', mnemonic: 'u', shortcut: '⌘Z' }, { id: 'redo', label: 'Redo', mnemonic: 'r', shortcut: '⇧⌘Z' }, { separator: true }, { id: 'rename', label: 'Rename', mnemonic: 'n', shortcut: 'F2' }] },
+    { label: 'View', mnemonic: 'v', items: [
+      { id: 'theme', label: 'Theme', mnemonic: 't', items: [{ id: 'light', label: 'Light', mnemonic: 'l' }, { id: 'dark', label: 'Dark', mnemonic: 'd' }, { separator: true }, { id: 'system', label: 'Follow the system', mnemonic: 'f' }] },
+      { id: 'density', label: 'Row density', mnemonic: 'r', items: [{ id: 'compact', label: 'Compact' }, { id: 'comfortable', label: 'Comfortable' }] },
+      { separator: true }, { id: 'status', label: 'Status bar', mnemonic: 's', shortcut: '⇧⌘B' }] },
+    { label: 'Help', mnemonic: 'h', items: [{ id: 'docs', label: 'Documentation', mnemonic: 'd' }, { id: 'about', label: 'About', mnemonic: 'a' }] }
+  ];
+  // The View menu and its Theme submenu, opened from the keyboard (mnemonics shown).
+  function Open() {
+    React.useEffect(function () {
+      var view = document.querySelectorAll('#bar1 .bt-menubar-title')[2]; if (view) view.click();
+      setTimeout(function () { var row = document.querySelector('#bar1 .bt-menubar-list [aria-haspopup=menu]'); if (row) row.click(); }, 0);
+    }, []);
+    return h('div', { id: 'bar1', style: { border: '1px solid var(--line)', height: '260px', background: 'var(--surface-sunken)' } }, h(B.MenuBar, { menus: menus, label: 'Registry editor' }));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h(Open),
+    h('div', { style: { width: '160px', border: '1px solid var(--line)' } }, h(B.MenuBar, { menus: menus, collapsible: true, label: 'Registry editor, narrow' }))));
+</script>
+</body>
+</html>

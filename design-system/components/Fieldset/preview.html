@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=260 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Fieldset — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(B.Fieldset,{legend:'Store geometry',hint:'Fixed when the store is formatted.',inline:true},h(B.Select,{label:'Segment size',options:['1 KiB','4 KiB','64 KiB'],defaultValue:'4 KiB'}),h(B.NumberField,{label:'Segments',defaultValue:64,min:2,max:65536}),h(B.Select,{label:'Alignment',options:['4','8','16','32','64'],defaultValue:'4'})));
+</script>
+</body>
+</html>

@@ -1,0 +1,875 @@
+public final class org/boxtheta/ui/editors/Endianness : java/lang/Enum {
+	public static final field Big Lorg/boxtheta/ui/editors/Endianness;
+	public static final field Little Lorg/boxtheta/ui/editors/Endianness;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/editors/Endianness;
+	public static fun values ()[Lorg/boxtheta/ui/editors/Endianness;
+}
+
+public final class org/boxtheta/ui/editors/HexBytes {
+	public static final field $stable I
+	public static final field Companion Lorg/boxtheta/ui/editors/HexBytes$Companion;
+	public final fun contentEquals (Lorg/boxtheta/ui/editors/HexBytes;)Z
+	public final fun copyInto ([BIII)V
+	public static synthetic fun copyInto$default (Lorg/boxtheta/ui/editors/HexBytes;[BIIIILjava/lang/Object;)V
+	public final fun delete (II)Lorg/boxtheta/ui/editors/HexBytes;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (I)B
+	public final fun getSize ()I
+	public fun hashCode ()I
+	public final fun indexOf ([BI)I
+	public static synthetic fun indexOf$default (Lorg/boxtheta/ui/editors/HexBytes;[BIILjava/lang/Object;)I
+	public final fun insert (ILorg/boxtheta/ui/editors/HexBytes;)Lorg/boxtheta/ui/editors/HexBytes;
+	public final fun isEmpty ()Z
+	public final fun lastIndexOf ([BI)I
+	public static synthetic fun lastIndexOf$default (Lorg/boxtheta/ui/editors/HexBytes;[BIILjava/lang/Object;)I
+	public final fun overwrite (ILorg/boxtheta/ui/editors/HexBytes;)Lorg/boxtheta/ui/editors/HexBytes;
+	public final fun slice (II)Lorg/boxtheta/ui/editors/HexBytes;
+	public final fun toByteArray ()[B
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/HexBytes$Companion {
+	public final fun getEmpty ()Lorg/boxtheta/ui/editors/HexBytes;
+	public final fun of ([BII)Lorg/boxtheta/ui/editors/HexBytes;
+	public final fun of ([I)Lorg/boxtheta/ui/editors/HexBytes;
+	public static synthetic fun of$default (Lorg/boxtheta/ui/editors/HexBytes$Companion;[BIIILjava/lang/Object;)Lorg/boxtheta/ui/editors/HexBytes;
+	public final fun zeros (I)Lorg/boxtheta/ui/editors/HexBytes;
+}
+
+public final class org/boxtheta/ui/editors/HexChanges {
+	public static final field $stable I
+	public fun <init> (Lorg/boxtheta/ui/editors/HexBytes;)V
+	public final fun count (Lorg/boxtheta/ui/editors/HexBytes;)I
+	public final fun differs (Lorg/boxtheta/ui/editors/HexBytes;)Z
+	public final fun getSaved ()Lorg/boxtheta/ui/editors/HexBytes;
+	public final fun ranges (Lorg/boxtheta/ui/editors/HexBytes;II)Ljava/util/List;
+	public static synthetic fun ranges$default (Lorg/boxtheta/ui/editors/HexChanges;Lorg/boxtheta/ui/editors/HexBytes;IIILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class org/boxtheta/ui/editors/HexColumn : java/lang/Enum {
+	public static final field Hex Lorg/boxtheta/ui/editors/HexColumn;
+	public static final field Text Lorg/boxtheta/ui/editors/HexColumn;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/editors/HexColumn;
+	public static fun values ()[Lorg/boxtheta/ui/editors/HexColumn;
+}
+
+public abstract interface class org/boxtheta/ui/editors/HexEdit {
+	public fun getSizeDelta ()I
+	public fun inverse (Lorg/boxtheta/ui/editors/HexBytes;)Lorg/boxtheta/ui/editors/HexEdit;
+}
+
+public final class org/boxtheta/ui/editors/HexEdit$Batch : org/boxtheta/ui/editors/HexEdit {
+	public static final field $stable I
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lorg/boxtheta/ui/editors/HexEdit$Batch;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/editors/HexEdit$Batch;Ljava/util/List;ILjava/lang/Object;)Lorg/boxtheta/ui/editors/HexEdit$Batch;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEdits ()Ljava/util/List;
+	public fun getSizeDelta ()I
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/editors/HexBytes;)Lorg/boxtheta/ui/editors/HexEdit;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/HexEdit$DefaultImpls {
+	public static fun getSizeDelta (Lorg/boxtheta/ui/editors/HexEdit;)I
+	public static fun inverse (Lorg/boxtheta/ui/editors/HexEdit;Lorg/boxtheta/ui/editors/HexBytes;)Lorg/boxtheta/ui/editors/HexEdit;
+}
+
+public final class org/boxtheta/ui/editors/HexEdit$Delete : org/boxtheta/ui/editors/HexEdit {
+	public static final field $stable I
+	public fun <init> (II)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun copy (II)Lorg/boxtheta/ui/editors/HexEdit$Delete;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/editors/HexEdit$Delete;IIILjava/lang/Object;)Lorg/boxtheta/ui/editors/HexEdit$Delete;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLength ()I
+	public final fun getOffset ()I
+	public fun getSizeDelta ()I
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/editors/HexBytes;)Lorg/boxtheta/ui/editors/HexEdit;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/HexEdit$Insert : org/boxtheta/ui/editors/HexEdit {
+	public static final field $stable I
+	public fun <init> (ILorg/boxtheta/ui/editors/HexBytes;)V
+	public final fun component1 ()I
+	public final fun component2 ()Lorg/boxtheta/ui/editors/HexBytes;
+	public final fun copy (ILorg/boxtheta/ui/editors/HexBytes;)Lorg/boxtheta/ui/editors/HexEdit$Insert;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/editors/HexEdit$Insert;ILorg/boxtheta/ui/editors/HexBytes;ILjava/lang/Object;)Lorg/boxtheta/ui/editors/HexEdit$Insert;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytes ()Lorg/boxtheta/ui/editors/HexBytes;
+	public final fun getOffset ()I
+	public fun getSizeDelta ()I
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/editors/HexBytes;)Lorg/boxtheta/ui/editors/HexEdit;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/HexEdit$Overwrite : org/boxtheta/ui/editors/HexEdit {
+	public static final field $stable I
+	public fun <init> (ILorg/boxtheta/ui/editors/HexBytes;)V
+	public final fun component1 ()I
+	public final fun component2 ()Lorg/boxtheta/ui/editors/HexBytes;
+	public final fun copy (ILorg/boxtheta/ui/editors/HexBytes;)Lorg/boxtheta/ui/editors/HexEdit$Overwrite;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/editors/HexEdit$Overwrite;ILorg/boxtheta/ui/editors/HexBytes;ILjava/lang/Object;)Lorg/boxtheta/ui/editors/HexEdit$Overwrite;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytes ()Lorg/boxtheta/ui/editors/HexBytes;
+	public final fun getOffset ()I
+	public fun getSizeDelta ()I
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/editors/HexBytes;)Lorg/boxtheta/ui/editors/HexEdit;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/HexEditKt {
+	public static final fun apply (Lorg/boxtheta/ui/editors/HexBytes;Lorg/boxtheta/ui/editors/HexEdit;)Lorg/boxtheta/ui/editors/HexBytes;
+}
+
+public final class org/boxtheta/ui/editors/HexEditorDefaults {
+	public static final field $stable I
+	public static final field BYTES_PER_ROW_AUTO I
+	public static final field INSTANCE Lorg/boxtheta/ui/editors/HexEditorDefaults;
+	public static final field LABEL Ljava/lang/String;
+	public static final field MAX_VISIBLE_ROWS I
+	public final fun getBYTES_PER_ROW_CHOICES ()Ljava/util/List;
+}
+
+public final class org/boxtheta/ui/editors/HexEditorKt {
+	public static final fun HexEditor (Lorg/boxtheta/ui/editors/HexBytes;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/editors/HexBytes;Lorg/boxtheta/ui/editors/HexHistory;Ljava/lang/String;Lorg/boxtheta/ui/editors/HexEditorToolbar;ZZZZILjava/lang/Integer;Lorg/boxtheta/ui/editors/Endianness;Ljava/util/List;ILorg/boxtheta/ui/editors/HexEditorView;Lorg/boxtheta/ui/editors/HexInspectorFields;Landroidx/compose/runtime/Composer;III)V
+	public static final fun HexEditor (Lorg/boxtheta/ui/editors/HexBytes;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/editors/HexBytes;Lorg/boxtheta/ui/editors/HexHistory;Ljava/lang/String;ZZZZZILjava/lang/Integer;Lorg/boxtheta/ui/editors/Endianness;Ljava/util/List;ILorg/boxtheta/ui/editors/HexEditorView;Lorg/boxtheta/ui/editors/HexInspectorFields;Landroidx/compose/runtime/Composer;III)V
+	public static final fun HexEditor (Lorg/boxtheta/ui/editors/HexEditorState;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lorg/boxtheta/ui/editors/HexEditorToolbar;ZZZZILjava/lang/Integer;Ljava/util/List;ILorg/boxtheta/ui/editors/HexInspectorFields;Landroidx/compose/runtime/Composer;III)V
+	public static final fun HexEditor (Lorg/boxtheta/ui/editors/HexEditorState;Landroidx/compose/ui/Modifier;Ljava/lang/String;ZZZZZILjava/lang/Integer;Ljava/util/List;ILorg/boxtheta/ui/editors/HexInspectorFields;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class org/boxtheta/ui/editors/HexEditorSpec {
+	public static final field $stable I
+	public static final field GROUP I
+	public static final field INSTANCE Lorg/boxtheta/ui/editors/HexEditorSpec;
+	public static final field LAYOUT_CACHE I
+	public static final field OFFSET_DIGITS I
+	public static final field STATUS_MAX_LINES I
+	public final fun getBodyPaddingH-D9Ej5fM ()F
+	public final fun getBodyPaddingV-D9Ej5fM ()F
+	public final fun getColumnGap-D9Ej5fM ()F
+	public final fun getCursorStroke-D9Ej5fM ()F
+	public final fun getCursorStrokeOther-D9Ej5fM ()F
+	public final fun getRegionGap-D9Ej5fM ()F
+	public final fun getRegionTick-D9Ej5fM ()F
+	public final fun getRegionUnderline-D9Ej5fM ()F
+	public final fun getSTATUS_DROP_ORDER ()Ljava/util/List;
+	public final fun getScrollPerUnit-D9Ej5fM ()F
+	public final fun getScrollbarMinHeight-D9Ej5fM ()F
+	public final fun getScrollbarThickness-D9Ej5fM ()F
+	public final fun getSearchFieldWidth-D9Ej5fM ()F
+	public final fun getStatusLineHeight-D9Ej5fM ()F
+}
+
+public final class org/boxtheta/ui/editors/HexEditorState {
+	public static final field $stable I
+	public fun <init> (Lorg/boxtheta/ui/editors/HexBytes;Lkotlin/jvm/functions/Function2;ILorg/boxtheta/ui/editors/HexEditorView;)V
+	public synthetic fun <init> (Lorg/boxtheta/ui/editors/HexBytes;Lkotlin/jvm/functions/Function2;ILorg/boxtheta/ui/editors/HexEditorView;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun apply (Lorg/boxtheta/ui/editors/HexEdit;)Z
+	public final fun getBytes ()Lorg/boxtheta/ui/editors/HexBytes;
+	public final fun getCanRedo ()Z
+	public final fun getCanUndo ()Z
+	public final fun getChangedCount ()I
+	public final fun getHasChanges ()Z
+	public final fun getHistory ()Lorg/boxtheta/ui/editors/HexHistory;
+	public final fun getInitial ()Lorg/boxtheta/ui/editors/HexBytes;
+	public final fun getMode ()Lorg/boxtheta/ui/editors/HexMode;
+	public final fun getSaved ()Lorg/boxtheta/ui/editors/HexBytes;
+	public final fun getView ()Lorg/boxtheta/ui/editors/HexEditorView;
+	public final fun load (Lorg/boxtheta/ui/editors/HexBytes;)V
+	public final fun markSaved ()V
+	public final fun redo ()Z
+	public final fun setBytes (Lorg/boxtheta/ui/editors/HexBytes;)V
+	public final fun setMode (Lorg/boxtheta/ui/editors/HexMode;)V
+	public final fun toByteArray ()[B
+	public final fun undo ()Z
+}
+
+public final class org/boxtheta/ui/editors/HexEditorStateKt {
+	public static final fun rememberHexEditorState ([BILorg/boxtheta/ui/editors/Endianness;Lkotlin/jvm/functions/Function2;Lorg/boxtheta/ui/editors/HexMode;Landroidx/compose/runtime/Composer;II)Lorg/boxtheta/ui/editors/HexEditorState;
+}
+
+public final class org/boxtheta/ui/editors/HexEditorToolbar : java/lang/Enum {
+	public static final field Compact Lorg/boxtheta/ui/editors/HexEditorToolbar;
+	public static final field Full Lorg/boxtheta/ui/editors/HexEditorToolbar;
+	public static final field None Lorg/boxtheta/ui/editors/HexEditorToolbar;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/editors/HexEditorToolbar;
+	public static fun values ()[Lorg/boxtheta/ui/editors/HexEditorToolbar;
+}
+
+public final class org/boxtheta/ui/editors/HexEditorView {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (ILorg/boxtheta/ui/editors/Endianness;Lorg/boxtheta/ui/editors/HexMode;)V
+	public synthetic fun <init> (ILorg/boxtheta/ui/editors/Endianness;Lorg/boxtheta/ui/editors/HexMode;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAnchor ()Ljava/lang/Integer;
+	public final fun getBytesPerRow ()I
+	public final fun getColumn ()Lorg/boxtheta/ui/editors/HexColumn;
+	public final fun getCursor ()I
+	public final fun getEndianness ()Lorg/boxtheta/ui/editors/Endianness;
+	public final fun getFindMessage ()Ljava/lang/String;
+	public final fun getFindQuery ()Ljava/lang/String;
+	public final fun getGotoError ()Ljava/lang/String;
+	public final fun getGotoText ()Ljava/lang/String;
+	public final fun getMode ()Lorg/boxtheta/ui/editors/HexMode;
+	public final fun getPendingNibble ()I
+	public final fun getSelection ()Lkotlin/ranges/IntRange;
+	public final fun moveTo (I)V
+	public final fun openFind (Ljava/lang/String;Z)V
+	public static synthetic fun openFind$default (Lorg/boxtheta/ui/editors/HexEditorView;Ljava/lang/String;ZILjava/lang/Object;)V
+	public final fun openGoTo (Ljava/lang/String;Z)V
+	public static synthetic fun openGoTo$default (Lorg/boxtheta/ui/editors/HexEditorView;Ljava/lang/String;ZILjava/lang/Object;)V
+	public final fun select (Lkotlin/ranges/IntRange;)V
+	public final fun setAnchor (Ljava/lang/Integer;)V
+	public final fun setBytesPerRow (I)V
+	public final fun setColumn (Lorg/boxtheta/ui/editors/HexColumn;)V
+	public final fun setCursor (I)V
+	public final fun setEndianness (Lorg/boxtheta/ui/editors/Endianness;)V
+	public final fun setFindMessage (Ljava/lang/String;)V
+	public final fun setFindQuery (Ljava/lang/String;)V
+	public final fun setGotoError (Ljava/lang/String;)V
+	public final fun setGotoText (Ljava/lang/String;)V
+	public final fun setMode (Lorg/boxtheta/ui/editors/HexMode;)V
+	public final fun setPendingNibble (I)V
+}
+
+public final class org/boxtheta/ui/editors/HexEditorViewKt {
+	public static final fun rememberHexEditorView (ILorg/boxtheta/ui/editors/Endianness;Lorg/boxtheta/ui/editors/HexMode;Landroidx/compose/runtime/Composer;II)Lorg/boxtheta/ui/editors/HexEditorView;
+}
+
+public final class org/boxtheta/ui/editors/HexHistory {
+	public static final field $stable I
+	public static final field Companion Lorg/boxtheta/ui/editors/HexHistory$Companion;
+	public static final field DEFAULT_LIMIT I
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun clear ()V
+	public final fun getCanRedo ()Z
+	public final fun getCanUndo ()Z
+	public final fun getLimit ()I
+	public final fun getRedoCount ()I
+	public final fun getUndoCount ()I
+	public final fun record (Lorg/boxtheta/ui/editors/HexBytes;Lorg/boxtheta/ui/editors/HexEdit;)V
+	public final fun redo ()Lorg/boxtheta/ui/editors/HexEdit;
+	public final fun seal ()V
+	public final fun undo ()Lorg/boxtheta/ui/editors/HexEdit;
+}
+
+public final class org/boxtheta/ui/editors/HexHistory$Companion {
+}
+
+public final class org/boxtheta/ui/editors/HexInspector {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/editors/HexInspector;
+	public final fun read ([BLorg/boxtheta/ui/editors/Endianness;)Ljava/util/List;
+	public static synthetic fun read$default (Lorg/boxtheta/ui/editors/HexInspector;[BLorg/boxtheta/ui/editors/Endianness;ILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class org/boxtheta/ui/editors/HexInspectorFields {
+	public static final field $stable I
+	public static final field Companion Lorg/boxtheta/ui/editors/HexInspectorFields$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTypes ()Ljava/util/Set;
+	public fun hashCode ()I
+	public final fun shows (Ljava/lang/String;)Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/HexInspectorFields$Companion {
+	public final fun getAll ()Lorg/boxtheta/ui/editors/HexInspectorFields;
+	public final fun getNone ()Lorg/boxtheta/ui/editors/HexInspectorFields;
+	public final fun getUnsigned ()Lorg/boxtheta/ui/editors/HexInspectorFields;
+	public final fun of (Ljava/util/Collection;)Lorg/boxtheta/ui/editors/HexInspectorFields;
+	public final fun of ([Lorg/boxtheta/ui/editors/HexNumberType;)Lorg/boxtheta/ui/editors/HexInspectorFields;
+}
+
+public final class org/boxtheta/ui/editors/HexMode : java/lang/Enum {
+	public static final field Insert Lorg/boxtheta/ui/editors/HexMode;
+	public static final field Overwrite Lorg/boxtheta/ui/editors/HexMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/editors/HexMode;
+	public static fun values ()[Lorg/boxtheta/ui/editors/HexMode;
+}
+
+public final class org/boxtheta/ui/editors/HexNumber {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lorg/boxtheta/ui/editors/HexNumber;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/editors/HexNumber;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/editors/HexNumber;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getType ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/HexNumberType : java/lang/Enum {
+	public static final field F32 Lorg/boxtheta/ui/editors/HexNumberType;
+	public static final field F64 Lorg/boxtheta/ui/editors/HexNumberType;
+	public static final field I16 Lorg/boxtheta/ui/editors/HexNumberType;
+	public static final field I32 Lorg/boxtheta/ui/editors/HexNumberType;
+	public static final field I64 Lorg/boxtheta/ui/editors/HexNumberType;
+	public static final field I8 Lorg/boxtheta/ui/editors/HexNumberType;
+	public static final field U16 Lorg/boxtheta/ui/editors/HexNumberType;
+	public static final field U32 Lorg/boxtheta/ui/editors/HexNumberType;
+	public static final field U64 Lorg/boxtheta/ui/editors/HexNumberType;
+	public static final field U8 Lorg/boxtheta/ui/editors/HexNumberType;
+	public final fun getBytes ()I
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getLabel ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/editors/HexNumberType;
+	public static fun values ()[Lorg/boxtheta/ui/editors/HexNumberType;
+}
+
+public final class org/boxtheta/ui/editors/HexRegion {
+	public static final field $stable I
+	public static final field Companion Lorg/boxtheta/ui/editors/HexRegion$Companion;
+	public fun <init> (Lkotlin/ranges/IntRange;Ljava/lang/String;Lorg/boxtheta/ui/editors/HexRegionTone;Ljava/lang/String;)V
+	public synthetic fun <init> (Lkotlin/ranges/IntRange;Ljava/lang/String;Lorg/boxtheta/ui/editors/HexRegionTone;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lkotlin/ranges/IntRange;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lorg/boxtheta/ui/editors/HexRegionTone;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Lkotlin/ranges/IntRange;Ljava/lang/String;Lorg/boxtheta/ui/editors/HexRegionTone;Ljava/lang/String;)Lorg/boxtheta/ui/editors/HexRegion;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/editors/HexRegion;Lkotlin/ranges/IntRange;Ljava/lang/String;Lorg/boxtheta/ui/editors/HexRegionTone;Ljava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/editors/HexRegion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getRange ()Lkotlin/ranges/IntRange;
+	public final fun getTone ()Lorg/boxtheta/ui/editors/HexRegionTone;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/HexRegion$Companion {
+	public final fun validate (Ljava/util/List;)V
+}
+
+public final class org/boxtheta/ui/editors/HexRegionTone : java/lang/Enum {
+	public static final field Caution Lorg/boxtheta/ui/editors/HexRegionTone;
+	public static final field Fault Lorg/boxtheta/ui/editors/HexRegionTone;
+	public static final field Neutral Lorg/boxtheta/ui/editors/HexRegionTone;
+	public static final field Nominal Lorg/boxtheta/ui/editors/HexRegionTone;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/editors/HexRegionTone;
+	public static fun values ()[Lorg/boxtheta/ui/editors/HexRegionTone;
+}
+
+public final class org/boxtheta/ui/editors/HexText {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/editors/HexText;
+	public final fun byte (I)Ljava/lang/String;
+	public final fun char (I)C
+	public final fun chars ([B)Ljava/lang/String;
+	public final fun format ([B)Ljava/lang/String;
+	public final fun isPrintable (I)Z
+	public final fun offset (J)Ljava/lang/String;
+	public final fun parseBytes (Ljava/lang/String;)[B
+	public final fun parseOffset (Ljava/lang/String;)Ljava/lang/Long;
+	public final fun parseQuery (Ljava/lang/String;)[B
+}
+
+public final class org/boxtheta/ui/editors/Table {
+	public static final field $stable I
+	public static final field Companion Lorg/boxtheta/ui/editors/Table$Companion;
+	public fun <init> (Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun blankRow ()Ljava/util/List;
+	public final fun cell (II)Ljava/lang/String;
+	public final fun columnIndex (Ljava/lang/String;)I
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColumnCount ()I
+	public final fun getColumns ()Ljava/util/List;
+	public final fun getFirstProblem ()Lorg/boxtheta/ui/editors/TableProblem;
+	public final fun getRowCount ()I
+	public final fun getRows ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isValid ()Z
+	public final fun newColumnId ()Ljava/lang/String;
+	public final fun problemAt (II)Ljava/lang/String;
+	public final fun toCsv (CZLjava/lang/String;)Ljava/lang/String;
+	public static synthetic fun toCsv$default (Lorg/boxtheta/ui/editors/Table;CZLjava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+	public final fun validate ()Ljava/util/List;
+}
+
+public final class org/boxtheta/ui/editors/Table$Companion {
+	public final fun cellName (III)Ljava/lang/String;
+	public static synthetic fun cellName$default (Lorg/boxtheta/ui/editors/Table$Companion;IIIILjava/lang/Object;)Ljava/lang/String;
+	public final fun columnName (I)Ljava/lang/String;
+	public final fun fromCsv (Ljava/lang/String;CZLjava/util/List;)Lorg/boxtheta/ui/editors/TableCsvResult;
+	public static synthetic fun fromCsv$default (Lorg/boxtheta/ui/editors/Table$Companion;Ljava/lang/String;CZLjava/util/List;ILjava/lang/Object;)Lorg/boxtheta/ui/editors/TableCsvResult;
+	public final fun getEmpty ()Lorg/boxtheta/ui/editors/Table;
+}
+
+public final class org/boxtheta/ui/editors/TableAlign : java/lang/Enum {
+	public static final field End Lorg/boxtheta/ui/editors/TableAlign;
+	public static final field Start Lorg/boxtheta/ui/editors/TableAlign;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/editors/TableAlign;
+	public static fun values ()[Lorg/boxtheta/ui/editors/TableAlign;
+}
+
+public final class org/boxtheta/ui/editors/TableColumn {
+	public static final field $stable I
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/editors/TableColumnType;Landroidx/compose/ui/unit/Dp;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/editors/TableColumnType;Landroidx/compose/ui/unit/Dp;ZZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun check (Ljava/lang/String;)Ljava/lang/String;
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lorg/boxtheta/ui/editors/TableColumnType;
+	public final fun component4-lTKBWiU ()Landroidx/compose/ui/unit/Dp;
+	public final fun component5 ()Z
+	public final fun component6 ()Z
+	public final fun copy-SII9ooo (Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/editors/TableColumnType;Landroidx/compose/ui/unit/Dp;ZZ)Lorg/boxtheta/ui/editors/TableColumn;
+	public static synthetic fun copy-SII9ooo$default (Lorg/boxtheta/ui/editors/TableColumn;Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/editors/TableColumnType;Landroidx/compose/ui/unit/Dp;ZZILjava/lang/Object;)Lorg/boxtheta/ui/editors/TableColumn;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEditable ()Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getRequired ()Z
+	public final fun getType ()Lorg/boxtheta/ui/editors/TableColumnType;
+	public final fun getWidth-lTKBWiU ()Landroidx/compose/ui/unit/Dp;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class org/boxtheta/ui/editors/TableColumnType {
+	public static final field Companion Lorg/boxtheta/ui/editors/TableColumnType$Companion;
+	public abstract fun check (Ljava/lang/String;)Ljava/lang/String;
+	public fun getAlign ()Lorg/boxtheta/ui/editors/TableAlign;
+	public fun getMonospace ()Z
+	public fun getPlaceholder ()Ljava/lang/String;
+	public abstract fun getTypeName ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/TableColumnType$Boolean : org/boxtheta/ui/editors/TableColumnType {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/editors/TableColumnType$Boolean;
+	public fun check (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAlign ()Lorg/boxtheta/ui/editors/TableAlign;
+	public fun getMonospace ()Z
+	public fun getPlaceholder ()Ljava/lang/String;
+	public fun getTypeName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isChecked (Ljava/lang/String;)Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/TableColumnType$Choice : org/boxtheta/ui/editors/TableColumnType {
+	public static final field $stable I
+	public fun <init> (Ljava/util/List;)V
+	public fun check (Ljava/lang/String;)Ljava/lang/String;
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lorg/boxtheta/ui/editors/TableColumnType$Choice;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/editors/TableColumnType$Choice;Ljava/util/List;ILjava/lang/Object;)Lorg/boxtheta/ui/editors/TableColumnType$Choice;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAlign ()Lorg/boxtheta/ui/editors/TableAlign;
+	public fun getMonospace ()Z
+	public final fun getOptions ()Ljava/util/List;
+	public fun getPlaceholder ()Ljava/lang/String;
+	public fun getTypeName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/TableColumnType$Companion {
+	public final fun parseDecimal (Ljava/lang/String;)Ljava/math/BigDecimal;
+}
+
+public final class org/boxtheta/ui/editors/TableColumnType$Custom : org/boxtheta/ui/editors/TableColumnType {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lorg/boxtheta/ui/editors/TableAlign;ZLjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lorg/boxtheta/ui/editors/TableAlign;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun check (Ljava/lang/String;)Ljava/lang/String;
+	public fun getAlign ()Lorg/boxtheta/ui/editors/TableAlign;
+	public fun getMonospace ()Z
+	public final fun getName ()Ljava/lang/String;
+	public fun getPlaceholder ()Ljava/lang/String;
+	public fun getTypeName ()Ljava/lang/String;
+	public final fun getValidate ()Lkotlin/jvm/functions/Function1;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/TableColumnType$DefaultImpls {
+	public static fun getAlign (Lorg/boxtheta/ui/editors/TableColumnType;)Lorg/boxtheta/ui/editors/TableAlign;
+	public static fun getMonospace (Lorg/boxtheta/ui/editors/TableColumnType;)Z
+	public static fun getPlaceholder (Lorg/boxtheta/ui/editors/TableColumnType;)Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/TableColumnType$Number : org/boxtheta/ui/editors/TableColumnType {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/math/BigDecimal;Ljava/math/BigDecimal;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/math/BigDecimal;Ljava/math/BigDecimal;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun check (Ljava/lang/String;)Ljava/lang/String;
+	public final fun component1 ()Ljava/math/BigDecimal;
+	public final fun component2 ()Ljava/math/BigDecimal;
+	public final fun component3 ()Ljava/lang/Integer;
+	public final fun copy (Ljava/math/BigDecimal;Ljava/math/BigDecimal;Ljava/lang/Integer;)Lorg/boxtheta/ui/editors/TableColumnType$Number;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/editors/TableColumnType$Number;Ljava/math/BigDecimal;Ljava/math/BigDecimal;Ljava/lang/Integer;ILjava/lang/Object;)Lorg/boxtheta/ui/editors/TableColumnType$Number;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAlign ()Lorg/boxtheta/ui/editors/TableAlign;
+	public final fun getDecimals ()Ljava/lang/Integer;
+	public final fun getMax ()Ljava/math/BigDecimal;
+	public final fun getMin ()Ljava/math/BigDecimal;
+	public fun getMonospace ()Z
+	public fun getPlaceholder ()Ljava/lang/String;
+	public fun getTypeName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/TableColumnType$Text : org/boxtheta/ui/editors/TableColumnType {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/editors/TableColumnType$Text;
+	public fun check (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAlign ()Lorg/boxtheta/ui/editors/TableAlign;
+	public fun getMonospace ()Z
+	public fun getPlaceholder ()Ljava/lang/String;
+	public fun getTypeName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/TableCsv {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/editors/TableCsv;
+	public final fun fromTsv (Ljava/lang/String;)Ljava/util/List;
+	public final fun quote (Ljava/lang/String;C)Ljava/lang/String;
+	public final fun read (Ljava/lang/String;CZLjava/util/List;)Lorg/boxtheta/ui/editors/TableCsvResult;
+	public static synthetic fun read$default (Lorg/boxtheta/ui/editors/TableCsv;Ljava/lang/String;CZLjava/util/List;ILjava/lang/Object;)Lorg/boxtheta/ui/editors/TableCsvResult;
+	public final fun toTsv (Ljava/util/List;)Ljava/lang/String;
+	public final fun write (Lorg/boxtheta/ui/editors/Table;CZLjava/lang/String;)Ljava/lang/String;
+	public static synthetic fun write$default (Lorg/boxtheta/ui/editors/TableCsv;Lorg/boxtheta/ui/editors/Table;CZLjava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public abstract interface class org/boxtheta/ui/editors/TableCsvResult {
+	public fun getOrThrow ()Lorg/boxtheta/ui/editors/Table;
+}
+
+public final class org/boxtheta/ui/editors/TableCsvResult$DefaultImpls {
+	public static fun getOrThrow (Lorg/boxtheta/ui/editors/TableCsvResult;)Lorg/boxtheta/ui/editors/Table;
+}
+
+public final class org/boxtheta/ui/editors/TableCsvResult$Failure : org/boxtheta/ui/editors/TableCsvResult {
+	public static final field $stable I
+	public fun <init> (IILjava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (IILjava/lang/String;)Lorg/boxtheta/ui/editors/TableCsvResult$Failure;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/editors/TableCsvResult$Failure;IILjava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/editors/TableCsvResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColumn ()I
+	public final fun getLine ()I
+	public final fun getMessage ()Ljava/lang/String;
+	public fun getOrThrow ()Lorg/boxtheta/ui/editors/Table;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/TableCsvResult$Success : org/boxtheta/ui/editors/TableCsvResult {
+	public static final field $stable I
+	public fun <init> (Lorg/boxtheta/ui/editors/Table;Ljava/util/List;)V
+	public synthetic fun <init> (Lorg/boxtheta/ui/editors/Table;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/boxtheta/ui/editors/Table;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Lorg/boxtheta/ui/editors/Table;Ljava/util/List;)Lorg/boxtheta/ui/editors/TableCsvResult$Success;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/editors/TableCsvResult$Success;Lorg/boxtheta/ui/editors/Table;Ljava/util/List;ILjava/lang/Object;)Lorg/boxtheta/ui/editors/TableCsvResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getOrThrow ()Lorg/boxtheta/ui/editors/Table;
+	public final fun getRaggedRows ()Ljava/util/List;
+	public final fun getTable ()Lorg/boxtheta/ui/editors/Table;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class org/boxtheta/ui/editors/TableEdit {
+	public abstract fun inverse (Lorg/boxtheta/ui/editors/Table;)Lorg/boxtheta/ui/editors/TableEdit;
+	public fun isStructural ()Z
+}
+
+public final class org/boxtheta/ui/editors/TableEdit$Batch : org/boxtheta/ui/editors/TableEdit {
+	public static final field $stable I
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lorg/boxtheta/ui/editors/TableEdit$Batch;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/editors/TableEdit$Batch;Ljava/util/List;ILjava/lang/Object;)Lorg/boxtheta/ui/editors/TableEdit$Batch;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEdits ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/editors/Table;)Lorg/boxtheta/ui/editors/TableEdit;
+	public fun isStructural ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/TableEdit$DefaultImpls {
+	public static fun isStructural (Lorg/boxtheta/ui/editors/TableEdit;)Z
+}
+
+public final class org/boxtheta/ui/editors/TableEdit$InsertColumns : org/boxtheta/ui/editors/TableEdit {
+	public static final field $stable I
+	public fun <init> (ILjava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (ILjava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (ILjava/util/List;Ljava/util/List;)Lorg/boxtheta/ui/editors/TableEdit$InsertColumns;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/editors/TableEdit$InsertColumns;ILjava/util/List;Ljava/util/List;ILjava/lang/Object;)Lorg/boxtheta/ui/editors/TableEdit$InsertColumns;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAt ()I
+	public final fun getCells ()Ljava/util/List;
+	public final fun getColumns ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/editors/Table;)Lorg/boxtheta/ui/editors/TableEdit;
+	public fun isStructural ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/TableEdit$InsertRows : org/boxtheta/ui/editors/TableEdit {
+	public static final field $stable I
+	public fun <init> (ILjava/util/List;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (ILjava/util/List;)Lorg/boxtheta/ui/editors/TableEdit$InsertRows;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/editors/TableEdit$InsertRows;ILjava/util/List;ILjava/lang/Object;)Lorg/boxtheta/ui/editors/TableEdit$InsertRows;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAt ()I
+	public final fun getRows ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/editors/Table;)Lorg/boxtheta/ui/editors/TableEdit;
+	public fun isStructural ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/TableEdit$MoveRows : org/boxtheta/ui/editors/TableEdit {
+	public static final field $stable I
+	public fun <init> (III)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun copy (III)Lorg/boxtheta/ui/editors/TableEdit$MoveRows;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/editors/TableEdit$MoveRows;IIIILjava/lang/Object;)Lorg/boxtheta/ui/editors/TableEdit$MoveRows;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCount ()I
+	public final fun getFrom ()I
+	public final fun getTo ()I
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/editors/Table;)Lorg/boxtheta/ui/editors/TableEdit;
+	public fun isStructural ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/TableEdit$RemoveColumns : org/boxtheta/ui/editors/TableEdit {
+	public static final field $stable I
+	public fun <init> (II)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun copy (II)Lorg/boxtheta/ui/editors/TableEdit$RemoveColumns;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/editors/TableEdit$RemoveColumns;IIILjava/lang/Object;)Lorg/boxtheta/ui/editors/TableEdit$RemoveColumns;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAt ()I
+	public final fun getCount ()I
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/editors/Table;)Lorg/boxtheta/ui/editors/TableEdit;
+	public fun isStructural ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/TableEdit$RemoveRows : org/boxtheta/ui/editors/TableEdit {
+	public static final field $stable I
+	public fun <init> (II)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun copy (II)Lorg/boxtheta/ui/editors/TableEdit$RemoveRows;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/editors/TableEdit$RemoveRows;IIILjava/lang/Object;)Lorg/boxtheta/ui/editors/TableEdit$RemoveRows;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAt ()I
+	public final fun getCount ()I
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/editors/Table;)Lorg/boxtheta/ui/editors/TableEdit;
+	public fun isStructural ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/TableEdit$SetCells : org/boxtheta/ui/editors/TableEdit {
+	public static final field $stable I
+	public fun <init> (IILjava/util/List;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (IILjava/util/List;)Lorg/boxtheta/ui/editors/TableEdit$SetCells;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/editors/TableEdit$SetCells;IILjava/util/List;ILjava/lang/Object;)Lorg/boxtheta/ui/editors/TableEdit$SetCells;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColumn ()I
+	public final fun getRow ()I
+	public final fun getValues ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/editors/Table;)Lorg/boxtheta/ui/editors/TableEdit;
+	public fun isStructural ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/TableEdit$SetColumn : org/boxtheta/ui/editors/TableEdit {
+	public static final field $stable I
+	public fun <init> (ILorg/boxtheta/ui/editors/TableColumn;)V
+	public final fun component1 ()I
+	public final fun component2 ()Lorg/boxtheta/ui/editors/TableColumn;
+	public final fun copy (ILorg/boxtheta/ui/editors/TableColumn;)Lorg/boxtheta/ui/editors/TableEdit$SetColumn;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/editors/TableEdit$SetColumn;ILorg/boxtheta/ui/editors/TableColumn;ILjava/lang/Object;)Lorg/boxtheta/ui/editors/TableEdit$SetColumn;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColumn ()Lorg/boxtheta/ui/editors/TableColumn;
+	public final fun getIndex ()I
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/editors/Table;)Lorg/boxtheta/ui/editors/TableEdit;
+	public fun isStructural ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/TableEditKt {
+	public static final fun apply (Lorg/boxtheta/ui/editors/Table;Lorg/boxtheta/ui/editors/TableEdit;)Lorg/boxtheta/ui/editors/Table;
+}
+
+public final class org/boxtheta/ui/editors/TableEditorDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/editors/TableEditorDefaults;
+	public static final field LABEL Ljava/lang/String;
+	public static final field MAX_VISIBLE_ROWS I
+}
+
+public final class org/boxtheta/ui/editors/TableEditorKt {
+	public static final fun TableEditor (Lorg/boxtheta/ui/editors/Table;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/editors/TableHistory;Ljava/lang/String;ZZZZZZILjava/lang/Integer;ZILkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lorg/boxtheta/ui/editors/TableEditorView;Landroidx/compose/runtime/Composer;III)V
+	public static final fun TableEditor (Lorg/boxtheta/ui/editors/TableEditorState;Landroidx/compose/ui/Modifier;Ljava/lang/String;ZZZZZZILjava/lang/Integer;ZILkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class org/boxtheta/ui/editors/TableEditorState {
+	public static final field $stable I
+	public fun <init> (Lorg/boxtheta/ui/editors/Table;Lkotlin/jvm/functions/Function2;ILorg/boxtheta/ui/editors/TableEditorView;)V
+	public synthetic fun <init> (Lorg/boxtheta/ui/editors/Table;Lkotlin/jvm/functions/Function2;ILorg/boxtheta/ui/editors/TableEditorView;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun apply (Lorg/boxtheta/ui/editors/TableEdit;)Z
+	public final fun focusCell (II)V
+	public final fun getCanRedo ()Z
+	public final fun getCanUndo ()Z
+	public final fun getFirstProblem ()Lorg/boxtheta/ui/editors/TableProblem;
+	public final fun getFirstRowNumber ()I
+	public final fun getHasChanges ()Z
+	public final fun getHistory ()Lorg/boxtheta/ui/editors/TableHistory;
+	public final fun getInitial ()Lorg/boxtheta/ui/editors/Table;
+	public final fun getSaved ()Lorg/boxtheta/ui/editors/Table;
+	public final fun getTable ()Lorg/boxtheta/ui/editors/Table;
+	public final fun getView ()Lorg/boxtheta/ui/editors/TableEditorView;
+	public final fun isValid ()Z
+	public final fun load (Lorg/boxtheta/ui/editors/Table;)V
+	public final fun markSaved ()V
+	public final fun redo ()Z
+	public final fun setFirstRowNumber (I)V
+	public final fun setTable (Lorg/boxtheta/ui/editors/Table;)V
+	public final fun undo ()Z
+}
+
+public final class org/boxtheta/ui/editors/TableEditorStateKt {
+	public static final fun rememberTableEditorState (Lorg/boxtheta/ui/editors/Table;Lkotlin/jvm/functions/Function2;ILandroidx/compose/runtime/Composer;II)Lorg/boxtheta/ui/editors/TableEditorState;
+	public static final fun rememberTableEditorView (ILandroidx/compose/runtime/Composer;II)Lorg/boxtheta/ui/editors/TableEditorView;
+}
+
+public final class org/boxtheta/ui/editors/TableEditorView {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun edit (Ljava/lang/String;)V
+	public final fun focusCell (II)V
+	public final fun getColumn ()I
+	public final fun getEditing ()Z
+	public final fun getExtentColumn ()I
+	public final fun getExtentRow ()I
+	public final fun getFirstRowNumber ()I
+	public final fun getRow ()I
+	public final fun getSelection ()Lorg/boxtheta/ui/editors/TableRange;
+	public final fun openChoices ()V
+	public final fun openMenu-jo-Fl9I (J)V
+	public final fun select (IIII)V
+	public static synthetic fun select$default (Lorg/boxtheta/ui/editors/TableEditorView;IIIIILjava/lang/Object;)V
+	public final fun setFirstRowNumber (I)V
+}
+
+public final class org/boxtheta/ui/editors/TableHistory {
+	public static final field $stable I
+	public static final field Companion Lorg/boxtheta/ui/editors/TableHistory$Companion;
+	public static final field DEFAULT_LIMIT I
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun clear ()V
+	public final fun getCanRedo ()Z
+	public final fun getCanUndo ()Z
+	public final fun getRedoCount ()I
+	public final fun getUndoCount ()I
+	public final fun record (Lorg/boxtheta/ui/editors/Table;Lorg/boxtheta/ui/editors/TableEdit;)V
+	public final fun redo ()Lorg/boxtheta/ui/editors/TableEdit;
+	public final fun undo ()Lorg/boxtheta/ui/editors/TableEdit;
+}
+
+public final class org/boxtheta/ui/editors/TableHistory$Companion {
+}
+
+public final class org/boxtheta/ui/editors/TableProblem {
+	public static final field $stable I
+	public fun <init> (IILjava/lang/String;I)V
+	public synthetic fun <init> (IILjava/lang/String;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()I
+	public final fun copy (IILjava/lang/String;I)Lorg/boxtheta/ui/editors/TableProblem;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/editors/TableProblem;IILjava/lang/String;IILjava/lang/Object;)Lorg/boxtheta/ui/editors/TableProblem;
+	public final fun describe (I)Ljava/lang/String;
+	public static synthetic fun describe$default (Lorg/boxtheta/ui/editors/TableProblem;IILjava/lang/Object;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColumn ()I
+	public final fun getFirstRowNumber ()I
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getRow ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/editors/TableRange {
+	public static final field $stable I
+	public fun <init> (IIII)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun contains (Lkotlin/Pair;)Z
+	public final fun copy (IIII)Lorg/boxtheta/ui/editors/TableRange;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/editors/TableRange;IIIIILjava/lang/Object;)Lorg/boxtheta/ui/editors/TableRange;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBottom ()I
+	public final fun getColumns ()I
+	public final fun getLeft ()I
+	public final fun getRight ()I
+	public final fun getRows ()I
+	public final fun getTop ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Data" height=150 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Readout — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(200px,1fr))',gap:'16px'}},h(B.Readout,{label:'Fmax, post-route',value:'452.3',unit:'MHz',state:'nominal',live:true,detail:'target 450.0 \u00b7 WNS +0.112 ns'}),h(B.Readout,{label:'LUT utilization',value:'71.5',unit:'%',state:'caution',detail:'budget 75.0 %'}),h(B.Readout,{label:'Failing tests',value:'3',unit:'of 212',state:'fault',detail:'regression #1284 \u00b7 2026-09-23T02:00Z'})));
+</script>
+</body>
+</html>

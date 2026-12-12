@@ -1,0 +1,13 @@
+<!-- @dsCard group="Forms" height=400 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Combobox — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(B.Combobox,{label:'Value type',placeholder:'Choose a type',defaultValue:'u32',hint:'Type to filter',options:[{value:'none',label:'none',hint:'0 B'},{value:'bool',label:'bool',hint:'1 B'},{value:'u8',label:'u8',hint:'1 B'},{value:'u16',label:'u16',hint:'2 B'},{value:'u32',label:'u32',hint:'4 B'},{value:'u64',label:'u64',hint:'8 B'},{value:'f64',label:'f64',hint:'8 B'},{value:'string',label:'string'},{value:'bytes',label:'bytes'},{value:'uuid',label:'uuid',hint:'16 B'},{value:'timestamp',label:'timestamp',hint:'8 B'},{value:'sealed',label:'sealed',disabled:true}]}),
+    h(B.Combobox,{label:'Byte order',defaultValue:'le',maxWidth:180,hint:'Capped at 180 px.',options:[{value:'le',label:'Little endian'},{value:'be',label:'Big endian'}]})));
+</script>
+</body>
+</html>

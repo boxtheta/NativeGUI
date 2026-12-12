@@ -1,0 +1,14 @@
+<!-- @dsCard group="Forms" height=190 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>SearchField — preview</title></head>
+<body>
+<div id="root" class="bt-row" style="align-items:flex-end"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(B.SearchField,{label:'Find',placeholder:'Find a key or value',defaultValue:'ifaces'}),h(B.SearchField,{label:'Filter signals',hideLabel:true,placeholder:'Filter signals'}),
+    h('div',{className:'bt-row',style:{flexBasis:'100%',padding:0,alignItems:'flex-end'}},
+      h(B.SearchField,{label:'Find in log',placeholder:'Text to find',maxWidth:200,hint:'Enter finds the next match.',onSubmit:function(){}}))));
+</script>
+</body>
+</html>

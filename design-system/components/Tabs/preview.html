@@ -1,0 +1,13 @@
+<!-- @dsCard group="Navigation" height=190 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Tabs — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(B.Tabs,{label:'Core views',defaultValue:'ports',items:[{id:'overview',label:'Overview',content:'Summary.'},{id:'ports',label:'Ports',count:14,content:h('p',{className:'body-sm',style:{margin:0}},'14 ports across 2 clock domains: clk_s, clk_m.')},{id:'regs',label:'Registers',count:9,content:'Register map.'},{id:'timing',label:'Timing',content:'Timing.'}]}),
+    h('div',{style:{maxWidth:360}},h(B.Tabs,{label:'Report chapters',defaultValue:'power',items:['Summary','Clocks','Timing','Utilization','Placement','Routing','Power'].map(function(l){return {id:l.toLowerCase(),label:l}})}))));
+</script>
+</body>
+</html>

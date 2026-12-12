@@ -1,0 +1,27 @@
+<!-- @dsCard group="Actions" height=450 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ContextMenu — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<div id="sub" class="bt-stack" style="padding-top:0"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  var items = [{id:'new-node',label:'New node'},{id:'new-value',label:'New value'},{id:'rename',label:'Rename',shortcut:'F2'},{separator:true},{id:'delete',label:'Delete',danger:true,shortcut:'Del'}];
+  function Demo(){ var s = React.useState('—');
+    return h(B.ContextMenu,{items:items,onSelect:s[1]},
+      h('div',{tabIndex:0,style:{display:'grid',placeItems:'center',height:'180px',border:'1px dashed var(--line-strong)',color:'var(--ink-muted)',fontSize:'14px'}},'Right-click here, or focus and press the context-menu key. Last choice: '+s[0])); }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+  // Placed by the app (position), with its Copy as submenu opened from the keyboard.
+  var rowItems = [{id:'open',label:'Open'},{id:'copy',label:'Copy as',items:[{id:'copy-path',label:'Path'},{id:'copy-hex',label:'Value (hex)'},{id:'copy-json',label:'Subtree (JSON)'}]},{separator:true},{id:'delete',label:'Delete',danger:true,shortcut:'Del'}];
+  function Placed() {
+    var box = React.useRef(null), p = React.useState(null), pos = p[0], setPos = p[1];
+    React.useLayoutEffect(function () { var r = box.current.getBoundingClientRect(); setPos({ x: r.left + 24, y: r.top + 16 }); }, []);
+    React.useEffect(function () { if (!pos) return; var row = document.querySelector('.bt-menu-fixed [aria-haspopup=menu]'); if (row) row.click(); }, [pos]);
+    return h('div',{ref:box,style:{height:'200px',border:'1px dashed var(--line-strong)'}},
+      h(B.ContextMenu,{items:rowItems,position:pos,label:'Key actions',onClose:function(){}}));
+  }
+  ReactDOM.createRoot(document.getElementById('sub')).render(h(Placed));
+</script>
+</body>
+</html>

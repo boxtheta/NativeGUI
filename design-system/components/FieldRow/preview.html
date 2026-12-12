@@ -1,0 +1,31 @@
+<!-- @dsCard group="Forms" height=420 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>FieldRow — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,
+    h(B.FieldRow,{label:'Bitstream'},
+      h(B.TextField,{label:'Bitstream file',defaultValue:'dma_core_top.bit',hint:'Built 2026-12-09T22:41Z.'}),
+      h(B.Button,null,'Browse…'),
+      h(B.Button,{variant:'primary'},'Program')),
+    h(B.FieldRow,{label:'Target'},
+      h(B.TextField,{label:'Host',defaultValue:'rig-07',error:'Host not reachable.'}),
+      h(B.NumberField,{label:'Port',defaultValue:3121,maxWidth:140}),
+      h(B.Select,{label:'Cable',defaultValue:'jtag',options:[{value:'jtag',label:'JTAG'},{value:'swd',label:'SWD'}]}),
+      h(B.Button,null,'Connect')),
+    h(B.FieldRow,{label:'Find'},
+      h(B.SearchField,{label:'Find',hideLabel:true,placeholder:'Find a signal'}),
+      h(B.Button,{size:'sm',variant:'ghost'},'Previous'),
+      h(B.Button,{size:'sm',variant:'ghost'},'Next')),
+    h('div',{style:{maxWidth:360,outline:'1px dashed var(--line)'}},
+      h(B.FieldRow,{label:'Narrow'},
+        h(B.TextField,{label:'Name',defaultValue:'uplink'}),
+        h(B.NumberField,{label:'VLAN',defaultValue:20,maxWidth:120}),
+        h(B.Select,{label:'Mode',defaultValue:'access',options:[{value:'access',label:'Access'},{value:'trunk',label:'Trunk'}]}),
+        h(B.Button,null,'Add')))));
+</script>
+</body>
+</html>

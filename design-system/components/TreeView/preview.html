@@ -1,0 +1,50 @@
+<!-- @dsCard group="Navigation" height=630 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>TreeView — preview</title></head>
+<body>
+<div id="root" style="display:flex;gap:var(--space-6);align-items:flex-start;padding:var(--space-4)"></div>
+<div id="lazy" style="display:flex;gap:var(--space-6);align-items:flex-start;padding:0 var(--space-4) var(--space-4)"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  function rename(list, id, label) { return list.map(function (n) { return n.id === id ? Object.assign({}, n, { label: label }) : (n.children ? Object.assign({}, n, { children: rename(n.children, id, label) }) : n); }); }
+  function Demo() {
+    var s = React.useState([
+      { id: 'hw', label: 'hw', children: [
+        { id: 'hw/net', label: 'net', children: [
+          { id: 'hw/net/ifaces', label: 'ifaces', count: 2, children: [{ id: 'hw/net/ifaces/eth0', label: 'eth0' }, { id: 'hw/net/ifaces/eth1', label: 'eth1' }] },
+          { id: 'hw/net/routes', label: 'routes' }] },
+        { id: 'hw/clock', label: 'clock', hasChildren: true }] },
+      { id: 'app', label: 'app', hasChildren: true },
+      { id: 'boot', label: 'boot', disabled: true }
+    ]), nodes = s[0], setNodes = s[1];
+    var sel = React.useState('hw/net/ifaces/eth0');
+    var load = function (id) { return new Promise(function (ok) { setTimeout(function () { ok([{ id: id + '/source', label: 'source' }, { id: id + '/drift', label: 'drift' }]); }, 900); }); };
+    return h(React.Fragment, null,
+      h('div', { style: { width: '280px', height: '360px', border: '1px solid var(--line)' } },
+        h(B.TreeView, { label: 'Registry', mono: true, nodes: nodes, selectedId: sel[0], onSelect: sel[1],
+          defaultExpandedIds: ['hw', 'hw/net', 'hw/net/ifaces'], loadChildren: load,
+          onRename: function (id, label) { setNodes(rename(nodes, id, label)); } })),
+      h('div', { style: { display: 'grid', gap: 'var(--space-2)' } },
+        h(B.Readout, { label: 'Selected', value: sel[0] || '—' }),
+        h('p', { style: { margin: 0, maxWidth: '280px', fontSize: '14px', lineHeight: '22px', color: 'var(--ink-muted)' } },
+          'Arrow keys move, → and ← open and close, F2 renames. clock and app load their children when opened.')));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+  // showLoadState: a first load under way (sensors) and one that failed (log), with Retry.
+  function Lazy() {
+    var load = function (id) {
+      if (id === 'sensors') return new Promise(function () {});
+      return new Promise(function (ok, fail) { setTimeout(function () { fail(new Error('store not reachable')); }, 50); });
+    };
+    return h(React.Fragment, null,
+      h('div', { style: { width: '280px', height: '200px', border: '1px solid var(--line)' } },
+        h(B.TreeView, { label: 'Board', mono: true, showLoadState: true, loadChildren: load, defaultSelectedId: 'log', defaultExpandedIds: ['sensors', 'log'],
+          nodes: [{ id: 'sensors', label: 'sensors', hasChildren: true }, { id: 'log', label: 'log', hasChildren: true }, { id: 'fw', label: 'fw', hasChildren: true }] })),
+      h('p', { style: { margin: 0, maxWidth: '280px', fontSize: '14px', lineHeight: '22px', color: 'var(--ink-muted)' } },
+        'With showLoadState: sensors is loading, log failed to load. Retry or \u2192 on log tries again.'));
+  }
+  ReactDOM.createRoot(document.getElementById('lazy')).render(h(Lazy));
+</script>
+</body>
+</html>

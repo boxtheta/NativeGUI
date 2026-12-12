@@ -1,0 +1,18 @@
+# Build output of the root project and of each module. Anchored, because a bare `build/` also ignored the
+# source package org/boxtheta/build in build-logic.
+/build/
+/*/build/
+.gradle/
+.kotlin/
+.idea/
+*.iml
+.DS_Store
+node_modules/
+local.properties
+__pycache__/
+.env
+# Claude Code: per-session worktrees and personal settings.
+.claude/worktrees/
+.claude/settings.local.json
+# The marker tools/public-export leaves in its output directory (ignored in the public repository too).
+/.public-export-marker

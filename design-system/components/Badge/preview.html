@@ -1,0 +1,12 @@
+<!-- @dsCard group="Content" height=100 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Badge — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'bt-row',style:{fontSize:'14px'}},h('span',null,'Pending batch ',h(B.Badge,{tone:'signal',label:'changes'},2)),h('span',null,'Regressions ',h(B.Badge,null,14)),h('span',null,'Segments ',h(B.Badge,null,'12 / 64'))));
+</script>
+</body>
+</html>

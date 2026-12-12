@@ -1,0 +1,12 @@
+<!-- @dsCard group="Actions" height=96 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>IconButton — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'bt-row'},h(B.IconButton,{label:'Add value'},'+'),h(B.IconButton,{label:'Remove value'},'−'),h(B.IconButton,{label:'Close panel',variant:'secondary'},'×'),h(B.IconButton,{label:'Open in new window',size:'sm'},'↗'),h(B.IconButton,{label:'Download',size:'lg',variant:'primary'},'↓'),h(B.IconButton,{label:'Next',disabled:true},'→')));
+</script>
+</body>
+</html>

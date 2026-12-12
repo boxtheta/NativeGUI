@@ -1,0 +1,19 @@
+<!-- @dsCard group="Overlays" height=330 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Drawer — preview</title></head>
+<body>
+<div id="root" class="bt-stack" style="max-width:420px"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  function Opener() {
+    var o = React.useState(false), close = function(){o[1](false)};
+    return h('div',null,h(B.Button,{onClick:function(){o[1](true)}},'Edit label\u2026'),
+      h(B.Drawer,{open:o[0],onClose:close,title:'Edit label',initialFocus:'drawer-label',actions:[h(B.Button,{key:'c',onClick:close},'Cancel'),h(B.Button,{key:'s',variant:'primary',onClick:close},'Set value')]},
+        h(B.TextField,{id:'drawer-label',label:'Value',defaultValue:'uplink',hint:'string, at most 32 bytes',onSubmit:close})));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(B.Drawer,{inline:true,title:'Edit mtu',onClose:function(){},actions:[h(B.Button,{key:'c'},'Cancel'),h(B.Button,{key:'s',variant:'primary'},'Set value')]},h(B.NumberField,{label:'Value',defaultValue:1500,unit:'B',hint:'u32'})),
+    h(Opener)));
+</script>
+</body>
+</html>

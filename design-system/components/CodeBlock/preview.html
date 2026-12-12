@@ -1,0 +1,12 @@
+<!-- @dsCard group="Content" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>CodeBlock — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(B.CodeBlock,{filename:'top.sv',language:'SystemVerilog',lineNumbers:true,code:'dma_core #(.DATA_WIDTH(64)) u_dma (\n  .clk_s(clk_s), .clk_m(clk_m), .rst_n(rst_n),\n  .irq_o(irq)\n);'}));
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Feedback" height=56 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Spinner — preview</title></head>
+<body>
+<div id="root" class="bt-row"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(B.Spinner,{size:'sm'}),h(B.Spinner,null),h('span',{style:{color:'var(--signal)'}},h(B.Spinner,{size:'lg'})),h('span',{className:'body-sm'},'Loading ports\u2026')));
+</script>
+</body>
+</html>

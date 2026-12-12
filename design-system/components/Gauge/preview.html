@@ -1,0 +1,36 @@
+<!-- @dsCard group="Data" height=480 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Gauge — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  var railZones = [{from:3.0,to:3.135,state:'fault'},{from:3.135,to:3.2,state:'caution'},{from:3.4,to:3.465,state:'caution'},{from:3.465,to:3.6,state:'fault'}];
+  var tjZones = [{from:85,to:100,state:'caution'},{from:100,to:125,state:'fault'}];
+  function Demo() {
+    var s = React.useState(61.4), load = s[0], setLoad = s[1];
+    React.useEffect(function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var id = setInterval(function () { setLoad(function (v) { return Math.max(35, Math.min(88, v + (Math.random() - 0.5) * 9)); }); }, 1400);
+      return function () { clearInterval(id); };
+    }, []);
+    var row = {display:'flex',flexWrap:'wrap',gap:'32px',alignItems:'flex-start'};
+    return h('div',{style:{display:'grid',gap:'32px'}},
+      h('div',{style:row},
+        h(B.Gauge,{label:'CAN0 bus load',value:load,valueText:load.toFixed(1),unit:'%',ticks:10,live:true,detail:'500 kbit/s · 1 s window'}),
+        h(B.Gauge,{label:'VDD 3V3 rail',value:3.312,valueText:'3.312',unit:'V',min:3.0,max:3.6,minText:'3.0',zones:railZones,target:3.3,ticks:6,state:'nominal',detail:'tolerance ± 5 %'}),
+        h(B.Gauge,{label:'Junction temp',value:91.5,valueText:'91.5',unit:'°C',min:-40,max:125,zones:tjZones,detail:'limit 100.0 °C'}),
+        h(B.Gauge,{label:'Fan 2 speed',min:0,max:6000,maxText:'6 000',unit:'rpm',state:'standby',detail:'no tach signal'}),
+        h(B.Gauge,{critical:true,label:'Coolant pump',min:0,max:6000,maxText:'6 000',unit:'rpm',detail:'last 4 210 rpm \u00b7 14:02:11Z'}),
+        h(B.Gauge,{critical:true,acknowledged:true,label:'VDD 1V8 monitor',min:1.6,max:2.0,minText:'1.6',maxText:'2.0',unit:'V',detail:'ack 14:03:40Z'})),
+      h('div',{style:row},
+        h(B.Gauge,{sweep:180,label:'CPU load, core 0',value:38.2,valueText:'38.2',unit:'%',ticks:4}),
+        h(B.Gauge,{sweep:180,label:'Deadline margin',value:0.31,valueText:'0.31',unit:'ms',min:0,max:5,maxText:'5.00',zones:[{from:0,to:0.5,state:'fault'},{from:0.5,to:1,state:'caution'}],detail:'budget 5.00 ms'}),
+        h(B.Gauge,{size:'sm',label:'Heap',value:72,unit:'%'}),
+        h(B.Gauge,{size:'sm',sweep:180,label:'Stack',value:41,unit:'%'})));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

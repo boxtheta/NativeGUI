@@ -1,0 +1,15 @@
+<!-- @dsCard group="Forms" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Select — preview</title></head>
+<body>
+<div id="root" class="bt-row"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(B.Select,{label:'Target family',defaultValue:'ku',options:[{value:'a7',label:'Artix-7'},{value:'ku',label:'Kintex UltraScale+'},{value:'agx',label:'Agilex 7'}]}),h(B.Select,{label:'Speed grade',defaultValue:'',placeholder:'Select\u2026',options:['-1','-2','-3'],error:'Choose a speed grade.'}),
+    h('div',{className:'bt-row',style:{flexBasis:'100%',padding:0,alignItems:'flex-end'}},
+      h(B.Select,{label:'Part',defaultValue:'ku5p',maxWidth:180,options:[{value:'ku5p',label:'XCKU5P-2FFVB676E'},{value:'ku3p',label:'XCKU3P-2FFVB676E'}]}),
+      h(B.Select,{label:'Radix',hideLabel:true,defaultValue:'hex',options:[{value:'dec',label:'Decimal'},{value:'hex',label:'Hexadecimal'}]}))));
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!-- @dsCard group="Layout" height=750 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ResponsiveShell — preview</title></head>
+<body>
+<div id="root" style="display:grid;gap:var(--space-4);padding:var(--space-4)"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  var sections = [
+    { id: 'board', title: 'Board', items: [{ href: '#', label: 'Overview' }, { href: '#', label: 'Sensors', count: 12, current: true }, { href: '#', label: 'Clocks' }] },
+    { id: 'logs', title: 'Logs', items: [{ href: '#', label: 'Console' }, { href: '#', label: 'Faults', count: 2 }] }
+  ];
+  function Shell(w, name) {
+    return h('div', { style: { width: w + 'px', maxWidth: '100%', height: '340px', border: '1px solid var(--line)' } },
+      h(B.ResponsiveShell, { sections: sections, label: name,
+        header: h('span', { style: { fontWeight: 600, fontSize: '15px', color: 'var(--ink)' } }, name),
+        topBar: h(B.Toolbar, { label: 'Sensor actions', overflow: 'menu' },
+          h(B.Toolbar.Item, { weight: 1 }, h(B.SearchField, { label: 'Filter', hideLabel: true, placeholder: 'Filter sensors' })),
+          h(B.Toolbar.Item, { menuItem: { label: 'Refresh' } }, h(B.Button, null, 'Refresh')),
+          h(B.Toolbar.Item, { menuItem: { label: 'Export' } }, h(B.Button, { variant: 'ghost' }, 'Export'))) },
+        function (shell) {
+          return h('div', { style: { padding: 'var(--space-4)', display: 'grid', gap: 'var(--space-3)', alignContent: 'start' } },
+            h(B.Readout, { label: 'Width class', value: shell.widthClass }),
+            h('p', { style: { margin: 0, fontSize: '14px', lineHeight: '22px', color: 'var(--ink-muted)' } },
+              shell.isDrawer ? 'Below 720 px the sidebar is a drawer: Menu opens it.' : 'From 720 px the sidebar is docked.'));
+        }));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null, Shell(760, 'rig-07'), Shell(480, 'rig-07 (narrow)')));
+</script>
+</body>
+</html>

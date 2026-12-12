@@ -1,0 +1,26 @@
+<!-- @dsCard group="Data" height=250 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>RingGauge — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  var row = {display:'flex',flexWrap:'wrap',gap:'32px',alignItems:'center'};
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{display:'grid',gap:'24px'}},
+    h('div',{style:row},
+      h(B.RingGauge,{size:'lg',label:'LUT utilization',value:1820,max:2400,valueText:'1 820 / 2 400'}),
+      h(B.RingGauge,{size:'lg',label:'Line coverage',value:96.4,valueText:'96.4 %',tone:'nominal'}),
+      h(B.RingGauge,{size:'lg',label:'BRAM',value:23,max:24,valueText:'23 / 24 blocks',tone:'caution'})),
+    h('div',{style:row},
+      h(B.RingGauge,{label:'Stack high-water',value:412,max:1024,valueText:'412 / 1 024 B'}),
+      h(B.RingGauge,{label:'Flash',value:98.7,valueText:'98.7 %',tone:'fault'}),
+      h(B.RingGauge,{value:64})),
+    h('div',{style:row},
+      h(B.RingGauge,{size:'sm',label:'node 0x12',value:18.5}),
+      h(B.RingGauge,{size:'sm',label:'node 0x1A',value:71.5,tone:'caution'}),
+      h(B.RingGauge,{size:'sm',value:42}),
+      h(B.RingGauge,{size:'sm',label:'node 0x21'}))));
+</script>
+</body>
+</html>

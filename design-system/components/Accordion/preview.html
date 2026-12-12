@@ -1,0 +1,12 @@
+<!-- @dsCard group="Content" height=220 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Accordion — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(B.Accordion,{items:[{id:'a',title:'Which devices are supported?',defaultOpen:true,content:'Any FPGA or ASIC flow that accepts SystemVerilog-2012. Figures in each datasheet name the device, speed grade and tool version.'},{id:'b',title:'Do you deliver source code?',content:'Yes, under a source licence.'},{id:'c',title:'How is the IP verified?',content:'Constrained-random UVM with functional coverage.'}]}));
+</script>
+</body>
+</html>

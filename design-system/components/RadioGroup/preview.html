@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=130 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>RadioGroup — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(B.RadioGroup,{label:'Licence',defaultValue:'project',options:[{value:'project',label:'Single project',hint:'One design, unlimited instances.'},{value:'site',label:'Site'},{value:'source',label:'Source code',disabled:true}]}));
+</script>
+</body>
+</html>

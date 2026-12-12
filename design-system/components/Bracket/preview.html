@@ -1,0 +1,12 @@
+<!-- @dsCard group="Brand" height=150 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Bracket — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{display:'flex',gap:'32px',flexWrap:'wrap'}},h(B.Bracket,{label:'Fmax, post-route'},h('div',{className:'display'},'450 MHz')),h(B.Bracket,{label:'REQ-DMA-004',selected:true},h('p',{className:'body',style:{margin:0,maxWidth:'36ch'}},'The core shall assert irq_o within 4 clock cycles of a descriptor completing.'))));
+</script>
+</body>
+</html>

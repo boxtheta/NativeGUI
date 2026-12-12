@@ -1,0 +1,12 @@
+<!-- @dsCard group="Feedback" height=120 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ProgressBar — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{display:'grid',gap:'16px',maxWidth:'420px'}},h(B.ProgressBar,{label:'Simulation',value:142,max:212,valueText:'142 / 212 tests'}),h(B.ProgressBar,{label:'LUT budget',value:71.5,tone:'caution'}),h(B.ProgressBar,{label:'Implementing'})));
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Actions" height=72 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Button — preview</title></head>
+<body>
+<div id="root" class="bt-row"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(B.Button,{variant:'primary',size:'lg'},'Request datasheet'),h(B.Button,{variant:'primary'},'Release revision C'),h(B.Button,null,'Export report'),h(B.Button,{variant:'ghost'},'Open log \u2192'),h(B.Button,{variant:'danger'},'Withdraw'),h(B.Button,{size:'sm'},'Rerun'),h(B.Button,{loading:true},'Synthesizing'),h(B.Button,{disabled:true},'Locked')));
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<!-- @dsCard group="Layout" height=300 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>SplitPane — preview</title></head>
+<body>
+<div id="root" style="height:260px;margin:var(--space-4);border:1px solid var(--line)"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  var pad = {padding:'var(--space-3) var(--space-4)',fontSize:'14px',color:'var(--ink-muted)'};
+  ReactDOM.createRoot(document.getElementById('root')).render(h(B.SplitPane,{defaultSize:220,min:140,max:420},h(B.TreeView,{label:'Registry',mono:true,defaultExpandedIds:['hw'],defaultSelectedId:'net',nodes:[{id:'hw',label:'hw',children:[{id:'net',label:'net'},{id:'clock',label:'clock'}]},{id:'app',label:'app'}]}),h('div',{style:pad},'Drag the divider, or focus it and press ← and →.')));
+</script>
+</body>
+</html>

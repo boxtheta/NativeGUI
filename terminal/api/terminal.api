@@ -1,0 +1,84 @@
+public abstract interface class org/boxtheta/ui/terminal/TerminalHandlers {
+	public abstract fun data (Ljava/lang/String;)V
+	public abstract fun data ([B)V
+	public abstract fun status (Lorg/boxtheta/ui/terminal/TerminalStatus;Ljava/lang/String;)V
+	public static synthetic fun status$default (Lorg/boxtheta/ui/terminal/TerminalHandlers;Lorg/boxtheta/ui/terminal/TerminalStatus;Ljava/lang/String;ILjava/lang/Object;)V
+}
+
+public final class org/boxtheta/ui/terminal/TerminalHandlers$DefaultImpls {
+	public static synthetic fun status$default (Lorg/boxtheta/ui/terminal/TerminalHandlers;Lorg/boxtheta/ui/terminal/TerminalStatus;Ljava/lang/String;ILjava/lang/Object;)V
+}
+
+public final class org/boxtheta/ui/terminal/TerminalInterop {
+	public static final field $stable I
+	public static final field BLENDING_PROPERTY Ljava/lang/String;
+	public static final field INSTANCE Lorg/boxtheta/ui/terminal/TerminalInterop;
+	public final fun enableOverlayBlending ()V
+	public final fun getOverlayBlendingEnabled ()Z
+}
+
+public final class org/boxtheta/ui/terminal/TerminalKt {
+	public static final fun Terminal-7vwJh_E (Lorg/boxtheta/ui/terminal/TerminalTransport;Landroidx/compose/ui/Modifier;Ljava/lang/String;FIIZZLkotlin/jvm/functions/Function2;Lorg/boxtheta/ui/terminal/TerminalState;Landroidx/compose/runtime/Composer;II)V
+	public static final fun rememberTerminalState (Landroidx/compose/runtime/Composer;I)Lorg/boxtheta/ui/terminal/TerminalState;
+}
+
+public final class org/boxtheta/ui/terminal/TerminalState {
+	public static final field $stable I
+	public final fun clear ()V
+	public final fun connect ()V
+	public final fun disconnect ()V
+	public final fun focus ()V
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getStatus ()Lorg/boxtheta/ui/terminal/TerminalStatus;
+	public final fun write (Ljava/lang/String;)V
+	public final fun write ([B)V
+}
+
+public final class org/boxtheta/ui/terminal/TerminalStatus : java/lang/Enum {
+	public static final field Closed Lorg/boxtheta/ui/terminal/TerminalStatus;
+	public static final field Connecting Lorg/boxtheta/ui/terminal/TerminalStatus;
+	public static final field Error Lorg/boxtheta/ui/terminal/TerminalStatus;
+	public static final field Idle Lorg/boxtheta/ui/terminal/TerminalStatus;
+	public static final field Open Lorg/boxtheta/ui/terminal/TerminalStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getPill ()Lorg/boxtheta/ui/components/Status;
+	public final fun getWord ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/terminal/TerminalStatus;
+	public static fun values ()[Lorg/boxtheta/ui/terminal/TerminalStatus;
+}
+
+public abstract interface class org/boxtheta/ui/terminal/TerminalTransport {
+	public abstract fun close ()V
+	public abstract fun connect (Lorg/boxtheta/ui/terminal/TerminalHandlers;)V
+	public fun resize (II)V
+	public abstract fun send (Ljava/lang/String;)V
+}
+
+public final class org/boxtheta/ui/terminal/TerminalTransport$DefaultImpls {
+	public static fun resize (Lorg/boxtheta/ui/terminal/TerminalTransport;II)V
+}
+
+public final class org/boxtheta/ui/terminal/TerminalTransports {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/terminal/TerminalTransports;
+	public final fun loopback (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)Lorg/boxtheta/ui/terminal/TerminalTransport;
+	public static synthetic fun loopback$default (Lorg/boxtheta/ui/terminal/TerminalTransports;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lorg/boxtheta/ui/terminal/TerminalTransport;
+	public final fun webSocket (Ljava/lang/String;Ljava/util/List;ZLkotlin/jvm/functions/Function2;)Lorg/boxtheta/ui/terminal/TerminalTransport;
+	public static synthetic fun webSocket$default (Lorg/boxtheta/ui/terminal/TerminalTransports;Ljava/lang/String;Ljava/util/List;ZLkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lorg/boxtheta/ui/terminal/TerminalTransport;
+}
+
+public abstract interface class org/boxtheta/ui/terminal/WebSocketFrame {
+}
+
+public final class org/boxtheta/ui/terminal/WebSocketFrame$Binary : org/boxtheta/ui/terminal/WebSocketFrame {
+	public static final field $stable I
+	public fun <init> ([B)V
+	public final fun getBytes ()[B
+}
+
+public final class org/boxtheta/ui/terminal/WebSocketFrame$Text : org/boxtheta/ui/terminal/WebSocketFrame {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getText ()Ljava/lang/String;
+}
+

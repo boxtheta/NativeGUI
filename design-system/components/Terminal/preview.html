@@ -1,0 +1,17 @@
+<!-- @dsCard group="Data" height=340 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Terminal — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  var transport = B.Terminal.loopback({
+    banner: '\x1b[1mbt-cli 2.4.0\x1b[0m · dma_core · Kintex UltraScale+ -2\r\n\x1b[32m● PASS\x1b[0m dma_basic 200/200   \x1b[33m▲ WARN\x1b[0m WNS +0.112 ns   \x1b[31m■ FAIL\x1b[0m dma_err_inject 41/200\r\n\x1b[90mType help for commands.\x1b[0m',
+    prompt: '\x1b[34mdma_core\x1b[0m $ ',
+    commands: { timing: function () { return 'Fmax 452.3 MHz   WNS +0.112 ns   clk_core'; } }
+  });
+  ReactDOM.createRoot(document.getElementById('root')).render(h(B.Terminal, { title: 'dma_core · sim', height: '240px', transport: transport }));
+</script>
+</body>
+</html>

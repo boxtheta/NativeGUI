@@ -1,0 +1,14 @@
+<!-- @dsCard group="Forms" height=370 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Textarea — preview</title></head>
+<body>
+<div id="root" class="bt-row"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(B.Textarea,{label:'Project description',hint:'Target device, interfaces and clock requirements.',defaultValue:'Kintex UltraScale+, AXI4-Stream in and out, 250 MHz.',maxLength:500}),h(B.Textarea,{label:'Notes',required:true,error:'Required.'}),
+    h('div',{className:'bt-row',style:{flexBasis:'100%',padding:0}},
+      h(B.Textarea,{label:'Allowed hosts',mono:true,rows:3,maxWidth:280,defaultValue:'10.20.0.0/24\n10.20.1.14\nrig-07.lab',hint:'One per line. Ctrl+Enter or Cmd+Enter applies.',onSubmit:function(){}}))));
+</script>
+</body>
+</html>

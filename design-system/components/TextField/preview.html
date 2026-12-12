@@ -1,0 +1,19 @@
+<!-- @dsCard group="Forms" height=210 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>TextField — preview</title></head>
+<body>
+<div id="root" class="bt-row"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  function Submit() {
+    var v = React.useState('rig-07.lab'), s = React.useState('none');
+    return h(B.TextField,{label:'Host',value:v[0],onChange:function(e){v[1](e.target.value)},hint:'Enter applies. Applied: '+s[0],onSubmit:function(){s[1](v[0])}});
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(B.TextField,{label:'Target clock',defaultValue:'450',unit:'MHz',hint:'Between 100 and 600 MHz.'}),h(B.TextField,{label:'Data width',defaultValue:'48',unit:'bit',error:'Must be a power of two, 8 to 512.'}),
+    h('div',{className:'bt-row',style:{flexBasis:'100%',padding:0}},
+      h(B.TextField,{label:'Port',defaultValue:'8080',maxWidth:120,hint:'Capped at 120 px.'}),
+      h(Submit))));
+</script>
+</body>
+</html>

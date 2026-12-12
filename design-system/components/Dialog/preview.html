@@ -1,0 +1,23 @@
+<!-- @dsCard group="Overlays" height=530 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Dialog — preview</title></head>
+<body>
+<div id="root" class="bt-stack"></div>
+<script>
+  var B = window.BoxTheta, h = React.createElement;
+  function Rename(p) {
+    return h(B.Dialog,Object.assign({title:'Rename value',fieldMaxWidth:'none',initialFocus:p.inline?undefined:'rename-name',
+      actions:h(React.Fragment,null,h(B.Button,{onClick:p.onClose},'Cancel'),h(B.Button,{variant:'primary',onClick:p.onClose},'Rename'))},p),
+      h(B.TextField,{id:p.inline?'rename-name-inline':'rename-name',label:'Name',defaultValue:'uplink_mtu',hint:'Letters, digits and _; unique in its node.',onSubmit:p.onClose}));
+  }
+  function Opener() {
+    var o = React.useState(false);
+    return h('div',null,h(B.Button,{onClick:function(){o[1](true)}},'Rename\u2026'),h(Rename,{open:o[0],onClose:function(){o[1](false)}}));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(B.Dialog,{inline:true,title:'Withdraw revision C?',onClose:function(){},actions:h(React.Fragment,null,h(B.Button,null,'Cancel'),h(B.Button,{variant:'danger'},'Withdraw'))},'BT-DS-0001 revision C will be marked Withdrawn. Revision B becomes the current release.'),
+    h(Rename,{inline:true,onClose:function(){}}),
+    h(Opener)));
+</script>
+</body>
+</html>
