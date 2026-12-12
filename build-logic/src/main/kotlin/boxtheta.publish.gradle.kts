@@ -37,17 +37,42 @@ import org.gradle.plugins.signing.Sign
 //                                                                `boxtheta.registryTokenEnv` (default
 //                                                                BOXTHETA_REGISTRY_TOKEN)
 //   mavenCentralUsername, mavenCentralPassword                   a Central Portal user token
-//   signingInMemoryKey, signingInMemoryKeyPassword               an ASCII-armoured PGP secret key and its passphrase
+// Signing, by one of two routes (a key is needed for Maven Central, nowhere else):
+//   signing.gnupg.keyName                                        the gpg route, for a key kept in a GnuPG keyring: the
+//                                                                key id or fingerprint, signed with by the local `gpg`
+//                                                                command (Gradle's useGpgCmd()), so the secret key
+//                                                                never leaves the keyring and gpg-agent supplies its
+//                                                                passphrase. Optional, Gradle's own: signing.gnupg.
+//                                                                executable (default `gpg`), signing.gnupg.homeDir
+//                                                                (absolute: Gradle resolves a relative one in each
+//                                                                module; default GnuPG's own), signing.gnupg.passphrase
+//                                                                (not wanted here: leave the passphrase to the agent)
+//   signingInMemoryKey, signingInMemoryKeyPassword               the in-memory route: an ASCII-armoured PGP secret key
+//                                                                and its passphrase in Gradle properties
 //                                                                (signingInMemoryKeyId too when the key is a subkey;
 //                                                                no passphrase property for a key without one)
-// With a signing key every publication is signed (.asc beside each file), whichever repository it goes to; without
+// When both are set, the in-memory key wins and signing.gnupg.* is ignored.
+//
+// The gpg route runs, for each file, `gpg [--homedir <dir>] --local-user <keyName> --no-tty --batch --detach-sign`
+// with the file on stdin (Gradle 9.8's GnupgSignatory; Gradle armours the signature into the .asc). Without
+// signing.gnupg.passphrase there is no --pinentry-mode=loopback, so gpg asks gpg-agent for the passphrase: the agent
+// answers from its cache (by default 10 minutes after the last use, 2 hours at most), or else starts its pinentry
+// program, which it still does under --batch: a graphical pinentry (pinentry-mac, pinentry-gnome3, …) asks once per
+// run, and the agent keeps the passphrase for the other files. A terminal pinentry (curses, tty) cannot be relied on
+// under Gradle, which gives gpg no terminal; with one of those, cache the passphrase first by signing anything with
+// the key in a terminal, e.g. `echo x | gpg --local-user <key> --clearsign >/dev/null`. With no cached passphrase
+// and no usable pinentry the first sign task fails (`gpg: signing failed: No pinentry`, or `Inappropriate ioctl for device` from a terminal
+// pinentry; then "Process 'command 'gpg'' finished with non-zero exit value 2"), and nothing that depends on it
+// (verifyCentralRelease, any upload) runs.
+//
+// With either route every publication is signed (.asc beside each file), whichever repository it goes to; without
 // one nothing is signed, so build, test and the check repository need no key. Maven Central needs a Portal token and
 // a key.
 //
 // verifyCentralRelease, in each module (`./gradlew verifyCentralRelease` runs them all), fails unless (a) the POMs name
 // exactly the public repository, (b) that address answers an unauthenticated GET with 200 (a repository that is not
 // public yet answers 404), (c) the version is not a SNAPSHOT, (d) every generated POM has name, description, url,
-// licenses, developers and scm, and (e) a signing key is set and the POM was signed with it. A pre-release version
+// licenses, developers and scm, and (e) a signing route is set and the POM was signed. A pre-release version
 // (0.1.0-alpha.7) may go to Central; the check prints the version in a banner. It is part of neither build nor check:
 // nothing else here touches the network. (b) can be skipped with -Pboxtheta.centralRelease.skipUrlCheck=true, for
 // the rare case where the address is known to be public but cannot be reached from where the release is made.
@@ -64,18 +89,30 @@ val projectUrl = BtProject.requireValidUrl(providers.gradleProperty(BtProject.UR
 // two commands above). Otherwise they are skipped, so a routine `publish` (or anything else that reaches them)
 // neither stages nor uploads anything to Maven Central.
 val centralRequested = gradle.startParameter.taskNames.any { "MavenCentral" in it.substringAfterLast(':') }
-val signingKey = providers.gradleProperty("signingInMemoryKey")
+// The signing route (see above): the in-memory key when signingInMemoryKey is set, else the gpg command when
+// signing.gnupg.keyName is, else none. A blank value counts as unset.
+val inMemoryKeySet = !providers.gradleProperty("signingInMemoryKey").orNull.isNullOrBlank()
+val gpgKeyName = providers.gradleProperty("signing.gnupg.keyName").orNull?.takeIf { it.isNotBlank() }
+val useGpgCommand = !inMemoryKeySet && gpgKeyName != null
+val signingMethod: String? = when {
+    inMemoryKeySet -> "in-memory key signingInMemoryKey"
+    useGpgCommand -> "gpg command, signing.gnupg.keyName $gpgKeyName"
+    else -> null
+}
 
 if (centralRequested) {
     // signingInMemoryKeyPassword is not required: a PGP secret key may legitimately have no passphrase (vanniktech's
-    // plugin then signs with an empty one). Whether the key and the passphrase (or its absence) fit together shows
-    // when verifyCentralRelease, which every Central task depends on, signs the POMs: before anything is uploaded.
-    val missing = listOf("mavenCentralUsername", "mavenCentralPassword", "signingInMemoryKey")
+    // plugin then signs with an empty one). Neither is anything for the gpg route but the key's name: gpg-agent has
+    // the passphrase. Whether the key and its passphrase fit together shows when verifyCentralRelease, which every
+    // Central task depends on, signs the POMs: before anything is uploaded.
+    val missing = listOf("mavenCentralUsername", "mavenCentralPassword")
         .filter { !providers.gradleProperty(it).isPresent }
+        .plus(listOfNotNull("signing.gnupg.keyName (for a key in a GnuPG keyring) or signingInMemoryKey".takeIf { signingMethod == null }))
     if (missing.isNotEmpty()) {
         throw GradleException(
             "Publishing to Maven Central needs the Gradle properties ${missing.joinToString()} " +
-                "(in ~/.gradle/gradle.properties or as ORG_GRADLE_PROJECT_<name> environment variables)",
+                "(in ~/.gradle/gradle.properties, with -P on the command line, or as ORG_GRADLE_PROJECT_<name> " +
+                "environment variables)",
         )
     }
 }
@@ -115,7 +152,17 @@ mavenPublishing {
     }
     // Uploads go to the Central Portal and wait there for a manual release; publishAndReleaseToMavenCentral releases.
     publishToMavenCentral(automaticRelease = false)
-    if (signingKey.isPresent) signAllPublications()
+    // signAllPublications() applies Gradle's signing plugin, signs every publication (required unless the version is
+    // a SNAPSHOT) and, when signingInMemoryKey is set, configures the in-memory key itself; otherwise it leaves the
+    // SigningExtension's signatory as it is, which the gpg route sets just below.
+    if (signingMethod != null) signAllPublications()
+}
+
+// The gpg route: Gradle's GnuPG signatory, which reads signing.gnupg.* (keyName, executable, homeDir, passphrase).
+// After signAllPublications(), which applies the signing plugin; the Sign tasks look the signatory up only when they
+// run, so it holds for all of them. Never together with the in-memory key, which wins.
+if (useGpgCommand) {
+    extensions.configure<org.gradle.plugins.signing.SigningExtension> { useGpgCmd() }
 }
 
 val centralReleaseService = gradle.sharedServices.registerIfAbsent("boxthetaCentralRelease", CentralReleaseService::class) {}
@@ -126,7 +173,7 @@ val verifyCentralRelease = tasks.register<VerifyCentralReleaseTask>("verifyCentr
     coordinates.set(provider { "${project.group}:ui-${project.name}:${project.version}" })
     version.set(provider { project.version.toString() })
     expectedUrl.set(BtProject.PUBLIC_URL)
-    signingKeyPresent.set(signingKey.isPresent)
+    signingMethod?.let { signingRoute.set(it) }
     skipUrlCheck.set(providers.gradleProperty(BtProject.SKIP_URL_CHECK_PROPERTY).map { it != "false" }.orElse(false))
     pomFiles.from(tasks.withType<GenerateMavenPom>())
     // With a key, the POMs (and everything else) are signed first: (e) looks for the POM's signature.

@@ -98,10 +98,28 @@ being released; a pre-release (`-alpha.N`) may go to Maven Central. It is the on
 repository's address: `build` and `check` do not. `./gradlew publishToMavenCentral` runs it first, then uploads every
 module to the Maven Central Portal as one deployment, to be released on central.sonatype.com
 (`publishAndReleaseToMavenCentral` releases it directly); it needs the Gradle properties `mavenCentralUsername` and
-`mavenCentralPassword` (a Portal user token) and `signingInMemoryKey` (an ASCII-armoured PGP secret key) with
-`signingInMemoryKeyPassword` (its passphrase, when it has one), set in `~/.gradle/gradle.properties` or as
-`ORG_GRADLE_PROJECT_<name>` environment variables. With a signing key set, every publish signs its files; without one
-nothing is signed. No other task publishes to Maven Central.
+`mavenCentralPassword` (a Portal user token), set in `~/.gradle/gradle.properties` or as `ORG_GRADLE_PROJECT_<name>`
+environment variables, and a signing key, by one of two routes:
+
+- A key kept in a GnuPG keyring is used through the local `gpg` command and gpg-agent, so the secret key never
+  leaves the keyring and no property carries its passphrase: `./gradlew publishToMavenCentral
+  -Psigning.gnupg.keyName=<key id or fingerprint>` (Gradle's own `signing.gnupg.*` properties; also
+  `signing.gnupg.homeDir`, an absolute path, for a keyring other than the default one, and `signing.gnupg.executable`
+  when `gpg` is not on the `PATH`). Gradle runs `gpg --local-user <key> --no-tty --batch --detach-sign` for each
+  file, and gpg asks gpg-agent for the passphrase: from its cache, or else through the agent's pinentry. A graphical
+  pinentry (pinentry-mac, pinentry-gnome3, …) asks once and the agent keeps the passphrase for the rest of the run;
+  a terminal pinentry (curses, tty) cannot be relied on under Gradle, which gives gpg no terminal, so with one of
+  those, put the passphrase in the agent's cache first by signing anything with the key in a terminal, e.g.
+  `echo x | gpg --local-user <key> --clearsign >/dev/null`, shortly before (by default the agent keeps it 10 minutes
+  after its last use, 2 hours at most). With no cached passphrase and no usable pinentry the first signing task
+  fails (`gpg: signing failed: No pinentry`, or `Inappropriate ioctl for device` from a terminal pinentry) before
+  anything is uploaded.
+- An ASCII-armoured secret key in the Gradle property `signingInMemoryKey`, with `signingInMemoryKeyPassword` (its
+  passphrase, when it has one), for example from a CI secret.
+
+When both are set, `signingInMemoryKey` wins. With either set, every publish signs its files (`.asc`); with neither,
+nothing is signed, so building, testing and `publishAllPublicationsToCheckRepository` need no key. No other task
+publishes to Maven Central.
 
 ## Public API
 

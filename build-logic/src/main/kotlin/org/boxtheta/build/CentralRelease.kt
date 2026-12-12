@@ -9,6 +9,7 @@ import org.gradle.api.services.BuildServiceParameters
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputFiles
 import org.gradle.api.tasks.Internal
+import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
@@ -112,7 +113,8 @@ abstract class CentralReleaseService : BuildService<BuildServiceParameters.None>
  *   address is wrong);
  * - (c) the version is not a SNAPSHOT;
  * - (d) every generated POM has name, description, url, licenses, developers and scm;
- * - (e) a signing key is configured and the POM's signature was made with it.
+ * - (e) a signing route is configured (the gpg command with `signing.gnupg.keyName`, or the in-memory key
+ *   `signingInMemoryKey`) and the POM's signature (`.asc`) is beside it.
  *
  * A pre-release version (`-alpha.N`, `-beta.N`, `-rc.N`) is allowed: it is printed in the banner.
  */
@@ -121,7 +123,8 @@ abstract class VerifyCentralReleaseTask : DefaultTask() {
     @get:Input abstract val coordinates: Property<String>
     @get:Input abstract val version: Property<String>
     @get:Input abstract val expectedUrl: Property<String>
-    @get:Input abstract val signingKeyPresent: Property<Boolean>
+    /** How the publications are signed (boxtheta.publish describes the route), absent when they are not. */
+    @get:Input @get:Optional abstract val signingRoute: Property<String>
     @get:Input abstract val skipUrlCheck: Property<Boolean>
 
     /** The POMs the module's publications generate (each signature is expected beside its POM as `.asc`). */
@@ -242,11 +245,13 @@ abstract class VerifyCentralReleaseTask : DefaultTask() {
             !asc.isFile || !asc.readText().startsWith("-----BEGIN PGP SIGNATURE-----")
         }
         result(
-            "e: signing configured and the POMs signed",
+            "e: signing configured" + (signingRoute.orNull?.let { " ($it)" } ?: "") + " and the POMs signed",
             when {
-                !signingKeyPresent.get() ->
-                    "no signing key: Maven Central needs signed files (Gradle property signingInMemoryKey, with " +
-                        "signingInMemoryKeyPassword when the key has a passphrase)"
+                !signingRoute.isPresent ->
+                    "no signing configured: Maven Central needs signed files. For a key in a GnuPG keyring, set the " +
+                        "Gradle property signing.gnupg.keyName (its id or fingerprint; gpg-agent supplies the " +
+                        "passphrase); or signingInMemoryKey (an ASCII-armoured secret key), with " +
+                        "signingInMemoryKeyPassword when the key has a passphrase"
                 unsigned.isNotEmpty() -> "no signature beside ${unsigned.joinToString { it.path }}"
                 else -> null
             },
