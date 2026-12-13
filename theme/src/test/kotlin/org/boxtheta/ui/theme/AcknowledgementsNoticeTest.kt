@@ -15,12 +15,6 @@ import kotlin.test.fail
 class AcknowledgementsNoticeTest {
     private val repo = File(System.getProperty("boxtheta.repoDir") ?: error("boxtheta.repoDir is not set (theme/build.gradle.kts)"))
 
-    /**
-     * Modules whose acknowledgement NOTICE does not repeat: graph is not part of the public release, whose NOTICE
-     * this is, so its dependency is acknowledged only in its own resource (and tested in its module).
-     */
-    private val notInNotice = setOf("graph")
-
     private class Entry(val name: String, val details: List<String>) {
         /** The lines that must match between NOTICE and a resource: copyright lines and addresses. */
         val facts: List<String> get() = details.filter { it.startsWith("Copyright") || it.startsWith("https://") }
@@ -59,7 +53,7 @@ class AcknowledgementsNoticeTest {
     @Test fun everyAcknowledgedComponentIsInNoticeWithTheSameFacts() {
         val noticeEntries = entries(notice).associateBy { it.name }
         var checked = 0
-        for (module in ACKNOWLEDGEMENT_MODULES - notInNotice) {
+        for (module in ACKNOWLEDGEMENT_MODULES) {
             val file = resourceFile(module).takeIf { it.isFile } ?: continue
             val acknowledged = entries(file.readText())
             assertTrue(acknowledged.isNotEmpty(), "${file.path} names no component (two-space name lines)")
@@ -69,11 +63,11 @@ class AcknowledgementsNoticeTest {
                 checked++
             }
         }
-        assertTrue(checked >= 3, "the fonts and JediTerm at least ($checked checked)")
+        assertTrue(checked >= 4, "the fonts, JediTerm and asnkitrt at least ($checked checked)")
     }
 
     @Test fun everyComponentInNoticeIsAcknowledged() {
-        val acknowledged = (ACKNOWLEDGEMENT_MODULES - notInNotice).map(::resourceFile).filter { it.isFile }
+        val acknowledged = ACKNOWLEDGEMENT_MODULES.map(::resourceFile).filter { it.isFile }
             .flatMap { entries(it.readText()) }.map { it.name }.toSet()
         for (entry in entries(notice)) {
             assertTrue(entry.name in acknowledged, "'${entry.name}' is in NOTICE but in no module's acknowledgement resource")
@@ -89,6 +83,17 @@ class AcknowledgementsNoticeTest {
             assertTrue("JediTerm is used unmodified" in flat, where)
             assertTrue("may replace it with another interface-compatible version" in flat, where)
         }
+    }
+
+    @Test fun asnkitRuntimeIsUnderMitInBoth() {
+        val graph = resourceFile("graph")
+        if (!graph.isFile) fail("${graph.path} is missing")
+        for ((where, text) in listOf("NOTICE" to notice, graph.path to graph.readText())) {
+            val flat = text.replace(Regex("\\s+"), " ")
+            assertTrue("licensed under the MIT License, not under the Apache License" in flat, where)
+            assertTrue("asnkitrt is not included in the ui-graph jar" in flat, where)
+        }
+        assertTrue(File(repo, "licenses/MIT-asnkit.txt").readText().startsWith("MIT License\n\nCopyright (c) 2025 BoxTheta\n"))
     }
 
     @Test fun everyAcknowledgementResourceBelongsToAListedModule() {

@@ -1,0 +1,187 @@
+{
+  "format": "boxtheta.graph",
+  "version": 3,
+  "nodes": [
+    {
+      "id": "zero",
+      "type": "t",
+      "title": "Zero",
+      "position": {
+        "x": 0.0,
+        "y": "-0"
+      },
+      "inputs": [],
+      "outputs": [],
+      "values": [
+        {
+          "name": "numbers",
+          "value": {
+            "array": [
+              {
+                "number": 0.0
+              },
+              {
+                "number": "-0"
+              },
+              {
+                "number": 1.0
+              },
+              {
+                "number": -1.0
+              },
+              {
+                "number": 2.0
+              },
+              {
+                "number": 40.0
+              },
+              {
+                "number": 16777216.0
+              },
+              {
+                "number": 9007199254740992.0
+              },
+              {
+                "number": 1e+16
+              },
+              {
+                "number": 1.5e+16
+              },
+              {
+                "number": 1e+21
+              },
+              {
+                "number": 1e+22
+              },
+              {
+                "number": 1e+308
+              },
+              {
+                "number": 1.7976931348623157e+308
+              },
+              {
+                "number": 5e-324
+              },
+              {
+                "number": 2.2250738585072014e-308
+              },
+              {
+                "number": 1e-07
+              },
+              {
+                "number": 1e-05
+              },
+              {
+                "number": 0.0001
+              },
+              {
+                "number": 0.1
+              },
+              {
+                "number": 123.456
+              },
+              {
+                "number": -0.75
+              },
+              {
+                "number": 3.141592653589793
+              },
+              {
+                "number": 100.0
+              },
+              {
+                "number": 1000000000000000.0
+              },
+              {
+                "number": 999999999999999.0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "big",
+      "type": "t",
+      "title": "Big",
+      "position": {
+        "x": 3.4028234663852886e+38,
+        "y": -3.4028234663852886e+38
+      },
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "id": "small",
+      "type": "t",
+      "title": "Small",
+      "position": {
+        "x": 1.401298464324817e-45,
+        "y": -1.0000000031710769e-30
+      },
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "id": "whole",
+      "type": "t",
+      "title": "Whole",
+      "position": {
+        "x": 40.0,
+        "y": -200.0
+      },
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "id": "frac",
+      "type": "t",
+      "title": "Frac",
+      "position": {
+        "x": 0.5,
+        "y": 0.10000000149011612
+      },
+      "inputs": [],
+      "outputs": []
+    }
+  ],
+  "connections": [],
+  "frames": [
+    {
+      "id": "f0",
+      "title": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "size": {
+        "width": 1.0,
+        "height": 1.0
+      }
+    },
+    {
+      "id": "f1",
+      "title": "tiny",
+      "position": {
+        "x": "-0",
+        "y": 16.0
+      },
+      "size": {
+        "width": 1.401298464324817e-45,
+        "height": 0.0010000000474974513
+      }
+    },
+    {
+      "id": "f2",
+      "title": "huge",
+      "position": {
+        "x": -16.0,
+        "y": -0.25
+      },
+      "size": {
+        "width": 3.4028234663852886e+38,
+        "height": 3.0000000054977558e+38
+      }
+    }
+  ]
+}

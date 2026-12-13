@@ -88,9 +88,9 @@ object GalleryPages {
         org.boxtheta.ui.gallery.pages.ContextMenuPage,
         org.boxtheta.ui.gallery.pages.PopoverPage,
         org.boxtheta.ui.gallery.pages.TerminalPage,
-        // GraphEditor and JsonGraphEditor (src/graph/kotlin GraphPages.kt; empty in a build without the graph
-        // module), then HexEditor and TableEditor (src/editors/kotlin EditorsPages.kt). The kiosk gallery (kiosk/)
-        // compiles this file without the graph and editors modules and supplies empty lists instead.
+        // GraphEditor and JsonGraphEditor (src/graph/kotlin GraphPages.kt), then HexEditor and TableEditor
+        // (src/editors/kotlin EditorsPages.kt). The kiosk gallery (kiosk/) compiles this file without the graph and
+        // editors modules and supplies empty lists instead.
         *graphPages.toTypedArray(),
         *editorsPages.toTypedArray(),
         org.boxtheta.ui.gallery.pages.OnScreenKeyboardPage,
@@ -107,7 +107,7 @@ object GalleryPages {
      * leaves them out of `geometry.json`, so `tools/compare` neither compares them nor lists them as missing a
      * reference; GalleryPagesTest does not look for their `preview.html`; the gallery labels their first section
      * as having no browser reference. Keep this list short: a component that gains a web preview leaves it. The
-     * graph pages (GraphEditor, JsonGraphEditor) are all on it, and only where the build has them.
+     * graph pages (GraphEditor, JsonGraphEditor) are all on it (the kiosk gallery has none).
      */
     val withoutBrowserReference: Set<String> =
         setOf("HexEditor", "TableEditor", "OnScreenKeyboard", "Window", "Responsive", "ScrollArea") + graphPages.map { it.name }

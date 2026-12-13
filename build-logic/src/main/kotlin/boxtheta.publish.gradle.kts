@@ -222,7 +222,8 @@ publishing {
             name = "check"
             url = uri(rootProject.layout.buildDirectory.dir("publish-check"))
         }
-        // The additional registry of settings.gradle.kts, when the Gradle property `boxtheta.registry` is set.
+        // An additional registry to publish to, when the Gradle property `boxtheta.registry` gives its URL. Only a
+        // publishing target: no build resolves anything from it (settings.gradle.kts does not declare it).
         providers.gradleProperty("boxtheta.registry").orNull?.let { registry ->
             maven {
                 name = "boxtheta"

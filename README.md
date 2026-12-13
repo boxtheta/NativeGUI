@@ -18,9 +18,9 @@ Building needs JDK 25. Every dependency comes from Maven Central and Google's Ma
 Plugin Portal. `settings.gradle.kts` (and `build-logic/settings.gradle.kts`) declare them.
 
 Modules: `theme` (tokens, fonts, `BtTheme`), `components` (the components), `terminal` (Terminal, on JetBrains
-JediTerm), `editors` (HexEditor and TableEditor), `testkit` (headless renderer, test host), `gallery` (the gallery,
-`./gradlew screenshots` and `./gradlew splitScreenshots`). The graph editor module (`graph`, GraphEditor) is not part
-of the public release yet.
+JediTerm), `editors` (HexEditor and TableEditor), `graph` (GraphEditor, a node graph editor; its document format is
+read and written with asnkit's JVM runtime), `testkit` (headless renderer, test host), `gallery` (the gallery,
+`./gradlew screenshots` and `./gradlew splitScreenshots`).
 
 `design-system/` holds the design system the library implements: `tokens.json` and the fonts, from which
 `theme` generates its tokens at build time, and a specification per component (`components/<Name>/README.md`).
@@ -53,6 +53,8 @@ Rectangular clipping and scrolling containers do clip it. JediTerm comes from Je
 
 ## Other modules and specs
 
+The `graph` module is a node graph editor for visual scripting (spec: `graph/README.md`; its document format:
+`graph/schema/boxtheta-graph.asn`).
 The `editors` module has a hex editor for bytes held in memory and a spreadsheet-like table editor of typed text
 cells with CSV import and export (spec: `editors/README.md`). On-screen numeric and text keyboards for touch panels
 are in `components` (spec: `components/OnScreenKeyboard.md`). Windows with a BoxTheta title bar and
@@ -79,11 +81,15 @@ repositories {
 }
 
 dependencies {
-    implementation("org.boxtheta:ui-components:0.1.0") // brings ui-theme
-    implementation("org.boxtheta:ui-terminal:0.1.0")   // optional
-    implementation("org.boxtheta:ui-editors:0.1.0")    // optional: HexEditor, TableEditor
+    implementation("org.boxtheta:ui-components:0.1.1") // brings ui-theme
+    implementation("org.boxtheta:ui-terminal:0.1.1")   // optional
+    implementation("org.boxtheta:ui-editors:0.1.1")    // optional: HexEditor, TableEditor
+    implementation("org.boxtheta:ui-graph:0.1.1")      // optional: GraphEditor
 }
 ```
+
+`ui-graph` (the `graph` module) is on Maven Central from 0.1.1 on: 0.1.0 was released without it. It brings
+asnkit's JVM runtime, `org.boxtheta:asnkitrt`, which is on Maven Central too.
 
 The jars are built for JDK 25 and Compose Multiplatform 1.13.0. Each module is published with a sources jar and a
 javadoc jar (Dokka HTML). To publish a release: raise `version` in
@@ -142,11 +148,13 @@ val full = BtAcknowledgements.text(includeLicenseTexts = true)  // followed by t
 It covers this library, the libraries it is built on (Compose Multiplatform, Kotlin, kotlinx.coroutines, and
 Skiko, Compose's graphics layer), Skia (BSD 3-Clause License), which Skiko's native libraries contain and every
 application therefore ships, and what the modules on the application's classpath bundle or use (the fonts; JediTerm
-when `ui-terminal` is there). With `includeLicenseTexts = true` the Apache License 2.0, Skia's BSD licence and the
-fonts' OFL texts follow. It does not cover the third-party libraries inside Skia's native build (HarfBuzz, ICU, libpng
-and others; the text says where to find their list), other transitive dependencies (such as the androidx libraries
-Compose brings, or JediTerm's own) nor the application's own dependencies, which the application adds itself.
+when `ui-terminal` is there; asnkit's JVM runtime, asnkitrt, when `ui-graph` is). With `includeLicenseTexts = true`
+the Apache License 2.0, Skia's BSD licence and the fonts' OFL texts follow, and asnkitrt's MIT licence when `ui-graph`
+is there. It does not cover the third-party libraries inside Skia's native build (HarfBuzz, ICU, libpng and others;
+the text says where to find their list), other transitive dependencies (such as the androidx libraries Compose
+brings, JediTerm's own, or Jackson and Woodstox, which asnkitrt brings) nor the application's own dependencies, which
+the application adds itself.
 
 ## License
 
-Apache License 2.0: see `LICENSE` and `NOTICE`. The bundled fonts (JetBrains Mono, Public Sans) are under the SIL Open Font License 1.1 (`licenses/`). `terminal` uses JediTerm, by JetBrains and contributors, which its authors offer under the GNU LGPL 3.0 or the Apache License 2.0 and which this library uses under the Apache License 2.0, unmodified, as a separate dependency that an application can replace. The BoxTheta name and logo are not covered by the Apache License. `BtAcknowledgements.text()` (above) gives an application the same acknowledgements as text, and also acknowledges Skia (BSD 3-Clause License, `licenses/BSD-3-Clause-Skia.txt`), which is not part of this library's jars but of Skiko's native libraries, which every Compose Multiplatform application ships.
+Apache License 2.0: see `LICENSE` and `NOTICE`. The bundled fonts (JetBrains Mono, Public Sans) are under the SIL Open Font License 1.1 (`licenses/`). `terminal` uses JediTerm, by JetBrains and contributors, which its authors offer under the GNU LGPL 3.0 or the Apache License 2.0 and which this library uses under the Apache License 2.0, unmodified, as a separate dependency that an application can replace. `graph` uses asnkit's JVM runtime (`org.boxtheta:asnkitrt`, by BoxTheta), which is under the MIT License (`licenses/MIT-asnkit.txt`), as a separate dependency. The BoxTheta name and logo are not covered by the Apache License. `BtAcknowledgements.text()` (above) gives an application the same acknowledgements as text, and also acknowledges Skia (BSD 3-Clause License, `licenses/BSD-3-Clause-Skia.txt`), which is not part of this library's jars but of Skiko's native libraries, which every Compose Multiplatform application ships.

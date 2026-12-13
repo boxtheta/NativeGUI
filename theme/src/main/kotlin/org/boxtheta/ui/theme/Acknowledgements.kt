@@ -10,14 +10,15 @@ package org.boxtheta.ui.theme
  *   Skiko (Compose's graphics layer; all four Apache License 2.0), and Skia (BSD 3-Clause License), which Skiko's
  *   native libraries contain;
  * - what the library's modules on the application's classpath bundle or use: the fonts inside `ui-theme`
- *   (JetBrains Mono, Public Sans; SIL Open Font License 1.1) and, when `ui-terminal` is present, JediTerm. A module
- *   the application does not use adds nothing.
+ *   (JetBrains Mono, Public Sans; SIL Open Font License 1.1), JediTerm when `ui-terminal` is present (Apache License
+ *   2.0) and asnkit's JVM runtime, asnkitrt, when `ui-graph` is (MIT License). A module the application does not use
+ *   adds nothing.
  *
  * It does not cover the third-party libraries inside Skia's native build (HarfBuzz, ICU, libpng and others: the
  * text names some of them and says where an application finds the list, but does not acknowledge them), the other
- * transitive dependencies of those libraries (such as the androidx libraries that Compose brings, or JediTerm's own
- * dependencies), nor the application's own dependencies: an application that shows its acknowledgements adds those
- * itself.
+ * transitive dependencies of those libraries (such as the androidx libraries that Compose brings, JediTerm's own
+ * dependencies, or Jackson and Woodstox, which asnkitrt brings), nor the application's own dependencies: an
+ * application that shows its acknowledgements adds those itself.
  *
  * Each library module carries its part as a resource, so the text follows the modules actually present; they are
  * read with the class loader of this library's `ui-theme` classes. The text is the same on every call (it is
@@ -31,8 +32,8 @@ public object BtAcknowledgements {
      *
      * With [includeLicenseTexts] the full licence texts follow, verbatim, each once under a separator and a title
      * line: the Apache License 2.0 (the library's own `LICENSE`, which also covers Compose, Kotlin, kotlinx.coroutines,
-     * Skiko and JediTerm as used here), Skia's BSD 3-Clause License, and the SIL Open Font License 1.1 of each bundled
-     * font family.
+     * Skiko and JediTerm as used here), Skia's BSD 3-Clause License, the SIL Open Font License 1.1 of each bundled
+     * font family and, when `ui-graph` is present, asnkitrt's MIT License.
      */
     public fun text(includeLicenseTexts: Boolean = false): String = if (includeLicenseTexts) withTexts else withoutTexts
 
@@ -57,7 +58,10 @@ internal val ACKNOWLEDGEMENT_MODULES: List<String> = listOf("theme", "components
 
 internal fun moduleAcknowledgement(module: String): String = "$ACKNOWLEDGEMENTS_DIR/ui-$module.txt"
 
-/** A licence text ui-theme carries in [ACKNOWLEDGEMENTS_DIR]/licenses/ (copied there by the build) and its title. */
+/**
+ * A licence text in [ACKNOWLEDGEMENTS_DIR]/licenses/ (copied there by the build) and its title: in ui-theme, except
+ * asnkitrt's, which ui-graph carries, so that it is there only with that module.
+ */
 internal class LicenseText(val file: String, val title: String) {
     val resource: String get() = "$ACKNOWLEDGEMENTS_DIR/licenses/$file"
 }
@@ -68,6 +72,7 @@ internal val LICENSE_TEXTS: List<LicenseText> = listOf(
     LicenseText("BSD-3-Clause-Skia.txt", "BSD 3-Clause License: Skia"),
     LicenseText("OFL-1.1-JetBrainsMono.txt", "SIL Open Font License, Version 1.1: JetBrains Mono"),
     LicenseText("OFL-1.1-PublicSans.txt", "SIL Open Font License, Version 1.1: Public Sans"),
+    LicenseText("MIT-asnkit.txt", "MIT License: asnkitrt"),
 )
 
 private val SEPARATOR: String = "=".repeat(79)

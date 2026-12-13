@@ -5,6 +5,7 @@ import java.net.URL
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
@@ -129,7 +130,7 @@ class AcknowledgementsTest {
         assertFalse("JetBrains Mono" in headerOnly)
         assertFalse("=".repeat(79) in headerOnly)
         val fontsAndOneText = acknowledgementsText(
-            only(moduleAcknowledgement("theme"), LICENSE_TEXTS.last().resource),
+            only(moduleAcknowledgement("theme"), LICENSE_TEXTS.first { it.file == "OFL-1.1-PublicSans.txt" }.resource),
             includeLicenseTexts = true,
         )
         assertTrue(fontsAndOneText.startsWith("The ui-theme module bundles"))
@@ -145,8 +146,10 @@ class AcknowledgementsTest {
             "OFL-1.1-JetBrainsMono.txt" to "licenses/OFL-1.1-JetBrainsMono.txt",
             "OFL-1.1-PublicSans.txt" to "licenses/OFL-1.1-PublicSans.txt",
         )
-        assertEquals(expected.keys, LICENSE_TEXTS.map { it.file }.toSet())
-        for (license in LICENSE_TEXTS) {
+        // asnkitrt's licence is in ui-graph, not on this classpath (graph's AcknowledgementsTest checks it).
+        assertEquals(expected.keys + "MIT-asnkit.txt", LICENSE_TEXTS.map { it.file }.toSet())
+        assertNull(loader.getResource("$ACKNOWLEDGEMENTS_DIR/licenses/MIT-asnkit.txt"))
+        for (license in LICENSE_TEXTS.filter { it.file in expected }) {
             val bytes = loader.getResourceAsStream(license.resource)?.use { it.readBytes() } ?: error("${license.resource} is missing")
             assertTrue(File(repo, expected.getValue(license.file)).readBytes().contentEquals(bytes), license.file)
         }

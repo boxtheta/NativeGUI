@@ -2,26 +2,20 @@ plugins {
     id("boxtheta.module")
 }
 
-// The graph module is optional (settings.gradle.kts includes it only where graph/ exists).
-val withGraph = rootProject.findProject(":graph") != null
-
 dependencies {
     implementation(project(":components"))
     implementation(project(":terminal"))
-    if (withGraph) implementation(project(":graph"))
+    implementation(project(":graph"))
     implementation(project(":editors"))
     implementation(project(":testkit"))
 }
 
-// The pages that need the editors module live in a source folder of their own (the kiosk gallery, kiosk/, compiles
-// src/main/kotlin without that module), and so do those that need the graph module: src/graph/kotlin with it,
-// src/noGraph/kotlin (the same names, empty) without it. The graph pages' tests are in src/testGraph/kotlin.
+// The pages that need the editors module and those that need the graph module live in source folders of their own,
+// src/editors/kotlin and src/graph/kotlin, because the kiosk gallery (kiosk/) compiles src/main/kotlin without
+// those modules.
 kotlin.sourceSets.named("main") {
     kotlin.srcDir("src/editors/kotlin")
-    kotlin.srcDir(if (withGraph) "src/graph/kotlin" else "src/noGraph/kotlin")
-}
-kotlin.sourceSets.named("test") {
-    if (withGraph) kotlin.srcDir("src/testGraph/kotlin")
+    kotlin.srcDir("src/graph/kotlin")
 }
 
 val mainClassName = "org.boxtheta.ui.gallery.MainKt"

@@ -1,0 +1,349 @@
+<GraphDocument>
+  <format>boxtheta.graph</format>
+  <version>3</version>
+  <nodes>
+    <Node>
+      <id>n1</id>
+      <type>kitchen</type>
+      <title>All of it</title>
+      <position>
+        <x>-0.0E0</x>
+        <y>0.10000000149011612E0</y>
+      </position>
+      <inputs>
+        <InputPort>
+          <id>i</id>
+          <label>i</label>
+          <type>number</type>
+          <multiple>
+            <false />
+          </multiple>
+        </InputPort>
+        <InputPort>
+          <id>many</id>
+          <label />
+          <type>any</type>
+          <multiple>
+            <true />
+          </multiple>
+        </InputPort>
+      </inputs>
+      <outputs>
+        <OutputPort>
+          <id>o</id>
+          <label>o</label>
+          <type>number</type>
+          <multiple>
+            <true />
+          </multiple>
+        </OutputPort>
+        <OutputPort>
+          <id>single</id>
+          <label>Single</label>
+          <type>text</type>
+          <multiple>
+            <false />
+          </multiple>
+        </OutputPort>
+      </outputs>
+      <values>
+        <JsonMember>
+          <name>nested</name>
+          <value>
+            <object>
+              <JsonMember>
+                <name>null</name>
+                <value>
+                  <null />
+                </value>
+              </JsonMember>
+              <JsonMember>
+                <name>yes</name>
+                <value>
+                  <boolean>
+                    <true />
+                  </boolean>
+                </value>
+              </JsonMember>
+              <JsonMember>
+                <name>no</name>
+                <value>
+                  <boolean>
+                    <false />
+                  </boolean>
+                </value>
+              </JsonMember>
+              <JsonMember>
+                <name>number</name>
+                <value>
+                  <number>-0.0125E0</number>
+                </value>
+              </JsonMember>
+              <JsonMember>
+                <name>string</name>
+                <value>
+                  <string>text</string>
+                </value>
+              </JsonMember>
+              <JsonMember>
+                <name>array</name>
+                <value>
+                  <array>
+                    <array />
+                    <object />
+                    <null />
+                    <array>
+                      <object>
+                        <JsonMember>
+                          <name>deep</name>
+                          <value>
+                            <array>
+                              <number>1.0E0</number>
+                              <string>x</string>
+                              <boolean>
+                                <false />
+                              </boolean>
+                            </array>
+                          </value>
+                        </JsonMember>
+                      </object>
+                    </array>
+                  </array>
+                </value>
+              </JsonMember>
+              <JsonMember>
+                <name>object</name>
+                <value>
+                  <object>
+                    <JsonMember>
+                      <name />
+                      <value>
+                        <string />
+                      </value>
+                    </JsonMember>
+                    <JsonMember>
+                      <name>inner</name>
+                      <value>
+                        <object>
+                          <JsonMember>
+                            <name>k</name>
+                            <value>
+                              <array>
+                                <null />
+                              </array>
+                            </value>
+                          </JsonMember>
+                        </object>
+                      </value>
+                    </JsonMember>
+                  </object>
+                </value>
+              </JsonMember>
+            </object>
+          </value>
+        </JsonMember>
+        <JsonMember>
+          <name>numbers</name>
+          <value>
+            <array>
+              <number>0.0E0</number>
+              <number>-0.0E0</number>
+              <number>-0.0E0</number>
+              <number>1.0E0</number>
+              <number>-1.0E0</number>
+              <number>0.1E0</number>
+              <number>1.5E16</number>
+              <number>1.0E-7</number>
+              <number>2.5E3</number>
+              <number>1.0E308</number>
+              <number>5.0E-324</number>
+              <number>1.23456E2</number>
+              <number>-0.75E0</number>
+            </array>
+          </value>
+        </JsonMember>
+        <JsonMember>
+          <name>strings</name>
+          <value>
+            <array>
+              <string />
+              <string>"quoted" \ back\slash /</string>
+              <string>tab	new
+line&#13;nul<nul/>unit<is1/>del</string>
+              <string>&#233; &#252; &#8364; &#20013;&#25991;</string>
+              <string>&#8232;&#8233;</string>
+              <string>&#128512; &#119070;</string>
+              <string>{"not": ["json"]}</string>
+              <string> leading and trailing </string>
+            </array>
+          </value>
+        </JsonMember>
+        <JsonMember>
+          <name />
+          <value>
+            <null />
+          </value>
+        </JsonMember>
+        <JsonMember>
+          <name>flag</name>
+          <value>
+            <boolean>
+              <true />
+            </boolean>
+          </value>
+        </JsonMember>
+      </values>
+      <meta>
+        <JsonMember>
+          <name>node</name>
+          <value>
+            <string>meta</string>
+          </value>
+        </JsonMember>
+        <JsonMember>
+          <name>list</name>
+          <value>
+            <array>
+              <number>1.0E0</number>
+            </array>
+          </value>
+        </JsonMember>
+      </meta>
+    </Node>
+    <Node>
+      <id>n2</id>
+      <type>sink</type>
+      <title>&#220;n&#239;c&#246;d&#233; "title"
+</title>
+      <position>
+        <x>3.4028234663852886E38</x>
+        <y>-3.4028234663852886E38</y>
+      </position>
+      <inputs>
+        <InputPort>
+          <id>in</id>
+          <label>in</label>
+          <type>number</type>
+          <multiple>
+            <false />
+          </multiple>
+        </InputPort>
+      </inputs>
+      <outputs />
+    </Node>
+    <Node>
+      <id>n3 with spaces/&#233;</id>
+      <type>empty</type>
+      <title />
+      <position>
+        <x>1.401298464324817E-45</x>
+        <y>1.0000000031710769E-30</y>
+      </position>
+      <inputs />
+      <outputs />
+      <values>
+        <JsonMember>
+          <name>empty object</name>
+          <value>
+            <object />
+          </value>
+        </JsonMember>
+        <JsonMember>
+          <name>empty array</name>
+          <value>
+            <array />
+          </value>
+        </JsonMember>
+      </values>
+    </Node>
+  </nodes>
+  <connections>
+    <Connection>
+      <id>w1</id>
+      <from>
+        <node>n1</node>
+        <port>o</port>
+      </from>
+      <to>
+        <node>n2</node>
+        <port>in</port>
+      </to>
+    </Connection>
+    <Connection>
+      <id>w 2</id>
+      <from>
+        <node>n1</node>
+        <port>single</port>
+      </from>
+      <to>
+        <node>n1</node>
+        <port>many</port>
+      </to>
+    </Connection>
+  </connections>
+  <frames>
+    <Frame>
+      <id>f1</id>
+      <title />
+      <position>
+        <x>-1.6E1</x>
+        <y>-1.6E1</y>
+      </position>
+      <size>
+        <width>2.4E2</width>
+        <height>2.0E2</height>
+      </size>
+    </Frame>
+    <Frame>
+      <id>f2</id>
+      <title>Frame "two"</title>
+      <position>
+        <x>0.5E0</x>
+        <y>0.25E0</y>
+      </position>
+      <size>
+        <width>0.0010000000474974513E0</width>
+        <height>3.0000000054977558E38</height>
+      </size>
+      <meta>
+        <JsonMember>
+          <name>color</name>
+          <value>
+            <string>signal</string>
+          </value>
+        </JsonMember>
+      </meta>
+    </Frame>
+  </frames>
+  <meta>
+    <JsonMember>
+      <name>app</name>
+      <value>
+        <object>
+          <JsonMember>
+            <name>revision</name>
+            <value>
+              <number>3.0E0</number>
+            </value>
+          </JsonMember>
+        </object>
+      </value>
+    </JsonMember>
+    <JsonMember>
+      <name>strings</name>
+      <value>
+        <array>
+          <string />
+          <string>"quoted" \ back\slash /</string>
+          <string>tab	new
+line&#13;nul<nul/>unit<is1/>del</string>
+          <string>&#233; &#252; &#8364; &#20013;&#25991;</string>
+          <string>&#8232;&#8233;</string>
+          <string>&#128512; &#119070;</string>
+          <string>{"not": ["json"]}</string>
+          <string> leading and trailing </string>
+        </array>
+      </value>
+    </JsonMember>
+  </meta>
+</GraphDocument>

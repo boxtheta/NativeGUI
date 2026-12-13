@@ -41,3 +41,17 @@ JediTerm is used unmodified and is not included in the ui-terminal jar: it is a
 separate dependency, which an application's build resolves, so an application
 may replace it with another interface-compatible version or build of JediTerm.
 Its source code is at the address above.
+
+The ui-graph module uses asnkitrt, asnkit's runtime for the JVM, a library by
+BoxTheta that reads and writes ASN.1 encodings. It is licensed under the MIT
+License, not under the Apache License.
+
+  asnkitrt (org.boxtheta:asnkitrt)
+    Copyright (c) 2025 BoxTheta
+    Copyright (c) 2017-2019 Erik Moqvist
+    https://github.com/boxtheta/asnkit
+    Licence: licenses/MIT-asnkit.txt
+
+asnkitrt is not included in the ui-graph jar: it is a separate dependency,
+which an application's build resolves. The ui-graph jar carries its licence
+text under boxtheta/acknowledgements/licenses/, for BtAcknowledgements.

@@ -1,0 +1,406 @@
+{
+  "format": "boxtheta.graph",
+  "version": 3,
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "kitchen",
+      "title": "All of it",
+      "position": {
+        "x": "-0",
+        "y": 0.10000000149011612
+      },
+      "inputs": [
+        {
+          "id": "i",
+          "label": "i",
+          "type": "number",
+          "multiple": false
+        },
+        {
+          "id": "many",
+          "label": "",
+          "type": "any",
+          "multiple": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "o",
+          "label": "o",
+          "type": "number",
+          "multiple": true
+        },
+        {
+          "id": "single",
+          "label": "Single",
+          "type": "text",
+          "multiple": false
+        }
+      ],
+      "values": [
+        {
+          "name": "nested",
+          "value": {
+            "object": [
+              {
+                "name": "null",
+                "value": {
+                  "null": null
+                }
+              },
+              {
+                "name": "yes",
+                "value": {
+                  "boolean": true
+                }
+              },
+              {
+                "name": "no",
+                "value": {
+                  "boolean": false
+                }
+              },
+              {
+                "name": "number",
+                "value": {
+                  "number": -0.0125
+                }
+              },
+              {
+                "name": "string",
+                "value": {
+                  "string": "text"
+                }
+              },
+              {
+                "name": "array",
+                "value": {
+                  "array": [
+                    {
+                      "array": []
+                    },
+                    {
+                      "object": []
+                    },
+                    {
+                      "null": null
+                    },
+                    {
+                      "array": [
+                        {
+                          "object": [
+                            {
+                              "name": "deep",
+                              "value": {
+                                "array": [
+                                  {
+                                    "number": 1.0
+                                  },
+                                  {
+                                    "string": "x"
+                                  },
+                                  {
+                                    "boolean": false
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "object",
+                "value": {
+                  "object": [
+                    {
+                      "name": "",
+                      "value": {
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "inner",
+                      "value": {
+                        "object": [
+                          {
+                            "name": "k",
+                            "value": {
+                              "array": [
+                                {
+                                  "null": null
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "numbers",
+          "value": {
+            "array": [
+              {
+                "number": 0.0
+              },
+              {
+                "number": "-0"
+              },
+              {
+                "number": "-0"
+              },
+              {
+                "number": 1.0
+              },
+              {
+                "number": -1.0
+              },
+              {
+                "number": 0.1
+              },
+              {
+                "number": 1.5e+16
+              },
+              {
+                "number": 1e-07
+              },
+              {
+                "number": 2500.0
+              },
+              {
+                "number": 1e+308
+              },
+              {
+                "number": 5e-324
+              },
+              {
+                "number": 123.456
+              },
+              {
+                "number": -0.75
+              }
+            ]
+          }
+        },
+        {
+          "name": "strings",
+          "value": {
+            "array": [
+              {
+                "string": ""
+              },
+              {
+                "string": "\"quoted\" \\ back\\slash /"
+              },
+              {
+                "string": "tab\tnew\nline\rnul\u0000unit\u001fdel\u007f"
+              },
+              {
+                "string": "\u00e9 \u00fc \u20ac \u4e2d\u6587"
+              },
+              {
+                "string": "\u2028\u2029"
+              },
+              {
+                "string": "\ud83d\ude00 \ud834\udd1e"
+              },
+              {
+                "string": "{\"not\": [\"json\"]}"
+              },
+              {
+                "string": " leading and trailing "
+              }
+            ]
+          }
+        },
+        {
+          "name": "",
+          "value": {
+            "null": null
+          }
+        },
+        {
+          "name": "flag",
+          "value": {
+            "boolean": true
+          }
+        }
+      ],
+      "meta": [
+        {
+          "name": "node",
+          "value": {
+            "string": "meta"
+          }
+        },
+        {
+          "name": "list",
+          "value": {
+            "array": [
+              {
+                "number": 1.0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "sink",
+      "title": "\u00dcn\u00efc\u00f6d\u00e9 \"title\"\n",
+      "position": {
+        "x": 3.4028234663852886e+38,
+        "y": -3.4028234663852886e+38
+      },
+      "inputs": [
+        {
+          "id": "in",
+          "label": "in",
+          "type": "number",
+          "multiple": false
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "n3 with spaces/\u00e9",
+      "type": "empty",
+      "title": "",
+      "position": {
+        "x": 1.401298464324817e-45,
+        "y": 1.0000000031710769e-30
+      },
+      "inputs": [],
+      "outputs": [],
+      "values": [
+        {
+          "name": "empty object",
+          "value": {
+            "object": []
+          }
+        },
+        {
+          "name": "empty array",
+          "value": {
+            "array": []
+          }
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "w1",
+      "from": {
+        "node": "n1",
+        "port": "o"
+      },
+      "to": {
+        "node": "n2",
+        "port": "in"
+      }
+    },
+    {
+      "id": "w 2",
+      "from": {
+        "node": "n1",
+        "port": "single"
+      },
+      "to": {
+        "node": "n1",
+        "port": "many"
+      }
+    }
+  ],
+  "frames": [
+    {
+      "id": "f1",
+      "title": "",
+      "position": {
+        "x": -16.0,
+        "y": -16.0
+      },
+      "size": {
+        "width": 240.0,
+        "height": 200.0
+      }
+    },
+    {
+      "id": "f2",
+      "title": "Frame \"two\"",
+      "position": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "size": {
+        "width": 0.0010000000474974513,
+        "height": 3.0000000054977558e+38
+      },
+      "meta": [
+        {
+          "name": "color",
+          "value": {
+            "string": "signal"
+          }
+        }
+      ]
+    }
+  ],
+  "meta": [
+    {
+      "name": "app",
+      "value": {
+        "object": [
+          {
+            "name": "revision",
+            "value": {
+              "number": 3.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "strings",
+      "value": {
+        "array": [
+          {
+            "string": ""
+          },
+          {
+            "string": "\"quoted\" \\ back\\slash /"
+          },
+          {
+            "string": "tab\tnew\nline\rnul\u0000unit\u001fdel\u007f"
+          },
+          {
+            "string": "\u00e9 \u00fc \u20ac \u4e2d\u6587"
+          },
+          {
+            "string": "\u2028\u2029"
+          },
+          {
+            "string": "\ud83d\ude00 \ud834\udd1e"
+          },
+          {
+            "string": "{\"not\": [\"json\"]}"
+          },
+          {
+            "string": " leading and trailing "
+          }
+        ]
+      }
+    }
+  ]
+}

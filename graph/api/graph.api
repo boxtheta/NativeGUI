@@ -1,0 +1,1180 @@
+public abstract interface class org/boxtheta/ui/graph/ConnectCheck {
+	public fun getAllowed ()Z
+}
+
+public final class org/boxtheta/ui/graph/ConnectCheck$Allowed : org/boxtheta/ui/graph/ConnectCheck {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/graph/ConnectCheck$Allowed;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAllowed ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/ConnectCheck$DefaultImpls {
+	public static fun getAllowed (Lorg/boxtheta/ui/graph/ConnectCheck;)Z
+}
+
+public final class org/boxtheta/ui/graph/ConnectCheck$Rejected : org/boxtheta/ui/graph/ConnectCheck {
+	public static final field $stable I
+	public fun <init> (Lorg/boxtheta/ui/graph/ConnectRejection;)V
+	public final fun component1 ()Lorg/boxtheta/ui/graph/ConnectRejection;
+	public final fun copy (Lorg/boxtheta/ui/graph/ConnectRejection;)Lorg/boxtheta/ui/graph/ConnectCheck$Rejected;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/ConnectCheck$Rejected;Lorg/boxtheta/ui/graph/ConnectRejection;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/ConnectCheck$Rejected;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAllowed ()Z
+	public final fun getReason ()Lorg/boxtheta/ui/graph/ConnectRejection;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/ConnectCheck$Replaces : org/boxtheta/ui/graph/ConnectCheck {
+	public static final field $stable I
+	public fun <init> (Lorg/boxtheta/ui/graph/GraphConnection;)V
+	public final fun component1 ()Lorg/boxtheta/ui/graph/GraphConnection;
+	public final fun copy (Lorg/boxtheta/ui/graph/GraphConnection;)Lorg/boxtheta/ui/graph/ConnectCheck$Replaces;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/ConnectCheck$Replaces;Lorg/boxtheta/ui/graph/GraphConnection;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/ConnectCheck$Replaces;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAllowed ()Z
+	public final fun getExisting ()Lorg/boxtheta/ui/graph/GraphConnection;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/ConnectRejection : java/lang/Enum {
+	public static final field Duplicate Lorg/boxtheta/ui/graph/ConnectRejection;
+	public static final field InputOccupied Lorg/boxtheta/ui/graph/ConnectRejection;
+	public static final field MissingPort Lorg/boxtheta/ui/graph/ConnectRejection;
+	public static final field SameNode Lorg/boxtheta/ui/graph/ConnectRejection;
+	public static final field TypeMismatch Lorg/boxtheta/ui/graph/ConnectRejection;
+	public static final field WouldCreateCycle Lorg/boxtheta/ui/graph/ConnectRejection;
+	public static final field WrongDirection Lorg/boxtheta/ui/graph/ConnectRejection;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/graph/ConnectRejection;
+	public static fun values ()[Lorg/boxtheta/ui/graph/ConnectRejection;
+}
+
+public final class org/boxtheta/ui/graph/FieldKind : java/lang/Enum {
+	public static final field Choice Lorg/boxtheta/ui/graph/FieldKind;
+	public static final field Number Lorg/boxtheta/ui/graph/FieldKind;
+	public static final field Text Lorg/boxtheta/ui/graph/FieldKind;
+	public static final field Toggle Lorg/boxtheta/ui/graph/FieldKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/graph/FieldKind;
+	public static fun values ()[Lorg/boxtheta/ui/graph/FieldKind;
+}
+
+public final class org/boxtheta/ui/graph/FrameEdges {
+	public static final field $stable I
+	public fun <init> (ZZZZ)V
+	public final fun component1 ()Z
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun copy (ZZZZ)Lorg/boxtheta/ui/graph/FrameEdges;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/FrameEdges;ZZZZILjava/lang/Object;)Lorg/boxtheta/ui/graph/FrameEdges;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAny ()Z
+	public final fun getBottom ()Z
+	public final fun getLeft ()Z
+	public final fun getRight ()Z
+	public final fun getTop ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/Graph {
+	public static final field $stable I
+	public static final field Companion Lorg/boxtheta/ui/graph/Graph$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/util/List;Lorg/boxtheta/ui/graph/JsonObject;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Lorg/boxtheta/ui/graph/JsonObject;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun connection (Ljava/lang/String;)Lorg/boxtheta/ui/graph/GraphConnection;
+	public final fun connectionsFrom (Lorg/boxtheta/ui/graph/PortRef;)Ljava/util/List;
+	public final fun connectionsInto (Lorg/boxtheta/ui/graph/PortRef;)Ljava/util/List;
+	public final fun connectionsOf (Ljava/lang/String;)Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Lorg/boxtheta/ui/graph/JsonObject;Ljava/util/List;)Lorg/boxtheta/ui/graph/Graph;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/Graph;Ljava/util/List;Ljava/util/List;Lorg/boxtheta/ui/graph/JsonObject;Ljava/util/List;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/Graph;
+	public final fun downstreamOf (Ljava/lang/String;)Ljava/util/Set;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun frame (Ljava/lang/String;)Lorg/boxtheta/ui/graph/GraphFrame;
+	public final fun getConnections ()Ljava/util/List;
+	public final fun getFrames ()Ljava/util/List;
+	public final fun getMeta ()Lorg/boxtheta/ui/graph/JsonObject;
+	public final fun getNodes ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun indexOfConnection (Ljava/lang/String;)I
+	public final fun indexOfFrame (Ljava/lang/String;)I
+	public final fun indexOfNode (Ljava/lang/String;)I
+	public final fun newConnectionId (Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun newConnectionId$default (Lorg/boxtheta/ui/graph/Graph;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun newFrameId (Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun newFrameId$default (Lorg/boxtheta/ui/graph/Graph;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun newNodeId (Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun newNodeId$default (Lorg/boxtheta/ui/graph/Graph;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun node (Ljava/lang/String;)Lorg/boxtheta/ui/graph/GraphNode;
+	public final fun port (Lorg/boxtheta/ui/graph/PortRef;Lorg/boxtheta/ui/graph/PortDirection;)Lorg/boxtheta/ui/graph/GraphPort;
+	public final fun reaches (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun renameIds (Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;)Lorg/boxtheta/ui/graph/Graph;
+	public static synthetic fun renameIds$default (Lorg/boxtheta/ui/graph/Graph;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/Graph;
+	public fun toString ()Ljava/lang/String;
+	public final fun upstreamOf (Ljava/lang/String;)Ljava/util/Set;
+}
+
+public final class org/boxtheta/ui/graph/Graph$Companion {
+	public final fun getEmpty ()Lorg/boxtheta/ui/graph/Graph;
+}
+
+public final class org/boxtheta/ui/graph/GraphAsnKt {
+	public static final fun fromXml (Lorg/boxtheta/ui/graph/Graph$Companion;Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphSchema;)Lorg/boxtheta/ui/graph/GraphJsonResult;
+	public static synthetic fun fromXml$default (Lorg/boxtheta/ui/graph/Graph$Companion;Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphSchema;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphJsonResult;
+	public static final fun toXml (Lorg/boxtheta/ui/graph/Graph;Z)Ljava/lang/String;
+	public static synthetic fun toXml$default (Lorg/boxtheta/ui/graph/Graph;ZILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphConnection {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lorg/boxtheta/ui/graph/PortRef;Lorg/boxtheta/ui/graph/PortRef;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lorg/boxtheta/ui/graph/PortRef;
+	public final fun component3 ()Lorg/boxtheta/ui/graph/PortRef;
+	public final fun copy (Ljava/lang/String;Lorg/boxtheta/ui/graph/PortRef;Lorg/boxtheta/ui/graph/PortRef;)Lorg/boxtheta/ui/graph/GraphConnection;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphConnection;Ljava/lang/String;Lorg/boxtheta/ui/graph/PortRef;Lorg/boxtheta/ui/graph/PortRef;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphConnection;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFrom ()Lorg/boxtheta/ui/graph/PortRef;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getTo ()Lorg/boxtheta/ui/graph/PortRef;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class org/boxtheta/ui/graph/GraphEdit {
+	public fun inverse (Lorg/boxtheta/ui/graph/Graph;)Lorg/boxtheta/ui/graph/GraphEdit;
+}
+
+public final class org/boxtheta/ui/graph/GraphEdit$AddConnection : org/boxtheta/ui/graph/GraphEdit {
+	public static final field $stable I
+	public fun <init> (Lorg/boxtheta/ui/graph/GraphConnection;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Lorg/boxtheta/ui/graph/GraphConnection;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/boxtheta/ui/graph/GraphConnection;
+	public final fun component2 ()Ljava/lang/Integer;
+	public final fun copy (Lorg/boxtheta/ui/graph/GraphConnection;Ljava/lang/Integer;)Lorg/boxtheta/ui/graph/GraphEdit$AddConnection;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphEdit$AddConnection;Lorg/boxtheta/ui/graph/GraphConnection;Ljava/lang/Integer;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphEdit$AddConnection;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConnection ()Lorg/boxtheta/ui/graph/GraphConnection;
+	public final fun getIndex ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/graph/Graph;)Lorg/boxtheta/ui/graph/GraphEdit;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphEdit$AddFrame : org/boxtheta/ui/graph/GraphEdit {
+	public static final field $stable I
+	public fun <init> (Lorg/boxtheta/ui/graph/GraphFrame;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Lorg/boxtheta/ui/graph/GraphFrame;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/boxtheta/ui/graph/GraphFrame;
+	public final fun component2 ()Ljava/lang/Integer;
+	public final fun copy (Lorg/boxtheta/ui/graph/GraphFrame;Ljava/lang/Integer;)Lorg/boxtheta/ui/graph/GraphEdit$AddFrame;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphEdit$AddFrame;Lorg/boxtheta/ui/graph/GraphFrame;Ljava/lang/Integer;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphEdit$AddFrame;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFrame ()Lorg/boxtheta/ui/graph/GraphFrame;
+	public final fun getIndex ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/graph/Graph;)Lorg/boxtheta/ui/graph/GraphEdit;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphEdit$AddNode : org/boxtheta/ui/graph/GraphEdit {
+	public static final field $stable I
+	public fun <init> (Lorg/boxtheta/ui/graph/GraphNode;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Lorg/boxtheta/ui/graph/GraphNode;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/boxtheta/ui/graph/GraphNode;
+	public final fun component2 ()Ljava/lang/Integer;
+	public final fun copy (Lorg/boxtheta/ui/graph/GraphNode;Ljava/lang/Integer;)Lorg/boxtheta/ui/graph/GraphEdit$AddNode;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphEdit$AddNode;Lorg/boxtheta/ui/graph/GraphNode;Ljava/lang/Integer;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphEdit$AddNode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIndex ()Ljava/lang/Integer;
+	public final fun getNode ()Lorg/boxtheta/ui/graph/GraphNode;
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/graph/Graph;)Lorg/boxtheta/ui/graph/GraphEdit;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphEdit$AddPort : org/boxtheta/ui/graph/GraphEdit {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lorg/boxtheta/ui/graph/PortDirection;Lorg/boxtheta/ui/graph/GraphPort;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/lang/String;Lorg/boxtheta/ui/graph/PortDirection;Lorg/boxtheta/ui/graph/GraphPort;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lorg/boxtheta/ui/graph/PortDirection;
+	public final fun component3 ()Lorg/boxtheta/ui/graph/GraphPort;
+	public final fun component4 ()Ljava/lang/Integer;
+	public final fun copy (Ljava/lang/String;Lorg/boxtheta/ui/graph/PortDirection;Lorg/boxtheta/ui/graph/GraphPort;Ljava/lang/Integer;)Lorg/boxtheta/ui/graph/GraphEdit$AddPort;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphEdit$AddPort;Ljava/lang/String;Lorg/boxtheta/ui/graph/PortDirection;Lorg/boxtheta/ui/graph/GraphPort;Ljava/lang/Integer;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphEdit$AddPort;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDirection ()Lorg/boxtheta/ui/graph/PortDirection;
+	public final fun getIndex ()Ljava/lang/Integer;
+	public final fun getNodeId ()Ljava/lang/String;
+	public final fun getPort ()Lorg/boxtheta/ui/graph/GraphPort;
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/graph/Graph;)Lorg/boxtheta/ui/graph/GraphEdit;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphEdit$Batch : org/boxtheta/ui/graph/GraphEdit {
+	public static final field $stable I
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lorg/boxtheta/ui/graph/GraphEdit$Batch;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphEdit$Batch;Ljava/util/List;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphEdit$Batch;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEdits ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/graph/Graph;)Lorg/boxtheta/ui/graph/GraphEdit;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphEdit$DefaultImpls {
+	public static fun inverse (Lorg/boxtheta/ui/graph/GraphEdit;Lorg/boxtheta/ui/graph/Graph;)Lorg/boxtheta/ui/graph/GraphEdit;
+}
+
+public final class org/boxtheta/ui/graph/GraphEdit$MoveNodes : org/boxtheta/ui/graph/GraphEdit {
+	public static final field $stable I
+	public fun <init> (Ljava/util/Map;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;)Lorg/boxtheta/ui/graph/GraphEdit$MoveNodes;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphEdit$MoveNodes;Ljava/util/Map;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphEdit$MoveNodes;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPositions ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/graph/Graph;)Lorg/boxtheta/ui/graph/GraphEdit;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphEdit$RemoveConnections : org/boxtheta/ui/graph/GraphEdit {
+	public static final field $stable I
+	public fun <init> (Ljava/util/Set;)V
+	public final fun component1 ()Ljava/util/Set;
+	public final fun copy (Ljava/util/Set;)Lorg/boxtheta/ui/graph/GraphEdit$RemoveConnections;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphEdit$RemoveConnections;Ljava/util/Set;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphEdit$RemoveConnections;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIds ()Ljava/util/Set;
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/graph/Graph;)Lorg/boxtheta/ui/graph/GraphEdit;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphEdit$RemoveFrames : org/boxtheta/ui/graph/GraphEdit {
+	public static final field $stable I
+	public fun <init> (Ljava/util/Set;)V
+	public final fun component1 ()Ljava/util/Set;
+	public final fun copy (Ljava/util/Set;)Lorg/boxtheta/ui/graph/GraphEdit$RemoveFrames;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphEdit$RemoveFrames;Ljava/util/Set;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphEdit$RemoveFrames;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIds ()Ljava/util/Set;
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/graph/Graph;)Lorg/boxtheta/ui/graph/GraphEdit;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphEdit$RemoveNodes : org/boxtheta/ui/graph/GraphEdit {
+	public static final field $stable I
+	public fun <init> (Ljava/util/Set;)V
+	public final fun component1 ()Ljava/util/Set;
+	public final fun copy (Ljava/util/Set;)Lorg/boxtheta/ui/graph/GraphEdit$RemoveNodes;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphEdit$RemoveNodes;Ljava/util/Set;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphEdit$RemoveNodes;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIds ()Ljava/util/Set;
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/graph/Graph;)Lorg/boxtheta/ui/graph/GraphEdit;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphEdit$RemovePort : org/boxtheta/ui/graph/GraphEdit {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lorg/boxtheta/ui/graph/PortDirection;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lorg/boxtheta/ui/graph/PortDirection;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lorg/boxtheta/ui/graph/PortDirection;Ljava/lang/String;)Lorg/boxtheta/ui/graph/GraphEdit$RemovePort;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphEdit$RemovePort;Ljava/lang/String;Lorg/boxtheta/ui/graph/PortDirection;Ljava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphEdit$RemovePort;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDirection ()Lorg/boxtheta/ui/graph/PortDirection;
+	public final fun getNodeId ()Ljava/lang/String;
+	public final fun getPortId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/graph/Graph;)Lorg/boxtheta/ui/graph/GraphEdit;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphEdit$SetFrameBounds : org/boxtheta/ui/graph/GraphEdit {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphPoint;FF)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lorg/boxtheta/ui/graph/GraphPoint;
+	public final fun component3 ()F
+	public final fun component4 ()F
+	public final fun copy (Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphPoint;FF)Lorg/boxtheta/ui/graph/GraphEdit$SetFrameBounds;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphEdit$SetFrameBounds;Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphPoint;FFILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphEdit$SetFrameBounds;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFrameId ()Ljava/lang/String;
+	public final fun getHeight ()F
+	public final fun getPosition ()Lorg/boxtheta/ui/graph/GraphPoint;
+	public final fun getWidth ()F
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/graph/Graph;)Lorg/boxtheta/ui/graph/GraphEdit;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphEdit$SetFrameTitle : org/boxtheta/ui/graph/GraphEdit {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lorg/boxtheta/ui/graph/GraphEdit$SetFrameTitle;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphEdit$SetFrameTitle;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphEdit$SetFrameTitle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFrameId ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/graph/Graph;)Lorg/boxtheta/ui/graph/GraphEdit;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphEdit$SetNodeTitle : org/boxtheta/ui/graph/GraphEdit {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lorg/boxtheta/ui/graph/GraphEdit$SetNodeTitle;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphEdit$SetNodeTitle;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphEdit$SetNodeTitle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNodeId ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/graph/Graph;)Lorg/boxtheta/ui/graph/GraphEdit;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphEdit$SetNodeValue : org/boxtheta/ui/graph/GraphEdit {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/graph/JsonValue;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lorg/boxtheta/ui/graph/JsonValue;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/graph/JsonValue;)Lorg/boxtheta/ui/graph/GraphEdit$SetNodeValue;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphEdit$SetNodeValue;Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/graph/JsonValue;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphEdit$SetNodeValue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getNodeId ()Ljava/lang/String;
+	public final fun getValue ()Lorg/boxtheta/ui/graph/JsonValue;
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/graph/Graph;)Lorg/boxtheta/ui/graph/GraphEdit;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphEdit$SetPort : org/boxtheta/ui/graph/GraphEdit {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lorg/boxtheta/ui/graph/PortDirection;Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphPort;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lorg/boxtheta/ui/graph/PortDirection;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lorg/boxtheta/ui/graph/GraphPort;
+	public final fun copy (Ljava/lang/String;Lorg/boxtheta/ui/graph/PortDirection;Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphPort;)Lorg/boxtheta/ui/graph/GraphEdit$SetPort;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphEdit$SetPort;Ljava/lang/String;Lorg/boxtheta/ui/graph/PortDirection;Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphPort;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphEdit$SetPort;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDirection ()Lorg/boxtheta/ui/graph/PortDirection;
+	public final fun getNodeId ()Ljava/lang/String;
+	public final fun getPort ()Lorg/boxtheta/ui/graph/GraphPort;
+	public final fun getPortId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun inverse (Lorg/boxtheta/ui/graph/Graph;)Lorg/boxtheta/ui/graph/GraphEdit;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphEditKt {
+	public static final fun apply (Lorg/boxtheta/ui/graph/Graph;Lorg/boxtheta/ui/graph/GraphEdit;)Lorg/boxtheta/ui/graph/Graph;
+	public static final fun deleteEdit (Lorg/boxtheta/ui/graph/Graph;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;)Lorg/boxtheta/ui/graph/GraphEdit;
+	public static synthetic fun deleteEdit$default (Lorg/boxtheta/ui/graph/Graph;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphEdit;
+}
+
+public final class org/boxtheta/ui/graph/GraphEditorDefaults {
+	public static final field $stable I
+	public static final field FRAME_TITLE Ljava/lang/String;
+	public static final field INSTANCE Lorg/boxtheta/ui/graph/GraphEditorDefaults;
+	public static final field LABEL Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphEditorKt {
+	public static final fun GraphEditor (Lorg/boxtheta/ui/graph/Graph;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lorg/boxtheta/ui/graph/GraphSchema;Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphViewport;Lorg/boxtheta/ui/graph/GraphSelection;ZZLkotlin/jvm/functions/Function2;Lorg/boxtheta/ui/graph/GraphHistory;ZZLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;III)V
+	public static final fun GraphEditor (Lorg/boxtheta/ui/graph/GraphEditorState;Landroidx/compose/ui/Modifier;Ljava/lang/String;ZZLkotlin/jvm/functions/Function2;ZZLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class org/boxtheta/ui/graph/GraphEditorSpec {
+	public static final field $stable I
+	public static final field CULL_CHUNK F
+	public static final field CULL_MARGIN F
+	public static final field FIT_GLYPH_ARM F
+	public static final field FIT_GLYPH_STROKE F
+	public static final field GRID_MAJOR_EVERY I
+	public static final field INDEX_CELL F
+	public static final field INDEX_MAX_WIRE_CELLS J
+	public static final field INSTANCE Lorg/boxtheta/ui/graph/GraphEditorSpec;
+	public static final field LOD_TITLE_CACHE I
+	public static final field LOD_ZOOM F
+	public static final field PASTE_OFFSET_STEPS I
+	public static final field WIRE_HIT_SEGMENTS I
+	public static final field ZOOM_KEY_FACTOR F
+	public static final field ZOOM_MAX F
+	public static final field ZOOM_MIN F
+	public static final field ZOOM_WHEEL_PER_UNIT F
+	public final fun getAddMenuListMaxHeight-D9Ej5fM ()F
+	public final fun getAddMenuWidth-D9Ej5fM ()F
+	public final fun getDragSlop-D9Ej5fM ()F
+	public final fun getEmptyStateMaxWidth-D9Ej5fM ()F
+	public final fun getFieldEstimate-D9Ej5fM ()F
+	public final fun getFitPadding-D9Ej5fM ()F
+	public final fun getFrameEdgeTolerance-D9Ej5fM ()F
+	public final fun getFrameHeaderHeight-D9Ej5fM ()F
+	public final fun getFrameMinSize-D9Ej5fM ()F
+	public final fun getFramePadding-D9Ej5fM ()F
+	public final fun getGridDot-D9Ej5fM ()F
+	public final fun getGridMinScreenSpacing-D9Ej5fM ()F
+	public final fun getGridStep-D9Ej5fM ()F
+	public final fun getHeaderHeight-D9Ej5fM ()F
+	public final fun getMinimapHeight-D9Ej5fM ()F
+	public final fun getMinimapWidth-D9Ej5fM ()F
+	public final fun getNodeWidth-D9Ej5fM ()F
+	public final fun getPortHitSize-D9Ej5fM ()F
+	public final fun getPortLabelFontSize-XSAIIZE ()J
+	public final fun getPortLabelLineHeight-XSAIIZE ()J
+	public final fun getPortRowHeight-D9Ej5fM ()F
+	public final fun getPortSize-D9Ej5fM ()F
+	public final fun getPortStroke-D9Ej5fM ()F
+	public final fun getPortsPadding-D9Ej5fM ()F
+	public final fun getPreviewDash-D9Ej5fM ()F
+	public final fun getRevealMargin-D9Ej5fM ()F
+	public final fun getScrollPanPerUnit-D9Ej5fM ()F
+	public final fun getTitleWeight ()Landroidx/compose/ui/text/font/FontWeight;
+	public final fun getWireHaloWidth-D9Ej5fM ()F
+	public final fun getWireHitTolerance-D9Ej5fM ()F
+	public final fun getWireHoverWidth-D9Ej5fM ()F
+	public final fun getWireMinReach-D9Ej5fM ()F
+	public final fun getWireWidth-D9Ej5fM ()F
+	public final fun getZoomReadoutWidth-D9Ej5fM ()F
+}
+
+public final class org/boxtheta/ui/graph/GraphEditorState {
+	public static final field $stable I
+	public fun <init> (Lorg/boxtheta/ui/graph/Graph;Lorg/boxtheta/ui/graph/GraphSchema;Lorg/boxtheta/ui/graph/GraphViewport;Lorg/boxtheta/ui/graph/GraphSelection;Lkotlin/jvm/functions/Function2;I)V
+	public synthetic fun <init> (Lorg/boxtheta/ui/graph/Graph;Lorg/boxtheta/ui/graph/GraphSchema;Lorg/boxtheta/ui/graph/GraphViewport;Lorg/boxtheta/ui/graph/GraphSelection;Lkotlin/jvm/functions/Function2;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun apply (Lorg/boxtheta/ui/graph/GraphEdit;)Z
+	public final fun getCanRedo ()Z
+	public final fun getCanUndo ()Z
+	public final fun getGraph ()Lorg/boxtheta/ui/graph/Graph;
+	public final fun getHistory ()Lorg/boxtheta/ui/graph/GraphHistory;
+	public final fun getLoadError ()Lorg/boxtheta/ui/graph/GraphJsonError;
+	public final fun getSchema ()Lorg/boxtheta/ui/graph/GraphSchema;
+	public final fun getSelection ()Lorg/boxtheta/ui/graph/GraphSelection;
+	public final fun getViewport ()Lorg/boxtheta/ui/graph/GraphViewport;
+	public final fun loadJson (Ljava/lang/String;)Lorg/boxtheta/ui/graph/GraphJsonError;
+	public final fun loadXml (Ljava/lang/String;)Lorg/boxtheta/ui/graph/GraphJsonError;
+	public final fun openAddNodeMenu (Lorg/boxtheta/ui/graph/GraphPoint;)V
+	public static synthetic fun openAddNodeMenu$default (Lorg/boxtheta/ui/graph/GraphEditorState;Lorg/boxtheta/ui/graph/GraphPoint;ILjava/lang/Object;)V
+	public final fun redo ()Z
+	public final fun setGraph (Lorg/boxtheta/ui/graph/Graph;)V
+	public final fun toJson (Z)Ljava/lang/String;
+	public static synthetic fun toJson$default (Lorg/boxtheta/ui/graph/GraphEditorState;ZILjava/lang/Object;)Ljava/lang/String;
+	public final fun toXml (Z)Ljava/lang/String;
+	public static synthetic fun toXml$default (Lorg/boxtheta/ui/graph/GraphEditorState;ZILjava/lang/Object;)Ljava/lang/String;
+	public final fun undo ()Z
+}
+
+public final class org/boxtheta/ui/graph/GraphEditorStateKt {
+	public static final fun rememberGraphEditorState (Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphSchema;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)Lorg/boxtheta/ui/graph/GraphEditorState;
+	public static final fun rememberGraphEditorState (Lorg/boxtheta/ui/graph/Graph;Lorg/boxtheta/ui/graph/GraphSchema;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)Lorg/boxtheta/ui/graph/GraphEditorState;
+	public static final fun rememberGraphSelection (Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Landroidx/compose/runtime/Composer;II)Lorg/boxtheta/ui/graph/GraphSelection;
+}
+
+public final class org/boxtheta/ui/graph/GraphFrame {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphPoint;FFLorg/boxtheta/ui/graph/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphPoint;FFLorg/boxtheta/ui/graph/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lorg/boxtheta/ui/graph/GraphPoint;
+	public final fun component4 ()F
+	public final fun component5 ()F
+	public final fun component6 ()Lorg/boxtheta/ui/graph/JsonObject;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphPoint;FFLorg/boxtheta/ui/graph/JsonObject;)Lorg/boxtheta/ui/graph/GraphFrame;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphFrame;Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphPoint;FFLorg/boxtheta/ui/graph/JsonObject;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphFrame;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeight ()F
+	public final fun getId ()Ljava/lang/String;
+	public final fun getMeta ()Lorg/boxtheta/ui/graph/JsonObject;
+	public final fun getPosition ()Lorg/boxtheta/ui/graph/GraphPoint;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getWidth ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphGeometry {
+	public static final field $stable I
+	public synthetic fun <init> (Lorg/boxtheta/ui/graph/Graph;Lorg/boxtheta/ui/graph/GraphSchema;Ljava/util/Map;Ljava/util/Set;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lorg/boxtheta/ui/graph/Graph;Lorg/boxtheta/ui/graph/GraphSchema;Ljava/util/Map;Ljava/util/Set;JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bounds ()Landroidx/compose/ui/geometry/Rect;
+	public final fun estimatedHeight (Lorg/boxtheta/ui/graph/GraphNode;)F
+	public final fun frameBounds (Lorg/boxtheta/ui/graph/GraphFrame;)Landroidx/compose/ui/geometry/Rect;
+	public final fun frameEdgeAt-3MmeM6k (JF)Lkotlin/Pair;
+	public final fun frameHeader (Lorg/boxtheta/ui/graph/GraphFrame;)Landroidx/compose/ui/geometry/Rect;
+	public final fun frameHeaderAt-k-4lQ0M (J)Lorg/boxtheta/ui/graph/GraphFrame;
+	public final fun getGraph ()Lorg/boxtheta/ui/graph/Graph;
+	public final fun getSchema ()Lorg/boxtheta/ui/graph/GraphSchema;
+	public final fun nodeAt-k-4lQ0M (J)Lorg/boxtheta/ui/graph/GraphNode;
+	public final fun nodeBounds (Lorg/boxtheta/ui/graph/GraphNode;)Landroidx/compose/ui/geometry/Rect;
+	public final fun nodeHeight (Lorg/boxtheta/ui/graph/GraphNode;)F
+	public final fun nodeWidth (Lorg/boxtheta/ui/graph/GraphNode;)F
+	public final fun nodesIn (Landroidx/compose/ui/geometry/Rect;)Ljava/util/Set;
+	public final fun nodesInFrame (Lorg/boxtheta/ui/graph/GraphFrame;)Ljava/util/Set;
+	public final fun portAt-3MmeM6k (JF)Lorg/boxtheta/ui/graph/PortKey;
+	public final fun portCenter-P-0qjgQ (Lorg/boxtheta/ui/graph/GraphNode;Lorg/boxtheta/ui/graph/PortDirection;I)J
+	public final fun portCenter-x-9fifI (Lorg/boxtheta/ui/graph/PortKey;)Landroidx/compose/ui/geometry/Offset;
+	public final fun position-tuRUvjQ (Lorg/boxtheta/ui/graph/GraphNode;)J
+	public final fun visible (Landroidx/compose/ui/geometry/Rect;)Lorg/boxtheta/ui/graph/GraphVisibleSet;
+	public final fun wire (Lorg/boxtheta/ui/graph/GraphConnection;)Lorg/boxtheta/ui/graph/WireCurve;
+	public final fun wireAt-3MmeM6k (JF)Lorg/boxtheta/ui/graph/GraphConnection;
+}
+
+public final class org/boxtheta/ui/graph/GraphHistory {
+	public static final field $stable I
+	public static final field Companion Lorg/boxtheta/ui/graph/GraphHistory$Companion;
+	public static final field DEFAULT_LIMIT I
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun clear ()V
+	public final fun getCanRedo ()Z
+	public final fun getCanUndo ()Z
+	public final fun getLimit ()I
+	public final fun getRedoCount ()I
+	public final fun getUndoCount ()I
+	public final fun record (Lorg/boxtheta/ui/graph/Graph;Lorg/boxtheta/ui/graph/GraphEdit;)V
+	public final fun redo ()Lorg/boxtheta/ui/graph/GraphEdit;
+	public final fun seal ()V
+	public final fun undo ()Lorg/boxtheta/ui/graph/GraphEdit;
+}
+
+public final class org/boxtheta/ui/graph/GraphHistory$Companion {
+}
+
+public final class org/boxtheta/ui/graph/GraphJsonError {
+	public static final field $stable I
+	public fun <init> (Lorg/boxtheta/ui/graph/GraphJsonErrorKind;Ljava/lang/String;Ljava/lang/String;III)V
+	public final fun component1 ()Lorg/boxtheta/ui/graph/GraphJsonErrorKind;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun copy (Lorg/boxtheta/ui/graph/GraphJsonErrorKind;Ljava/lang/String;Ljava/lang/String;III)Lorg/boxtheta/ui/graph/GraphJsonError;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphJsonError;Lorg/boxtheta/ui/graph/GraphJsonErrorKind;Ljava/lang/String;Ljava/lang/String;IIIILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphJsonError;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColumn ()I
+	public final fun getKind ()Lorg/boxtheta/ui/graph/GraphJsonErrorKind;
+	public final fun getLine ()I
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getOffset ()I
+	public final fun getPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphJsonErrorKind : java/lang/Enum {
+	public static final field DanglingReference Lorg/boxtheta/ui/graph/GraphJsonErrorKind;
+	public static final field DuplicateId Lorg/boxtheta/ui/graph/GraphJsonErrorKind;
+	public static final field Format Lorg/boxtheta/ui/graph/GraphJsonErrorKind;
+	public static final field InvalidValue Lorg/boxtheta/ui/graph/GraphJsonErrorKind;
+	public static final field MissingField Lorg/boxtheta/ui/graph/GraphJsonErrorKind;
+	public static final field Syntax Lorg/boxtheta/ui/graph/GraphJsonErrorKind;
+	public static final field UnknownField Lorg/boxtheta/ui/graph/GraphJsonErrorKind;
+	public static final field Version Lorg/boxtheta/ui/graph/GraphJsonErrorKind;
+	public static final field WrongType Lorg/boxtheta/ui/graph/GraphJsonErrorKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/graph/GraphJsonErrorKind;
+	public static fun values ()[Lorg/boxtheta/ui/graph/GraphJsonErrorKind;
+}
+
+public final class org/boxtheta/ui/graph/GraphJsonException : java/lang/RuntimeException {
+	public static final field $stable I
+	public fun <init> (Lorg/boxtheta/ui/graph/GraphJsonError;)V
+	public final fun getError ()Lorg/boxtheta/ui/graph/GraphJsonError;
+}
+
+public final class org/boxtheta/ui/graph/GraphJsonFormat {
+	public static final field $stable I
+	public static final field FORMAT Ljava/lang/String;
+	public static final field FRAMES_VERSION I
+	public static final field INSTANCE Lorg/boxtheta/ui/graph/GraphJsonFormat;
+	public static final field JER_VERSION I
+	public static final field VERSION I
+	public final fun getAsn1Module ()Ljava/lang/String;
+	public final fun getJsonSchema ()Ljava/lang/String;
+	public final fun getXmlSchema ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphJsonKt {
+	public static final fun fromJson (Lorg/boxtheta/ui/graph/Graph$Companion;Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphSchema;)Lorg/boxtheta/ui/graph/GraphJsonResult;
+	public static synthetic fun fromJson$default (Lorg/boxtheta/ui/graph/Graph$Companion;Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphSchema;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphJsonResult;
+	public static final fun parseJson (Lorg/boxtheta/ui/graph/Graph$Companion;Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphSchema;)Lorg/boxtheta/ui/graph/Graph;
+	public static synthetic fun parseJson$default (Lorg/boxtheta/ui/graph/Graph$Companion;Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphSchema;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/Graph;
+	public static final fun toJson (Lorg/boxtheta/ui/graph/Graph;Z)Ljava/lang/String;
+	public static synthetic fun toJson$default (Lorg/boxtheta/ui/graph/Graph;ZILjava/lang/Object;)Ljava/lang/String;
+	public static final fun toJsonValue (Lorg/boxtheta/ui/graph/Graph;)Lorg/boxtheta/ui/graph/JsonObject;
+}
+
+public abstract interface class org/boxtheta/ui/graph/GraphJsonResult {
+	public fun graphOrNull ()Lorg/boxtheta/ui/graph/Graph;
+}
+
+public final class org/boxtheta/ui/graph/GraphJsonResult$DefaultImpls {
+	public static fun graphOrNull (Lorg/boxtheta/ui/graph/GraphJsonResult;)Lorg/boxtheta/ui/graph/Graph;
+}
+
+public final class org/boxtheta/ui/graph/GraphJsonResult$Failure : org/boxtheta/ui/graph/GraphJsonResult {
+	public static final field $stable I
+	public fun <init> (Lorg/boxtheta/ui/graph/GraphJsonError;)V
+	public final fun component1 ()Lorg/boxtheta/ui/graph/GraphJsonError;
+	public final fun copy (Lorg/boxtheta/ui/graph/GraphJsonError;)Lorg/boxtheta/ui/graph/GraphJsonResult$Failure;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphJsonResult$Failure;Lorg/boxtheta/ui/graph/GraphJsonError;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphJsonResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Lorg/boxtheta/ui/graph/GraphJsonError;
+	public fun graphOrNull ()Lorg/boxtheta/ui/graph/Graph;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphJsonResult$Success : org/boxtheta/ui/graph/GraphJsonResult {
+	public static final field $stable I
+	public fun <init> (Lorg/boxtheta/ui/graph/Graph;)V
+	public final fun component1 ()Lorg/boxtheta/ui/graph/Graph;
+	public final fun copy (Lorg/boxtheta/ui/graph/Graph;)Lorg/boxtheta/ui/graph/GraphJsonResult$Success;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphJsonResult$Success;Lorg/boxtheta/ui/graph/Graph;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphJsonResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGraph ()Lorg/boxtheta/ui/graph/Graph;
+	public fun graphOrNull ()Lorg/boxtheta/ui/graph/Graph;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphMenuText {
+	public static final field $stable I
+	public static final field ADD_NODE Ljava/lang/String;
+	public static final field ADD_NODE_MENU Ljava/lang/String;
+	public static final field COPY Ljava/lang/String;
+	public static final field CUT Ljava/lang/String;
+	public static final field DELETE Ljava/lang/String;
+	public static final field DELETE_FRAME Ljava/lang/String;
+	public static final field DISCONNECT Ljava/lang/String;
+	public static final field DUPLICATE Ljava/lang/String;
+	public static final field FIT Ljava/lang/String;
+	public static final field FRAME_SELECTION Ljava/lang/String;
+	public static final field INSTANCE Lorg/boxtheta/ui/graph/GraphMenuText;
+	public static final field MINIMAP Ljava/lang/String;
+	public static final field NO_MATCH Ljava/lang/String;
+	public static final field OTHER_CATEGORY Ljava/lang/String;
+	public static final field RENAME Ljava/lang/String;
+	public static final field SEARCH_PLACEHOLDER Ljava/lang/String;
+	public static final field SELECT_CONTENTS Ljava/lang/String;
+	public static final field ZOOM_IN Ljava/lang/String;
+	public static final field ZOOM_OUT Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphNode {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphPoint;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Lorg/boxtheta/ui/graph/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphPoint;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Lorg/boxtheta/ui/graph/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lorg/boxtheta/ui/graph/GraphPoint;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/util/Map;
+	public final fun component8 ()Lorg/boxtheta/ui/graph/JsonObject;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphPoint;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Lorg/boxtheta/ui/graph/JsonObject;)Lorg/boxtheta/ui/graph/GraphNode;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphNode;Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphPoint;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Lorg/boxtheta/ui/graph/JsonObject;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphNode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getInputs ()Ljava/util/List;
+	public final fun getMeta ()Lorg/boxtheta/ui/graph/JsonObject;
+	public final fun getOutputs ()Ljava/util/List;
+	public final fun getPortRows ()I
+	public final fun getPosition ()Lorg/boxtheta/ui/graph/GraphPoint;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public final fun getValues ()Ljava/util/Map;
+	public fun hashCode ()I
+	public final fun port (Lorg/boxtheta/ui/graph/PortDirection;Ljava/lang/String;)Lorg/boxtheta/ui/graph/GraphPort;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class org/boxtheta/ui/graph/GraphNodeScope {
+	public abstract fun edit (Lorg/boxtheta/ui/graph/GraphEdit;)V
+	public abstract fun getNode ()Lorg/boxtheta/ui/graph/GraphNode;
+	public abstract fun getNodeType ()Lorg/boxtheta/ui/graph/NodeType;
+	public abstract fun getReadOnly ()Z
+	public abstract fun getSchema ()Lorg/boxtheta/ui/graph/GraphSchema;
+	public abstract fun newUndoStep ()V
+	public abstract fun setValue (Ljava/lang/String;Lorg/boxtheta/ui/graph/JsonValue;)V
+}
+
+public final class org/boxtheta/ui/graph/GraphNodeSizes {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun height (Ljava/lang/String;)Ljava/lang/Float;
+}
+
+public final class org/boxtheta/ui/graph/GraphNodeViewKt {
+	public static final fun GraphNodeFields (Lorg/boxtheta/ui/graph/GraphNodeScope;Landroidx/compose/runtime/Composer;I)V
+}
+
+public final class org/boxtheta/ui/graph/GraphPoint {
+	public static final field $stable I
+	public static final field Companion Lorg/boxtheta/ui/graph/GraphPoint$Companion;
+	public fun <init> (FF)V
+	public final fun component1 ()F
+	public final fun component2 ()F
+	public final fun copy (FF)Lorg/boxtheta/ui/graph/GraphPoint;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphPoint;FFILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphPoint;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getX ()F
+	public final fun getY ()F
+	public fun hashCode ()I
+	public final fun minus (Lorg/boxtheta/ui/graph/GraphPoint;)Lorg/boxtheta/ui/graph/GraphPoint;
+	public final fun plus (Lorg/boxtheta/ui/graph/GraphPoint;)Lorg/boxtheta/ui/graph/GraphPoint;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphPoint$Companion {
+	public final fun getZero ()Lorg/boxtheta/ui/graph/GraphPoint;
+}
+
+public final class org/boxtheta/ui/graph/GraphPort {
+	public static final field $stable I
+	public static final field Companion Lorg/boxtheta/ui/graph/GraphPort$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Lorg/boxtheta/ui/graph/GraphPort;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphPort;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphPort;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getMultiple ()Z
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphPort$Companion {
+	public final fun input (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Lorg/boxtheta/ui/graph/GraphPort;
+	public static synthetic fun input$default (Lorg/boxtheta/ui/graph/GraphPort$Companion;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphPort;
+	public final fun output (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Lorg/boxtheta/ui/graph/GraphPort;
+	public static synthetic fun output$default (Lorg/boxtheta/ui/graph/GraphPort$Companion;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphPort;
+}
+
+public final class org/boxtheta/ui/graph/GraphProblem {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/boxtheta/ui/graph/GraphProblem;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphProblem;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphProblem;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConnectionId ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getNodeId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/GraphSchema {
+	public static final field $stable I
+	public static final field ANY Ljava/lang/String;
+	public static final field Companion Lorg/boxtheta/ui/graph/GraphSchema$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/util/List;ZLorg/boxtheta/ui/graph/SingleInputPolicy;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;ZLorg/boxtheta/ui/graph/SingleInputPolicy;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun accepts (Lorg/boxtheta/ui/graph/NodeType;Ljava/lang/String;Lorg/boxtheta/ui/graph/PortDirection;)Z
+	public final fun canConnect (Lorg/boxtheta/ui/graph/Graph;Lorg/boxtheta/ui/graph/PortRef;Lorg/boxtheta/ui/graph/PortRef;)Lorg/boxtheta/ui/graph/ConnectCheck;
+	public final fun candidates (Lorg/boxtheta/ui/graph/Graph;Lorg/boxtheta/ui/graph/PortRef;Lorg/boxtheta/ui/graph/PortDirection;)Ljava/util/List;
+	public final fun connectEdit (Lorg/boxtheta/ui/graph/Graph;Lorg/boxtheta/ui/graph/PortRef;Lorg/boxtheta/ui/graph/PortRef;Ljava/lang/String;)Lorg/boxtheta/ui/graph/GraphEdit;
+	public static synthetic fun connectEdit$default (Lorg/boxtheta/ui/graph/GraphSchema;Lorg/boxtheta/ui/graph/Graph;Lorg/boxtheta/ui/graph/PortRef;Lorg/boxtheta/ui/graph/PortRef;Ljava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphEdit;
+	public final fun getCompatible ()Lkotlin/jvm/functions/Function2;
+	public final fun getNodeTypes ()Ljava/util/List;
+	public final fun getPortTypes ()Ljava/util/List;
+	public final fun getPreventCycles ()Z
+	public final fun getSingleInputPolicy ()Lorg/boxtheta/ui/graph/SingleInputPolicy;
+	public final fun newNode (Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/graph/GraphPoint;)Lorg/boxtheta/ui/graph/GraphNode;
+	public final fun nodeType (Ljava/lang/String;)Lorg/boxtheta/ui/graph/NodeType;
+	public final fun portType (Ljava/lang/String;)Lorg/boxtheta/ui/graph/PortType;
+	public final fun validate (Lorg/boxtheta/ui/graph/Graph;)Ljava/util/List;
+}
+
+public final class org/boxtheta/ui/graph/GraphSchema$Companion {
+	public final fun defaultCompatible (Lorg/boxtheta/ui/graph/PortType;Lorg/boxtheta/ui/graph/PortType;)Z
+	public final fun getDefault ()Lorg/boxtheta/ui/graph/GraphSchema;
+}
+
+public final class org/boxtheta/ui/graph/GraphSelection {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;)V
+	public synthetic fun <init> (Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun clear ()V
+	public final fun getConnections ()Ljava/util/Set;
+	public final fun getFrames ()Ljava/util/Set;
+	public final fun getNodes ()Ljava/util/Set;
+	public final fun isEmpty ()Z
+	public final fun set (Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;)V
+	public static synthetic fun set$default (Lorg/boxtheta/ui/graph/GraphSelection;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;ILjava/lang/Object;)V
+	public final fun setConnections (Ljava/util/Set;)V
+	public final fun setFrames (Ljava/util/Set;)V
+	public final fun setNodes (Ljava/util/Set;)V
+}
+
+public final class org/boxtheta/ui/graph/GraphViewport {
+	public static final field $stable I
+	public static final field Companion Lorg/boxtheta/ui/graph/GraphViewport$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (JFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun fit (Landroidx/compose/ui/geometry/Rect;F)V
+	public static synthetic fun fit$default (Lorg/boxtheta/ui/graph/GraphViewport;Landroidx/compose/ui/geometry/Rect;FILjava/lang/Object;)V
+	public final fun getPan-F1C5BW0 ()J
+	public final fun getViewSize-NH-jbRc ()J
+	public final fun getVisibleWorld ()Landroidx/compose/ui/geometry/Rect;
+	public final fun getZoom ()F
+	public final fun panBy-k-4lQ0M (J)V
+	public final fun reveal (Landroidx/compose/ui/geometry/Rect;F)V
+	public static synthetic fun reveal$default (Lorg/boxtheta/ui/graph/GraphViewport;Landroidx/compose/ui/geometry/Rect;FILjava/lang/Object;)V
+	public final fun setPan-k-4lQ0M (J)V
+	public final fun setZoom (F)V
+	public final fun viewToWorld (Landroidx/compose/ui/geometry/Rect;)Landroidx/compose/ui/geometry/Rect;
+	public final fun viewToWorld-MK-Hz9U (J)J
+	public final fun worldToView (Landroidx/compose/ui/geometry/Rect;)Landroidx/compose/ui/geometry/Rect;
+	public final fun worldToView-MK-Hz9U (J)J
+	public final fun zoomBy-Uv8p0NA (FJ)V
+	public static synthetic fun zoomBy-Uv8p0NA$default (Lorg/boxtheta/ui/graph/GraphViewport;FJILjava/lang/Object;)V
+	public final fun zoomTo-Uv8p0NA (FJ)V
+	public static synthetic fun zoomTo-Uv8p0NA$default (Lorg/boxtheta/ui/graph/GraphViewport;FJILjava/lang/Object;)V
+}
+
+public final class org/boxtheta/ui/graph/GraphViewport$Companion {
+	public final fun clampZoom (F)F
+}
+
+public final class org/boxtheta/ui/graph/GraphViewportKt {
+	public static final fun rememberGraphViewport-ULxng0E (JFLandroidx/compose/runtime/Composer;II)Lorg/boxtheta/ui/graph/GraphViewport;
+}
+
+public final class org/boxtheta/ui/graph/GraphVisibleSet {
+	public static final field $stable I
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;)Lorg/boxtheta/ui/graph/GraphVisibleSet;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/GraphVisibleSet;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/GraphVisibleSet;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConnectionIds ()Ljava/util/List;
+	public final fun getFrameIds ()Ljava/util/List;
+	public final fun getNodeIds ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/JsonArray : org/boxtheta/ui/graph/JsonValue {
+	public static final field $stable I
+	public fun <init> (Ljava/util/List;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getItems ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/JsonBoolean : org/boxtheta/ui/graph/JsonValue {
+	public static final field $stable I
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lorg/boxtheta/ui/graph/JsonBoolean;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/JsonBoolean;ZILjava/lang/Object;)Lorg/boxtheta/ui/graph/JsonBoolean;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/JsonKt {
+	public static final fun jsonObjectOf ([Lkotlin/Pair;)Lorg/boxtheta/ui/graph/JsonObject;
+	public static final fun lineAndColumn (Ljava/lang/String;I)Lkotlin/Pair;
+}
+
+public final class org/boxtheta/ui/graph/JsonNull : org/boxtheta/ui/graph/JsonValue {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/graph/JsonNull;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/JsonNumber : org/boxtheta/ui/graph/JsonValue {
+	public static final field $stable I
+	public static final field Companion Lorg/boxtheta/ui/graph/JsonNumber$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun toDouble ()D
+	public final fun toLongOrNull ()Ljava/lang/Long;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/JsonNumber$Companion {
+	public final fun of (D)Lorg/boxtheta/ui/graph/JsonNumber;
+	public final fun of (I)Lorg/boxtheta/ui/graph/JsonNumber;
+	public final fun of (J)Lorg/boxtheta/ui/graph/JsonNumber;
+}
+
+public final class org/boxtheta/ui/graph/JsonObject : org/boxtheta/ui/graph/JsonValue {
+	public static final field $stable I
+	public static final field Companion Lorg/boxtheta/ui/graph/JsonObject$Companion;
+	public fun <init> (Ljava/util/Map;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (Ljava/lang/String;)Lorg/boxtheta/ui/graph/JsonValue;
+	public final fun getMembers ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/JsonObject$Companion {
+	public final fun getEmpty ()Lorg/boxtheta/ui/graph/JsonObject;
+}
+
+public final class org/boxtheta/ui/graph/JsonReader {
+	public static final field $stable I
+	public static final field Companion Lorg/boxtheta/ui/graph/JsonReader$Companion;
+	public static final field MAX_DEPTH I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun readDocument ()Lorg/boxtheta/ui/graph/JsonValue;
+}
+
+public final class org/boxtheta/ui/graph/JsonReader$Companion {
+}
+
+public final class org/boxtheta/ui/graph/JsonString : org/boxtheta/ui/graph/JsonValue {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lorg/boxtheta/ui/graph/JsonString;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/JsonString;Ljava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/JsonString;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/JsonSyntaxException : java/lang/RuntimeException {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;III)V
+	public final fun getColumn ()I
+	public final fun getLine ()I
+	public final fun getOffset ()I
+}
+
+public abstract interface class org/boxtheta/ui/graph/JsonValue {
+	public static final field Companion Lorg/boxtheta/ui/graph/JsonValue$Companion;
+}
+
+public final class org/boxtheta/ui/graph/JsonValue$Companion {
+	public final fun parse (Ljava/lang/String;)Lorg/boxtheta/ui/graph/JsonValue;
+}
+
+public final class org/boxtheta/ui/graph/JsonWriter {
+	public static final field $stable I
+	public static final field INSTANCE Lorg/boxtheta/ui/graph/JsonWriter;
+	public final fun quote (Ljava/lang/StringBuilder;Ljava/lang/String;)V
+	public final fun write (Lorg/boxtheta/ui/graph/JsonValue;Z)Ljava/lang/String;
+	public static synthetic fun write$default (Lorg/boxtheta/ui/graph/JsonWriter;Lorg/boxtheta/ui/graph/JsonValue;ZILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/NodeField {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/graph/FieldKind;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;DLjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/graph/FieldKind;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;DLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lorg/boxtheta/ui/graph/FieldKind;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/lang/Double;
+	public final fun component6 ()Ljava/lang/Double;
+	public final fun component7 ()D
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/graph/FieldKind;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;DLjava/lang/String;)Lorg/boxtheta/ui/graph/NodeField;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/NodeField;Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/graph/FieldKind;Ljava/util/List;Ljava/lang/Double;Ljava/lang/Double;DLjava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/NodeField;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getKind ()Lorg/boxtheta/ui/graph/FieldKind;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getMax ()Ljava/lang/Double;
+	public final fun getMin ()Ljava/lang/Double;
+	public final fun getOptions ()Ljava/util/List;
+	public final fun getStep ()D
+	public final fun getUnit ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/NodeType {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Lorg/boxtheta/ui/graph/PortColorRole;Ljava/lang/Float;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Lorg/boxtheta/ui/graph/PortColorRole;Ljava/lang/Float;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/util/Map;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Lorg/boxtheta/ui/graph/PortColorRole;
+	public final fun component9 ()Ljava/lang/Float;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Lorg/boxtheta/ui/graph/PortColorRole;Ljava/lang/Float;)Lorg/boxtheta/ui/graph/NodeType;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/NodeType;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Lorg/boxtheta/ui/graph/PortColorRole;Ljava/lang/Float;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/NodeType;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccent ()Lorg/boxtheta/ui/graph/PortColorRole;
+	public final fun getCategory ()Ljava/lang/String;
+	public final fun getDefaults ()Ljava/util/Map;
+	public final fun getFields ()Ljava/util/List;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getInputs ()Ljava/util/List;
+	public final fun getOutputs ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getWidth ()Ljava/lang/Float;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/PortColorRole : java/lang/Enum {
+	public static final field Caution Lorg/boxtheta/ui/graph/PortColorRole;
+	public static final field Fault Lorg/boxtheta/ui/graph/PortColorRole;
+	public static final field Ink Lorg/boxtheta/ui/graph/PortColorRole;
+	public static final field InkMuted Lorg/boxtheta/ui/graph/PortColorRole;
+	public static final field Nominal Lorg/boxtheta/ui/graph/PortColorRole;
+	public static final field Signal Lorg/boxtheta/ui/graph/PortColorRole;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/graph/PortColorRole;
+	public static fun values ()[Lorg/boxtheta/ui/graph/PortColorRole;
+}
+
+public final class org/boxtheta/ui/graph/PortDirection : java/lang/Enum {
+	public static final field Input Lorg/boxtheta/ui/graph/PortDirection;
+	public static final field Output Lorg/boxtheta/ui/graph/PortDirection;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/graph/PortDirection;
+	public static fun values ()[Lorg/boxtheta/ui/graph/PortDirection;
+}
+
+public final class org/boxtheta/ui/graph/PortKey {
+	public static final field $stable I
+	public fun <init> (Lorg/boxtheta/ui/graph/PortRef;Lorg/boxtheta/ui/graph/PortDirection;)V
+	public final fun component1 ()Lorg/boxtheta/ui/graph/PortRef;
+	public final fun component2 ()Lorg/boxtheta/ui/graph/PortDirection;
+	public final fun copy (Lorg/boxtheta/ui/graph/PortRef;Lorg/boxtheta/ui/graph/PortDirection;)Lorg/boxtheta/ui/graph/PortKey;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/PortKey;Lorg/boxtheta/ui/graph/PortRef;Lorg/boxtheta/ui/graph/PortDirection;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/PortKey;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDirection ()Lorg/boxtheta/ui/graph/PortDirection;
+	public final fun getRef ()Lorg/boxtheta/ui/graph/PortRef;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/PortRef {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lorg/boxtheta/ui/graph/PortRef;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/PortRef;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/PortRef;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNodeId ()Ljava/lang/String;
+	public final fun getPortId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/PortShape : java/lang/Enum {
+	public static final field Circle Lorg/boxtheta/ui/graph/PortShape;
+	public static final field Diamond Lorg/boxtheta/ui/graph/PortShape;
+	public static final field Square Lorg/boxtheta/ui/graph/PortShape;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/graph/PortShape;
+	public static fun values ()[Lorg/boxtheta/ui/graph/PortShape;
+}
+
+public final class org/boxtheta/ui/graph/PortType {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/graph/PortColorRole;Lorg/boxtheta/ui/graph/PortShape;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/graph/PortColorRole;Lorg/boxtheta/ui/graph/PortShape;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lorg/boxtheta/ui/graph/PortColorRole;
+	public final fun component4 ()Lorg/boxtheta/ui/graph/PortShape;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/graph/PortColorRole;Lorg/boxtheta/ui/graph/PortShape;)Lorg/boxtheta/ui/graph/PortType;
+	public static synthetic fun copy$default (Lorg/boxtheta/ui/graph/PortType;Ljava/lang/String;Ljava/lang/String;Lorg/boxtheta/ui/graph/PortColorRole;Lorg/boxtheta/ui/graph/PortShape;ILjava/lang/Object;)Lorg/boxtheta/ui/graph/PortType;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColor ()Lorg/boxtheta/ui/graph/PortColorRole;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getShape ()Lorg/boxtheta/ui/graph/PortShape;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/SingleInputPolicy : java/lang/Enum {
+	public static final field Reject Lorg/boxtheta/ui/graph/SingleInputPolicy;
+	public static final field Replace Lorg/boxtheta/ui/graph/SingleInputPolicy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/boxtheta/ui/graph/SingleInputPolicy;
+	public static fun values ()[Lorg/boxtheta/ui/graph/SingleInputPolicy;
+}
+
+public final class org/boxtheta/ui/graph/WireCurve {
+	public static final field $stable I
+	public static final field Companion Lorg/boxtheta/ui/graph/WireCurve$Companion;
+	public synthetic fun <init> (JJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-F1C5BW0 ()J
+	public final fun component2-F1C5BW0 ()J
+	public final fun component3-F1C5BW0 ()J
+	public final fun component4-F1C5BW0 ()J
+	public final fun copy-zwwh4xc (JJJJ)Lorg/boxtheta/ui/graph/WireCurve;
+	public static synthetic fun copy-zwwh4xc$default (Lorg/boxtheta/ui/graph/WireCurve;JJJJILjava/lang/Object;)Lorg/boxtheta/ui/graph/WireCurve;
+	public final fun distanceTo-k-4lQ0M (J)F
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBounds ()Landroidx/compose/ui/geometry/Rect;
+	public final fun getC1-F1C5BW0 ()J
+	public final fun getC2-F1C5BW0 ()J
+	public final fun getP0-F1C5BW0 ()J
+	public final fun getP3-F1C5BW0 ()J
+	public fun hashCode ()I
+	public final fun point-tuRUvjQ (F)J
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/boxtheta/ui/graph/WireCurve$Companion {
+	public final fun between-0a9Yr6o (JJ)Lorg/boxtheta/ui/graph/WireCurve;
+}
+

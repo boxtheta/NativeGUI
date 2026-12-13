@@ -12,8 +12,8 @@ plugins {
 }
 
 group = "org.boxtheta"
-// Raised for every publish: the registry does not let a published version be replaced.
-version = "0.1.0"
+// Raised for every publish: Maven Central (like any Maven repository here) does not let a published version be replaced.
+version = "0.1.1"
 
 kotlin {
     jvmToolchain(BtVersions.JDK)

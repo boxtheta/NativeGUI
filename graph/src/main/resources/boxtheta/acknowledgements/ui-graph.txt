@@ -1,0 +1,13 @@
+The ui-graph module uses asnkit's runtime for the JVM, a library by BoxTheta
+that reads and writes ASN.1 encodings, for its document format. It is licensed
+under the MIT License, not under the Apache License:
+
+  asnkitrt (org.boxtheta:asnkitrt)
+    Copyright (c) 2025 BoxTheta
+    Copyright (c) 2017-2019 Erik Moqvist
+    https://github.com/boxtheta/asnkit
+    Licence: MIT License
+
+asnkitrt is not included in the ui-graph jar: it is a separate dependency,
+which an application's build resolves. Its own dependencies, Jackson
+(jackson-dataformat-cbor) and Woodstox, are not acknowledged here.
