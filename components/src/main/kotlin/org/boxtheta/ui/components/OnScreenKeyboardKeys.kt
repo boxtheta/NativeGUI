@@ -40,8 +40,10 @@ import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.boxtheta.ui.components.primitives.BtStates
+import org.boxtheta.ui.components.primitives.InDirection
 import org.boxtheta.ui.components.primitives.btProbe
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtRadius
@@ -85,8 +87,8 @@ public object OnScreenKeyboardSpec {
     public const val REVEAL_LAST_CHARACTER_MS: Long = 1000
 
     /** The state description of a Shift key that is on for one character, and locked. */
-    public const val SHIFT_ON: String = "On"
-    public const val SHIFT_LOCKED: String = "Caps lock"
+    public val SHIFT_ON: String get() = Texts.keyboard.shiftOnState
+    public val SHIFT_LOCKED: String get() = Texts.keyboard.shiftLockedState
 }
 
 /** Shift on a [TextKeyboard]: off, on for the next character, or locked (Caps Lock). */
@@ -211,21 +213,24 @@ private fun KeyboardKeys(
             .alpha(if (enabled) 1f else BtStates.DISABLED_ALPHA),
         verticalArrangement = Arrangement.spacedBy(BtSpace.space1),
     ) {
-        for (all in layout.layer(state.layer).rows) {
-            val row = if (masked == null) all.filter { it.kind !is KeyboardKeyKind.ToggleMask } else all
-            val spare = all.sumOf { it.weight.toDouble() }.toFloat() - row.sumOf { it.weight.toDouble() }.toFloat()
-            val widest = row.maxByOrNull { it.weight }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BtSpace.space1)) {
-                for (key in row) {
-                    val weight = if (key === widest) key.weight + spare else key.weight
-                    KeyCap(
-                        key,
-                        state,
-                        enabled,
-                        masked,
-                        keyHeight,
-                        Modifier.weight(weight).widthIn(min = OnScreenKeyboardSpec.MinKeyWidth * key.weight),
-                    ) { time -> state.press(key, time)?.let { currentOnKey(it) } }
+        // A keyboard is not mirrored: 7 8 9 and Q W E run from left to right everywhere, and "(" must not show as ")".
+        InDirection(LayoutDirection.Ltr) {
+            for (all in layout.layer(state.layer).rows) {
+                val row = if (masked == null) all.filter { it.kind !is KeyboardKeyKind.ToggleMask } else all
+                val spare = all.sumOf { it.weight.toDouble() }.toFloat() - row.sumOf { it.weight.toDouble() }.toFloat()
+                val widest = row.maxByOrNull { it.weight }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BtSpace.space1)) {
+                    for (key in row) {
+                        val weight = if (key === widest) key.weight + spare else key.weight
+                        KeyCap(
+                            key,
+                            state,
+                            enabled,
+                            masked,
+                            keyHeight,
+                            Modifier.weight(weight).widthIn(min = OnScreenKeyboardSpec.MinKeyWidth * key.weight),
+                        ) { time -> state.press(key, time)?.let { currentOnKey(it) } }
+                    }
                 }
             }
         }

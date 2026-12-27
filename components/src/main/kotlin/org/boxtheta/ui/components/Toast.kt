@@ -23,7 +23,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -35,6 +34,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -47,7 +47,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.offset
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import kotlinx.coroutines.delay
@@ -56,6 +58,7 @@ import org.boxtheta.ui.components.primitives.Glyph
 import org.boxtheta.ui.components.primitives.btCssTextWidth
 import org.boxtheta.ui.components.primitives.btFocusRing
 import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.mirroredInRtl
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtRadius
 import org.boxtheta.ui.theme.BtSpace
@@ -101,7 +104,16 @@ internal object ToastSpec {
     const val TICK_MILLIS = 100L
 
     /** bundle.js: the × button's `aria-label`. */
-    const val DISMISS_LABEL = "Dismiss"
+    val DISMISS_LABEL: String get() = Texts.controls.toast.dismissButton
+}
+
+/** Where a [Toast] has its action. */
+public enum class ToastActionPlacement {
+    /** Beside the text, before the × (as the design system has it): for a line or two. */
+    Beside,
+
+    /** Under the text, at its start, so that a long text has the width the toast has without an action. */
+    Below,
 }
 
 /**
@@ -109,6 +121,10 @@ internal object ToastSpec {
  * [tone]'s glyph and a 3px edge in its colour (`signal` for info), a mono [title], an optional body [content]
  * (14/20 `ink-muted`; [BtText] picks the style up), an optional [action] (one small Button) and, with
  * [onDismiss], a × button. On `surface-raised` with `shadow-overlay`.
+ *
+ * The action is [Beside][ToastActionPlacement.Beside] the text, whose lines it shortens; for a text of more than a
+ * line or two put it [Below][ToastActionPlacement.Below] with [actionPlacement] (`space-2` under the text). There it
+ * stays whole when the toast has no room for all of the text, which then gives way as [content] has it.
  *
  * With [onDismiss], `Info` and `Nominal` toasts dismiss themselves after about 5 s (the README); the countdown
  * pauses while the pointer is over the toast or focus is inside it. `Caution` and `Fault` stay until dismissed.
@@ -122,6 +138,7 @@ public fun Toast(
     tone: Tone = Tone.Info,
     onDismiss: (() -> Unit)? = null,
     action: (@Composable () -> Unit)? = null,
+    actionPlacement: ToastActionPlacement = ToastActionPlacement.Beside,
     content: (@Composable () -> Unit)? = null,
 ) {
     val c = Bt.colors
@@ -140,15 +157,17 @@ public fun Toast(
     val titleStyle = Bt.type.code.merge(
         TextStyle(fontSize = ToastSpec.TitleFontSize, lineHeight = ToastSpec.TitleLineHeight, fontWeight = ToastSpec.TitleWeight),
     )
+    val beside = action?.takeIf { actionPlacement == ToastActionPlacement.Beside }
+    val below = action?.takeIf { actionPlacement == ToastActionPlacement.Below }
     // The grid keeps all four columns and their three gaps even when the action or × is absent.
-    val missing = ToastSpec.GRID_COLUMNS - (2 + (if (action != null) 1 else 0) + (if (onDismiss != null) 1 else 0))
+    val missing = ToastSpec.GRID_COLUMNS - (2 + (if (beside != null) 1 else 0) + (if (onDismiss != null) 1 else 0))
     Row(
         modifier
             .btProbe("bt-toast")
             .fillMaxWidth()
             .btOverlayShadow(BtRadius.radiusMd)
             .background(c.surfaceRaised, shape)
-            .drawBehind { drawToneEdge(toneColor, BtRadius.radiusMd.toPx(), ToastSpec.ToneEdge.toPx()) }
+            .drawBehind { mirroredInRtl { drawToneEdge(toneColor, BtRadius.radiusMd.toPx(), ToastSpec.ToneEdge.toPx()) } }
             .hoverable(hoverSource)
             .onFocusChanged { focusWithin = it.hasFocus }
             .semantics(mergeDescendants = true) {
@@ -175,20 +194,55 @@ public fun Toast(
             softWrap = false,
             overflow = TextOverflow.Visible,
         )
-        Column(Modifier.weight(1f).btProbe("bt-toast-text")) {
-            BtText(title, Modifier.btProbe("bt-toast-title").fillMaxWidth(), style = titleStyle, color = c.ink)
-            if (content != null) {
-                Box(Modifier.btProbe("bt-toast-body").fillMaxWidth()) {
-                    CompositionLocalProvider(
-                        LocalBtTextStyle provides Bt.type.bodySm.merge(TextStyle(lineHeight = ToastSpec.BodyLineHeight)),
-                        LocalBtContentColor provides c.inkMuted,
-                    ) { content() }
-                }
-            }
+        if (below == null) {
+            ToastText(title, titleStyle, Modifier.weight(1f), content)
+        } else {
+            ActionBelow(Modifier.weight(1f), below) { ToastText(title, titleStyle, Modifier.fillMaxWidth(), content) }
         }
-        if (action != null) action()
+        beside?.invoke()
         if (onDismiss != null) {
             OverlayCloseButton(onDismiss, ToastSpec.DISMISS_LABEL, ToastSpec.CloseSize, ToastSpec.CloseGlyphSize, "bt-toast-x")
+        }
+    }
+}
+
+/** The text of a toast: [title] and, under it, [content] in the body's style. */
+@Composable
+private fun ToastText(title: String, titleStyle: TextStyle, modifier: Modifier, content: (@Composable () -> Unit)?) {
+    val c = Bt.colors
+    Column(modifier.btProbe("bt-toast-text")) {
+        BtText(title, Modifier.btProbe("bt-toast-title").fillMaxWidth(), style = titleStyle, color = c.ink)
+        if (content != null) {
+            Box(Modifier.btProbe("bt-toast-body").fillMaxWidth()) {
+                CompositionLocalProvider(
+                    LocalBtTextStyle provides Bt.type.bodySm.merge(TextStyle(lineHeight = ToastSpec.BodyLineHeight)),
+                    LocalBtContentColor provides c.inkMuted,
+                ) { content() }
+            }
+        }
+    }
+}
+
+/**
+ * [text] with [action] under it. The action is measured first, so that it is the text that gives way in a toast of
+ * limited height. (A Column with a weight for the text would do so too, but gives it no height at all where there is
+ * no limit.)
+ */
+@Composable
+private fun ActionBelow(modifier: Modifier, action: @Composable () -> Unit, text: @Composable () -> Unit) {
+    Layout(
+        content = {
+            text()
+            Row(horizontalArrangement = Arrangement.spacedBy(BtSpace.space2)) { action() }
+        },
+        modifier = modifier,
+    ) { (words, button), constraints ->
+        val gap = BtSpace.space2.roundToPx()
+        val b = button.measure(constraints.copy(minWidth = 0, minHeight = 0))
+        val t = words.measure(constraints.copy(minHeight = 0).offset(vertical = -(b.height + gap)))
+        layout(maxOf(t.width, b.width), constraints.constrainHeight(t.height + gap + b.height)) {
+            t.placeRelative(0, 0)
+            b.placeRelative(0, t.height + gap)
         }
     }
 }
@@ -201,9 +255,10 @@ public fun Toast(
     modifier: Modifier = Modifier,
     tone: Tone = Tone.Info,
     onDismiss: (() -> Unit)? = null,
+    actionPlacement: ToastActionPlacement = ToastActionPlacement.Beside,
     action: (@Composable () -> Unit)? = null,
 ) {
-    Toast(title, modifier, tone, onDismiss, action) { BtText(body) }
+    Toast(title, modifier, tone, onDismiss, action, actionPlacement) { BtText(body) }
 }
 
 /**
@@ -211,10 +266,10 @@ public fun Toast(
  * `min(380px, available − 32px)` wide.
  *
  * By default it is the window's toast layer: place it last in the window's root `Box`; it fills that box, sits
- * `space-4` from its bottom-right corner, and is drawn above its siblings at `z-toast`. It stays in the window's
- * focus order (Tab reaches each action and ×), as the web region does in the page; the space around the toasts
- * takes no pointer input. Modal layers (Dialog, Drawer) are drawn above it, as the browser's top layer is. With
- * [inline] it is drawn in the flow instead (previews and docs only).
+ * `space-4` from its bottom corner at the end (the right; the left in a right-to-left layout), and is drawn above its
+ * siblings at `z-toast`. It stays in the window's focus order (Tab reaches each action and ×), as the web region does
+ * in the page; the space around the toasts takes no pointer input. Modal layers (Dialog, Drawer) are drawn above it, as
+ * the browser's top layer is. With [inline] it is drawn in the flow instead (previews and docs only).
  */
 @Composable
 public fun ToastRegion(
@@ -229,7 +284,7 @@ public fun ToastRegion(
     Box(Modifier.fillMaxSize().zIndex(BtZ.zToast)) {
         // position: fixed; right: space-4; bottom: space-4.
         ToastColumn(
-            modifier.align(AbsoluteAlignment.BottomRight).padding(end = BtSpace.space4, bottom = BtSpace.space4),
+            modifier.align(Alignment.BottomEnd).padding(end = BtSpace.space4, bottom = BtSpace.space4),
             margin = ToastSpec.ViewportMargin, // the other 16px of `100vw − 32px` is the end padding
             content,
         )
@@ -269,8 +324,8 @@ private fun AutoDismiss(enabled: Boolean, paused: Boolean, onDismiss: (() -> Uni
 }
 
 /**
- * `border-left: 3px` on a `radius-md` box: the band between the outer rounded box and the padding box, whose
- * left corners CSS shrinks to (radius − 3px, radius), so the edge tapers round the corners.
+ * `border-left: 3px` on a `radius-md` box (in a left-to-right layout): the band between the outer rounded box and the
+ * padding box, whose left corners CSS shrinks to (radius − 3px, radius), so the edge tapers round the corners.
  */
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawToneEdge(color: Color, r: Float, edge: Float) {
     val w = size.width

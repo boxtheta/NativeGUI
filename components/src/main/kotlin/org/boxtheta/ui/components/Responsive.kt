@@ -80,6 +80,6 @@ public fun BtResponsive(modifier: Modifier = Modifier, content: @Composable (BtW
         val placeables = subcompose(Unit, slot).map { it.measure(loose) }
         val w = (placeables.maxOfOrNull { it.width } ?: 0).coerceIn(constraints.minWidth, constraints.maxWidth)
         val h = (placeables.maxOfOrNull { it.height } ?: 0).coerceIn(constraints.minHeight, constraints.maxHeight)
-        layout(w, h) { placeables.forEach { it.place(0, 0) } }
+        layout(w, h) { placeables.forEach { it.placeRelative(0, 0) } }
     }
 }

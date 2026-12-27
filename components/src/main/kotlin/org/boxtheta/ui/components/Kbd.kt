@@ -18,8 +18,11 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.boxtheta.ui.components.primitives.absoluteStart
 import org.boxtheta.ui.components.primitives.btCssTextWidth
 import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.forValue
+import org.boxtheta.ui.components.primitives.valueAndUnit
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtRadius
 import org.boxtheta.ui.theme.BtStroke
@@ -56,7 +59,7 @@ public fun Kbd(key: String, modifier: Modifier = Modifier) {
  */
 @Composable
 public fun Kbd(keys: List<String>, modifier: Modifier = Modifier) {
-    KbdSequence(keys.size, modifier) { i ->
+    KbdSequence(keys.size, keys.joinToString(KbdSpec.PLUS), modifier) { i ->
         val style = LocalBtTextStyle.current!!
         BtText(keys[i], Modifier.btCssTextWidth(keys[i], style), maxLines = 1, softWrap = false, overflow = TextOverflow.Visible)
     }
@@ -65,16 +68,20 @@ public fun Kbd(keys: List<String>, modifier: Modifier = Modifier) {
 /** One key with custom [content] (text gets the key's style and colour through `LocalBtTextStyle` / `LocalBtContentColor`). */
 @Composable
 public fun Kbd(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    KbdSequence(1, modifier) { content() }
+    KbdSequence(1, "", modifier) { content() }
 }
 
+/**
+ * [count] keys in the order in which [text], the combination in letters, is read: `Ctrl+S` from left to right in any
+ * layout.
+ */
 @Composable
-private fun KbdSequence(count: Int, modifier: Modifier, key: @Composable (Int) -> Unit) {
+private fun KbdSequence(count: Int, text: String, modifier: Modifier, key: @Composable (Int) -> Unit) {
     val ambient = LocalBtTextStyle.current ?: Bt.type.body
     val plusStyle = Bt.type.code.merge(TextStyle(fontSize = KbdSpec.FontSize, lineHeight = ambient.lineHeight))
     Row(
         modifier.btProbe("bt-kbd-seq").semantics(mergeDescendants = true) { },
-        horizontalArrangement = Arrangement.spacedBy(KbdSpec.Gap),
+        horizontalArrangement = valueAndUnit(text, null, KbdSpec.Gap, absoluteStart()),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         for (i in 0 until count) {
@@ -119,7 +126,7 @@ private fun KeyCap(content: @Composable () -> Unit) {
             .padding(start = KbdSpec.PaddingX + hair, end = KbdSpec.PaddingX + hair, top = hair, bottom = KbdSpec.BottomBorder),
     ) {
         CompositionLocalProvider(
-            LocalBtTextStyle provides Bt.type.code.merge(TextStyle(fontSize = KbdSpec.FontSize, lineHeight = KbdSpec.LineHeight)),
+            LocalBtTextStyle provides Bt.type.code.merge(TextStyle(fontSize = KbdSpec.FontSize, lineHeight = KbdSpec.LineHeight)).forValue(),
             LocalBtContentColor provides Bt.colors.inkMuted,
         ) { content() }
     }

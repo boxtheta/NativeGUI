@@ -32,17 +32,17 @@ import kotlin.math.min
 
 /** The words of the table editor's announcements and messages. */
 internal object TableWords {
-    const val READ_ONLY = "Read only"
-    const val REFUSED = "Edit refused"
-    const val NOTHING_TO_PASTE = "Nothing to paste"
-    const val ROWS_LOCKED = "Rows cannot be added, removed or moved here"
-    const val COLUMNS_LOCKED = "Columns cannot be changed here"
-    const val NO_COLUMNS = "The table has no columns"
-    fun notEditable(name: String) = "Column $name is not editable"
-    fun maxRows(n: Int) = "Refused: at most ${rows(n)}"
-    fun rows(n: Int) = if (n == 1) "1 row" else "${"%,d".format(n)} rows"
-    fun columns(n: Int) = if (n == 1) "1 column" else "${"%,d".format(n)} columns"
-    fun cells(r: Int, c: Int) = if (r == 1 && c == 1) "1 cell" else "$r × $c"
+    val READ_ONLY: String get() = Texts.table.readOnly
+    val REFUSED: String get() = Texts.table.refused.edit
+    val NOTHING_TO_PASTE: String get() = Texts.table.refused.nothingToPaste
+    val ROWS_LOCKED: String get() = Texts.table.refused.rowsLocked
+    val COLUMNS_LOCKED: String get() = Texts.table.refused.columnsLocked
+    val NO_COLUMNS: String get() = Texts.table.refused.noColumns
+    fun notEditable(name: String) = Texts.table.refused.notEditable(name = name)
+    fun maxRows(n: Int) = Texts.table.refused.maxRows(rows = rows(n))
+    fun rows(n: Int) = Texts.table.counts.rows(n)
+    fun columns(n: Int) = Texts.table.counts.columns(n)
+    fun cells(r: Int, c: Int) = if (r == 1 && c == 1) Texts.table.counts.oneCell else "$r × $c"
 }
 
 /**
@@ -174,7 +174,7 @@ internal class TableController(val view: TableEditorView) {
         view.extentRow = b
         view.extentColumn = lastColumn
         view.choiceOpen = false
-        announce("${TableWords.rows(kotlin.math.abs(b - a) + 1)} selected")
+        announce(Texts.table.announce.rowsSelected(kotlin.math.abs(b - a) + 1))
     }
 
     fun selectColumns(from: Int, to: Int) {
@@ -188,7 +188,7 @@ internal class TableController(val view: TableEditorView) {
         view.extentColumn = b
         view.choiceOpen = false
         reveal(view.row, a)
-        announce("${TableWords.columns(kotlin.math.abs(b - a) + 1)} selected")
+        announce(Texts.table.announce.columnsSelected(kotlin.math.abs(b - a) + 1))
     }
 
     fun selectAll() {
@@ -197,7 +197,9 @@ internal class TableController(val view: TableEditorView) {
         view.column = 0
         view.extentRow = table.rowCount - 1
         view.extentColumn = lastColumn
-        announce("All ${TableWords.cells(table.rowCount, table.columnCount)} selected")
+        val one = table.rowCount == 1 && table.columnCount == 1
+        val cells = TableWords.cells(table.rowCount, table.columnCount)
+        announce(if (one) Texts.table.announce.allOneCellSelected else Texts.table.announce.allSelected(cells = cells))
     }
 
     /** True when the selection covers whole rows / whole columns. */
@@ -319,7 +321,7 @@ internal class TableController(val view: TableEditorView) {
         view.draftByTyping = byTyping
         view.message = null
         reveal()
-        announce("Editing ${cellName(view.row, view.column)}")
+        announce(Texts.table.announce.editing(cell = cellName(view.row, view.column)))
     }
 
     /** Keys inside the cell editor. */
@@ -364,7 +366,7 @@ internal class TableController(val view: TableEditorView) {
 
     fun cancelEdit() {
         view.draft = null
-        announce("Edit cancelled")
+        announce(Texts.table.announce.editCancelled)
         runCatching { gridRequester.requestFocus() }
     }
 
@@ -395,7 +397,7 @@ internal class TableController(val view: TableEditorView) {
             if (!canAddRows) { refuse(TableWords.maxRows(maxRows)); return }
             val line = table.blankRow().toMutableList().also { it[column] = text }
             send(TableEdit.InsertRows(table.rowCount, listOf(line)))
-            announce("Row ${table.rowCount + firstRowNumber} added")
+            announce(Texts.table.announce.rowAdded(row = table.rowCount + firstRowNumber))
         } else if (table.cell(row, column) != text) {
             send(TableEdit.SetCells(row, column, listOf(listOf(text))))
             table.columns[column].check(text)?.let { announce("${cellName(row, column)}: $it") }
@@ -412,7 +414,7 @@ internal class TableController(val view: TableEditorView) {
         view.choiceIndex = max(0, type.options.indexOf(current))
         view.choiceOpen = true
         reveal()
-        announce("${type.options.size} options")
+        announce(Texts.table.announce.options(type.options.size))
     }
 
     fun pickChoice(option: String) {
@@ -438,7 +440,7 @@ internal class TableController(val view: TableEditorView) {
         }
         if (values.isEmpty()) return
         send(TableEdit.SetCells(sel.top, sel.left, values))
-        announce(if (next == "true") "Checked" else "Unchecked")
+        announce(if (next == "true") Texts.table.announce.checked else Texts.table.announce.unchecked)
     }
 
     // ------------------------------------------------------------------ cells
@@ -453,7 +455,7 @@ internal class TableController(val view: TableEditorView) {
         val before = (sel.top..bottom).map { r -> (sel.left..sel.right).map { c -> table.cell(r, c) } }
         if (values == before) return
         send(TableEdit.SetCells(sel.top, sel.left, values))
-        announce("Cleared ${TableWords.cells(bottom - sel.top + 1, sel.columns)}")
+        announce(Texts.table.announce.cleared(cells = TableWords.cells(bottom - sel.top + 1, sel.columns)))
     }
 
     private fun selectedCells(): List<List<String>>? {
@@ -468,7 +470,7 @@ internal class TableController(val view: TableEditorView) {
         val text = TableCsv.toTsv(cells)
         val cb = clipboard
         scope?.launch { runCatching { cb?.setClipEntry(ClipEntry(StringSelection(text))) } }
-        announce("Copied ${TableWords.cells(cells.size, cells[0].size)}")
+        announce(Texts.table.announce.copied(cells = TableWords.cells(cells.size, cells[0].size)))
         return true
     }
 
@@ -501,13 +503,13 @@ internal class TableController(val view: TableEditorView) {
         val left = sel.left
         val width = min(block[0].size, table.columnCount - left)
         val notes = ArrayList<String>()
-        if (width < block[0].size) notes += "${TableWords.columns(block[0].size - width)} did not fit"
+        if (width < block[0].size) notes += Texts.table.announce.columnsDidNotFit(block[0].size - width)
         val existing = min(block.size, table.rowCount - top)
         var extra = block.size - existing
-        if (extra > 0 && !structureRows) { notes += "${TableWords.rows(extra)} did not fit"; extra = 0 }
+        if (extra > 0 && !structureRows) { notes += Texts.table.announce.rowsDidNotFit(extra); extra = 0 }
         if (extra > 0 && table.rowCount + extra > maxRows) {
             val fit = max(0, maxRows - table.rowCount)
-            notes += "${TableWords.rows(extra - fit)} past the maximum of ${TableWords.rows(maxRows)}"
+            notes += Texts.table.announce.rowsPastMaximum(extra - fit, max = TableWords.rows(maxRows))
             extra = fit
         }
         val edits = ArrayList<TableEdit>()
@@ -529,7 +531,8 @@ internal class TableController(val view: TableEditorView) {
         view.column = left
         view.extentRow = top + existing + extra - 1
         view.extentColumn = left + width - 1
-        val text = "Pasted ${TableWords.cells(existing + extra, width)}" + if (notes.isEmpty()) "" else "; " + notes.joinToString("; ")
+        val pasted = Texts.table.announce.pasted(cells = TableWords.cells(existing + extra, width))
+        val text = pasted + if (notes.isEmpty()) "" else "; " + notes.joinToString("; ")
         if (notes.isEmpty()) announce(text) else refuse(text)
     }
 
@@ -545,7 +548,7 @@ internal class TableController(val view: TableEditorView) {
         view.row = a
         view.extentRow = a
         view.extentColumn = view.column
-        announce("Row ${a + firstRowNumber} inserted")
+        announce(Texts.table.announce.rowInserted(row = a + firstRowNumber))
     }
 
     fun removeRows() {
@@ -560,7 +563,7 @@ internal class TableController(val view: TableEditorView) {
         view.extentRow = sel.top
         view.column = view.column.coerceIn(0, lastColumn)
         view.extentColumn = view.column
-        announce("${TableWords.rows(n)} deleted")
+        announce(Texts.table.announce.rowsDeleted(n))
     }
 
     /** Alt+Up / Alt+Down: moves the selected rows by [delta]. */
@@ -577,19 +580,19 @@ internal class TableController(val view: TableEditorView) {
         view.row += delta
         view.extentRow += delta
         reveal()
-        announce("${if (n == 1) "Row" else TableWords.rows(n)} moved to ${to + firstRowNumber}")
+        announce(Texts.table.announce.rowsMoved(n, row = to + firstRowNumber))
     }
 
     fun insertColumn(at: Int) {
         if (!editable) { refuse(TableWords.READ_ONLY); return }
         if (!columnsEditable) { refuse(TableWords.COLUMNS_LOCKED); return }
         val a = at.coerceIn(0, table.columnCount)
-        val col = TableColumn(table.newColumnId(), "Column ${table.columnCount + 1}")
+        val col = TableColumn(table.newColumnId(), Texts.table.columnName(number = table.columnCount + 1))
         send(TableEdit.InsertColumns(a, listOf(col)))
         view.column = a
         view.extentColumn = a
         view.extentRow = view.row
-        announce("Column ${Table.columnName(a)} inserted")
+        announce(Texts.table.announce.columnInserted(column = Table.columnName(a)))
     }
 
     fun removeColumns() {
@@ -602,7 +605,7 @@ internal class TableController(val view: TableEditorView) {
         view.column = sel.left
         view.extentColumn = sel.left
         view.extentRow = view.row
-        announce("${TableWords.columns(n)} deleted")
+        announce(Texts.table.announce.columnsDeleted(n))
     }
 
     /** The toolbar's Delete: whole columns when columns are selected, else the selected rows. */
@@ -619,7 +622,7 @@ internal class TableController(val view: TableEditorView) {
         view.draft = null
         view.renaming = column
         view.renameDraft = TextFieldValue(col.name, TextRange(0, col.name.length))
-        announce("Renaming column ${col.name}")
+        announce(Texts.table.announce.renaming(name = col.name))
     }
 
     fun commitRename() {
@@ -654,7 +657,13 @@ internal class TableController(val view: TableEditorView) {
         if (col.type == type) return
         send(TableEdit.SetColumn(column, col.copy(type = type)))
         val misfits = table.rows.count { it[column].isNotEmpty() && type.check(it[column]) != null }
-        announce("Column ${col.name} is now ${type.typeName}" + if (misfits > 0) "; ${TableWords.cells(misfits, 1).replace(" × 1", " cells")} do not fit" else "")
+        val changed = when (kind) {
+            "text" -> Texts.table.announce.nowText(name = col.name)
+            "number" -> Texts.table.announce.nowNumber(name = col.name)
+            "choice" -> Texts.table.announce.nowChoice(name = col.name)
+            else -> Texts.table.announce.nowCheckbox(name = col.name)
+        }
+        announce(changed + if (misfits > 0) "; " + Texts.table.announce.misfits(misfits) else "")
     }
 
     // ------------------------------------------------------------------ edits
@@ -663,7 +672,7 @@ internal class TableController(val view: TableEditorView) {
         if (!editable) return false
         val u = onUndo ?: return false
         view.draft = null
-        if (u()) announce("Undone") else announce("Nothing to undo")
+        if (u()) announce(Texts.table.announce.undone) else announce(Texts.table.announce.nothingToUndo)
         return true
     }
 
@@ -671,7 +680,7 @@ internal class TableController(val view: TableEditorView) {
         if (!editable) return false
         val r = onRedo ?: return false
         view.draft = null
-        if (r()) announce("Redone") else announce("Nothing to redo")
+        if (r()) announce(Texts.table.announce.redone) else announce(Texts.table.announce.nothingToRedo)
         return true
     }
 

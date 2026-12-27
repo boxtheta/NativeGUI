@@ -13,6 +13,7 @@ import androidx.compose.ui.Alignment
 import org.boxtheta.ui.components.Button
 import org.boxtheta.ui.components.ButtonSize
 import org.boxtheta.ui.components.Toast
+import org.boxtheta.ui.components.ToastActionPlacement
 import org.boxtheta.ui.components.ToastRegion
 import org.boxtheta.ui.components.Tone
 import org.boxtheta.ui.gallery.BtStackLayout
@@ -60,6 +61,15 @@ fun ToastStates() {
                 Toast("Saved", tone = Tone.Nominal, onDismiss = {})
                 Toast("Revision C withdrawn", "Revision B is current again.", tone = Tone.Caution, action = { Button("Undo", {}, size = ButtonSize.Sm) })
                 Toast("Connected to bt-lab-04", "Serial console at 115 200 baud.")
+            }
+        }
+        StatesSection("actionPlacement (library extension): Beside, where the action takes of the text's width · Below, where it does not") {
+            val text = "Timing was met, but 3 of the 14 clock domains have no constraint, so the paths between them were not looked at."
+            ToastRegion(inline = true) {
+                Toast("Implementation finished", text, tone = Tone.Caution, onDismiss = {}) { Button("Show paths", {}, size = ButtonSize.Sm) }
+                Toast("Implementation finished", text, tone = Tone.Caution, onDismiss = {}, actionPlacement = ToastActionPlacement.Below) {
+                    Button("Show paths", {}, size = ButtonSize.Sm)
+                }
             }
         }
         StatesSection("Live (window only): info and nominal leave after 5 s unless hovered or focused; caution and fault stay") {

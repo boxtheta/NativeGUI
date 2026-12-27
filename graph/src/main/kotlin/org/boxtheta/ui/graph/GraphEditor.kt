@@ -52,6 +52,7 @@ import org.boxtheta.ui.components.primitives.BtStates
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtRadius
 import org.boxtheta.ui.theme.BtSpace
+import org.boxtheta.ui.theme.BtLanguage
 import org.boxtheta.ui.theme.BtStroke
 import org.boxtheta.ui.theme.BtText
 import org.boxtheta.ui.theme.btFocusRingVisible
@@ -63,11 +64,11 @@ import kotlin.math.floor
 /** GraphEditor words and defaults. */
 public object GraphEditorDefaults {
     /** The accessible name of the canvas when none is given. */
-    public const val LABEL: String = "Graph"
+    public val LABEL: String get() = Texts.graph.label
     /** The title of a new comment frame. */
-    public const val FRAME_TITLE: String = "Comment"
-    internal const val EMPTY_TITLE = "No nodes"
-    internal const val EMPTY_TEXT = "This graph is empty. Nodes added to it appear here."
+    public val FRAME_TITLE: String get() = Texts.graph.newFrameTitle
+    internal val EMPTY_TITLE: String get() = Texts.graph.emptyTitle
+    internal val EMPTY_TEXT: String get() = Texts.graph.emptyText
 }
 
 /**
@@ -208,7 +209,8 @@ private fun GraphEditorImpl(
             }
         }
     }
-    val links = remember(graph) { GraphLinks(graph) }
+    // Its descriptions are words, so another language makes new ones.
+    val links = remember(graph, BtLanguage.current) { GraphLinks(graph) }
 
     // Culling: the nodes near the view are composed (in chunks, so panning rarely changes the set), plus the
     // focused node, nodes being dragged and the node a keyboard connection points at. Below the level-of-detail
@@ -234,10 +236,10 @@ private fun GraphEditorImpl(
         }
     }
 
-    val summary = "${graph.nodes.size} ${if (graph.nodes.size == 1) "node" else "nodes"}, " +
-        "${graph.connections.size} ${if (graph.connections.size == 1) "connection" else "connections"}" +
-        (if (graph.frames.isNotEmpty()) ", ${graph.frames.size} ${if (graph.frames.size == 1) "frame" else "frames"}" else "") +
-        (if (selection.nodes.isNotEmpty()) ", ${selection.nodes.size} selected" else "")
+    val summary = Texts.graph.counts.nodes(graph.nodes.size) + ", " +
+        Texts.graph.counts.connections(graph.connections.size) +
+        (if (graph.frames.isNotEmpty()) ", " + Texts.graph.counts.frames(graph.frames.size) else "") +
+        (if (selection.nodes.isNotEmpty()) ", " + Texts.graph.counts.selected(selection.nodes.size) else "")
     val announcement = ctl.announcement
     val canvasSource = remember { MutableInteractionSource() }
     val canvasRing = btFocusRingVisible(ctl.canvasFocused && ctl.focusNode == null && ctl.focusFrame == null)

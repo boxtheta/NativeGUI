@@ -27,6 +27,7 @@ import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -65,6 +66,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.CollectionInfo
 import androidx.compose.ui.semantics.CollectionItemInfo
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -79,11 +81,14 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.boxtheta.ui.components.ButtonSize
 import org.boxtheta.ui.components.IconButton
@@ -327,7 +332,8 @@ private fun HexEditorImpl(
     SideEffect { ctl.clampCursor() }
 
     val density = LocalDensity.current
-    val style = Bt.type.code
+    val type = Bt.type.code
+    val style = remember(type) { type.copy(fontFeatureSettings = HexEditorSpec.NO_LIGATURES) }
     val measurer = rememberTextMeasurer(HexEditorSpec.LAYOUT_CACHE)
     val cw = remember(style, density) { measurer.measure("0".repeat(64), style).size.width / 64f }
     val rowPx = with(density) { style.lineHeight.toPx() }
@@ -405,18 +411,39 @@ private fun HexBody(
     val focusColor = c.focus
     var hover by remember { mutableStateOf<HexHover?>(null) }
     val density = LocalDensity.current
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     // The summary assistive technology reads with the announcement (a polite live region).
     val sel = view.selection
     val region = HexRegion.at(ctl.regions, view.cursor)
-    val cursorByte = if (view.cursor < bytes.size) HexText.byte(bytes[view.cursor].toInt() and 0xFF) else "end"
+    val cursorAt = HexWords.at(view.cursor)
+    val inHex = view.column == HexColumn.Hex
+    val cursorText = if (view.cursor < bytes.size) {
+        val byte = HexText.byte(bytes[view.cursor].toInt() and 0xFF)
+        if (inHex) Texts.hex.summary.offsetHex(offset = cursorAt, byte = byte) else Texts.hex.summary.offsetText(offset = cursorAt, byte = byte)
+    } else if (inHex) {
+        Texts.hex.summary.endHex(offset = cursorAt)
+    } else {
+        Texts.hex.summary.endText(offset = cursorAt)
+    }
     val summary = buildString {
-        append("${HexWords.bytes(bytes.size)}; offset ${HexWords.at(view.cursor)}, $cursorByte, ")
-        append(if (view.column == HexColumn.Hex) "hex column" else "text column")
-        if (sel != null) append("; ${HexWords.bytes(sel.last - sel.first + 1)} selected from ${HexWords.at(sel.first)}")
-        if (region != null) append("; in ${region.label}${region.description?.let { ": $it" } ?: ""}")
-        if (!ctl.readOnly) append("; ${if (ctl.mode == HexMode.Insert) "insert" else "overwrite"} mode")
-        if (ctl.regions.isNotEmpty()) append("; regions: " + ctl.regions.joinToString { "${it.label} ${HexWords.at(it.range.first)} to ${HexWords.at(it.range.last)}" })
+        append("${HexWords.bytes(bytes.size)}; $cursorText")
+        if (sel != null) append("; " + Texts.hex.summary.selected(bytes = HexWords.bytes(sel.last - sel.first + 1), offset = HexWords.at(sel.first)))
+        if (region != null) {
+            val description = region.description
+            append("; ")
+            append(
+                if (description == null) Texts.hex.summary.region(region = region.label)
+                else Texts.hex.summary.regionDescribed(region = region.label, description = description),
+            )
+        }
+        if (!ctl.readOnly) append("; " + if (ctl.mode == HexMode.Insert) Texts.hex.summary.insertMode else Texts.hex.summary.overwriteMode)
+        if (ctl.regions.isNotEmpty()) {
+            val list = ctl.regions.joinToString {
+                Texts.hex.summary.regionRange(region = it.label, first = HexWords.at(it.range.first), last = HexWords.at(it.range.last))
+            }
+            append("; " + Texts.hex.summary.regions(list = list))
+        }
     }
     val announcement = view.announcement
     // A cursor set before the first layout (by the app, or a state made with one) is scrolled into view once the
@@ -447,13 +474,20 @@ private fun HexBody(
             .onKeyEvent { ctl.onKey(it) }
             .focusable(ctl.enabled, source)
             .pointerHoverIcon(PointerIcon.Text)
-            .pointerInput(ctl, geo) {
+            .pointerInput(ctl, geo, rtl) {
                 var lastPress = 0L
                 var lastOffset = -1
+                // The button went down on the scrollbar and is still down: the bar has the pointer, wherever it goes.
+                var barHeld = false
                 awaitPointerEventScope {
                     while (true) {
                         val e = awaitPointerEvent()
                         val ch = e.changes.firstOrNull() ?: continue
+                        // Any event without the button ends it, and a selection drag too: a release outside the
+                        // window may never come, and a drag left over from one would select under a held bar.
+                        if (!e.buttons.isPrimaryPressed) { barHeld = false; ctl.dragging = false }
+                        val bar = HexEditorSpec.ScrollbarThickness.toPx()
+                        val overBar = ctl.scrolls && if (rtl) ch.position.x < bar else ch.position.x >= size.width - bar
                         fun offsetAt(p: Offset): Pair<Int, HexColumn> {
                             val row = floor((p.y + view.scrollPx - geo.padV) / geo.rowPx).toInt().coerceAtLeast(0)
                             val (i, col) = geo.hit(p.x)
@@ -464,7 +498,10 @@ private fun HexBody(
                                 ctl.scrollBy(ch.scrollDelta.y * HexEditorSpec.ScrollPerUnit.toPx())
                                 ch.consume()
                             }
-                            PointerEventType.Press -> if (e.buttons.isPrimaryPressed && ctl.enabled) {
+                            PointerEventType.Press -> if (barHeld || (overBar && !ctl.dragging && e.buttons.isPrimaryPressed)) {
+                                barHeld = true
+                                lastPress = 0L // a click on a byte before and after is not a double-click
+                            } else if (e.buttons.isPrimaryPressed && ctl.enabled) {
                                 runCatching { ctl.bodyRequester.requestFocus() }
                                 val (o, col) = offsetAt(ch.position)
                                 val t = ch.uptimeMillis
@@ -483,6 +520,8 @@ private fun HexBody(
                                     val p = ch.position
                                     if (p.y < 0) ctl.scrollBy(-geo.rowPx) else if (p.y > size.height) ctl.scrollBy(geo.rowPx)
                                     ctl.dragTo(offsetAt(p).first)
+                                } else if (barHeld || overBar) {
+                                    hover = null
                                 } else {
                                     val (o, col) = offsetAt(ch.position)
                                     val r = if (o < ctl.bytes.size) HexRegion.at(ctl.regions, o) else null
@@ -496,8 +535,8 @@ private fun HexBody(
                             }
                             PointerEventType.Release -> ctl.dragging = false
                             PointerEventType.Exit -> {
-                                // A popup opening over the body (the tooltip itself) also sends Exit: only a
-                                // pointer that really left the body hides the tooltip.
+                                // A popup opening over the body (a menu; the tooltip takes no pointer) also sends
+                                // Exit: only a pointer that really left the body hides the tooltip.
                                 val q = ch.position
                                 if (q.x < 0 || q.y < 0 || q.x >= size.width || q.y >= size.height) hover = null
                             }
@@ -521,9 +560,9 @@ private fun HexBody(
                 open = true,
             ) { Spacer(Modifier.width(w).height(0.dp)) }
         }
-        if (ctl.contentPx > ctl.viewportPx + 0.5f) {
+        if (ctl.scrolls) {
             val adapter = remember(ctl) { HexScrollbarAdapter(ctl) }
-            Scrollbar(adapter, Orientation.Vertical, Modifier.align(Alignment.CenterEnd).fillMaxHeight())
+            Scrollbar(adapter, Orientation.Vertical, Modifier.align(Alignment.CenterEnd).fillMaxHeight().pointerHoverIcon(PointerIcon.Default))
         }
     }
 }
@@ -557,9 +596,11 @@ private fun HexRowSemantics(ctl: HexController, geo: HexGeometry) {
                 val end = min(start + geo.bpr, bytes.size)
                 val data = if (end > start) ByteArray(end - start).also { bytes.copyInto(it, 0, start, end) } else ByteArray(0)
                 val hasSel = sel != null && sel.first < start + geo.bpr && sel.last >= start
+                // Asked for here, while composing, so that a change of language reaches the node.
+                val said = Texts.hex.row(offset = HexWords.at(start), bytes = HexText.format(data), text = HexText.chars(data))
                 Box(
                     Modifier.clearAndSetSemantics {
-                        contentDescription = "Row ${HexWords.at(start)}: ${HexText.format(data)}; text ${HexText.chars(data)}"
+                        contentDescription = said
                         collectionItemInfo = CollectionItemInfo(rowIndex = r, rowSpan = 1, columnIndex = 0, columnSpan = geo.bpr)
                         selected = hasSel
                     },
@@ -600,6 +641,10 @@ private fun DrawScope.outline(l: Float, t: Float, r: Float, b: Float, w: Float, 
     drawRect(color, Offset(l, t), Size(w, b - t))
     drawRect(color, Offset(r - w, t), Size(w, b - t))
 }
+
+/** One line of a row's text from ([x], [top]). It never wraps: a row too wide for the panel is cut off at its edge. */
+private fun DrawScope.rowText(measurer: androidx.compose.ui.text.TextMeasurer, text: AnnotatedString, x: Float, top: Float, style: TextStyle) =
+    drawText(measurer.measure(text, style, softWrap = false, maxLines = 1), topLeft = Offset(x, top))
 
 private fun DrawScope.drawHexRows(
     ctl: HexController,
@@ -668,7 +713,7 @@ private fun DrawScope.drawHexRows(
         }
 
         // Text: offset, hex pairs, characters; changed bytes in caution, a half-typed byte in signal.
-        drawText(measurer, HexText.offset(start.toLong()), Offset(geo.offsetX, top), faint)
+        rowText(measurer, AnnotatedString(HexText.offset(start.toLong())), geo.offsetX, top, faint)
         val changed = if (changes != null && n > 0) changes.ranges(bytes, start, end) else emptyList()
         val hex = StringBuilder(bpr * 3 + 4)
         val hexSpans = ArrayList<AnnotatedString.Range<SpanStyle>>()
@@ -688,7 +733,7 @@ private fun DrawScope.drawHexRows(
                 else -> hex.append("  ")
             }
         }
-        drawText(measurer, AnnotatedString(hex.toString(), hexSpans), Offset(geo.hexX, top), inkStyle)
+        rowText(measurer, AnnotatedString(hex.toString(), hexSpans), geo.hexX, top, inkStyle)
         if (n > 0) {
             val chars = String(CharArray(n) { HexText.char(rowBuf[it].toInt() and 0xFF) })
             val textSpans = changed.mapNotNull { r ->
@@ -696,7 +741,7 @@ private fun DrawScope.drawHexRows(
                 val e = min(r.last + 1, end) - start
                 if (e > s) AnnotatedString.Range(changedSpan, s, e) else null
             }
-            drawText(measurer, AnnotatedString(chars, textSpans), Offset(geo.textX, top), mutedStyle)
+            rowText(measurer, AnnotatedString(chars, textSpans), geo.textX, top, mutedStyle)
         }
 
         // Region underlines and start ticks, over the selection, so a region still shows inside it. A tick (the
@@ -733,19 +778,20 @@ private fun DrawScope.drawHexRows(
 @Composable
 private fun HexToolbarRow(ctl: HexController, label: String, canUndo: Boolean, canRedo: Boolean, chooseRowWidth: Boolean) {
     val view = ctl.view
-    Toolbar("$label tools") {
+    Toolbar(Texts.hex.toolbar.toolsLabel(label = label)) {
         if (!ctl.readOnly) {
-            IconButton("Undo", { ctl.undo() }, enabled = ctl.enabled && canUndo) { BtText("↩") }
-            IconButton("Redo", { ctl.redo() }, enabled = ctl.enabled && canRedo) { BtText("↪") }
+            IconButton(Texts.hex.toolbar.undo, { ctl.undo() }, enabled = ctl.enabled && canUndo) { BtText("↩") }
+            IconButton(Texts.hex.toolbar.redo, { ctl.redo() }, enabled = ctl.enabled && canRedo) { BtText("↪") }
             Separator()
         }
         HexSearchControls(ctl, toolbar = true)
         Spacer()
         HexModeControl(ctl)
         if (chooseRowWidth) {
-            val options = listOf(SelectOption("0", "Auto")) + HexEditorDefaults.BYTES_PER_ROW_CHOICES.map { SelectOption(it.toString(), "$it / row") }
+            val options = listOf(SelectOption("0", Texts.hex.toolbar.rowWidthAuto)) +
+                HexEditorDefaults.BYTES_PER_ROW_CHOICES.map { SelectOption(it.toString(), Texts.hex.toolbar.rowWidthOption(count = it)) }
             Select(
-                "Bytes per row", options,
+                Texts.hex.toolbar.rowWidthLabel, options,
                 value = view.bytesPerRow.toString(), onChange = { view.bytesPerRow = it.toInt() }, enabled = ctl.enabled, hideLabel = true,
             )
         }
@@ -760,10 +806,10 @@ private fun HexToolbarRow(ctl: HexController, label: String, canUndo: Boolean, c
 @Composable
 private fun HexCompactToolbar(ctl: HexController, label: String, canUndo: Boolean, canRedo: Boolean) {
     val view = ctl.view
-    Toolbar("$label tools") {
+    Toolbar(Texts.hex.toolbar.toolsLabel(label = label)) {
         if (!ctl.readOnly) {
-            IconButton("Undo", { ctl.undo() }, enabled = ctl.enabled && canUndo) { BtText("↩") }
-            IconButton("Redo", { ctl.redo() }, enabled = ctl.enabled && canRedo) { BtText("↪") }
+            IconButton(Texts.hex.toolbar.undo, { ctl.undo() }, enabled = ctl.enabled && canUndo) { BtText("↩") }
+            IconButton(Texts.hex.toolbar.redo, { ctl.redo() }, enabled = ctl.enabled && canRedo) { BtText("↪") }
             Separator()
         }
         HexModeControl(ctl)
@@ -773,11 +819,23 @@ private fun HexCompactToolbar(ctl: HexController, label: String, canUndo: Boolea
         Menu(
             HexWords.MORE,
             listOf(
-                MenuItem.Action("goto", "Go to offset…", shortcut = "${primary}G", enabled = ctl.enabled, onSelect = { view.openGoTo() }),
-                MenuItem.Action("find", "Find…", shortcut = "${primary}F", enabled = ctl.enabled, onSelect = { view.openFind() }),
+                MenuItem.Action("goto", Texts.hex.toolbar.goToItem, shortcut = "${primary}G", enabled = ctl.enabled, onSelect = { view.openGoTo() }),
+                MenuItem.Action("find", Texts.hex.toolbar.findItem, shortcut = "${primary}F", enabled = ctl.enabled, onSelect = { view.openFind() }),
                 MenuItem.Separator,
-                MenuItem.Action("next", "Find next", shortcut = "F3", enabled = ctl.enabled && view.findQuery.isNotEmpty(), onSelect = { ctl.find(true) }),
-                MenuItem.Action("previous", "Find previous", shortcut = "⇧F3", enabled = ctl.enabled && view.findQuery.isNotEmpty(), onSelect = { ctl.find(false) }),
+                MenuItem.Action(
+                    "next",
+                    Texts.hex.toolbar.findNext,
+                    shortcut = "F3",
+                    enabled = ctl.enabled && view.findQuery.isNotEmpty(),
+                    onSelect = { ctl.find(true) },
+                ),
+                MenuItem.Action(
+                    "previous",
+                    Texts.hex.toolbar.findPrevious,
+                    shortcut = "⇧F3",
+                    enabled = ctl.enabled && view.findQuery.isNotEmpty(),
+                    onSelect = { ctl.find(false) },
+                ),
             ),
             align = OverlayAlign.End,
             variant = ButtonVariant.Ghost,
@@ -791,7 +849,7 @@ private fun HexCompactToolbar(ctl: HexController, label: String, canUndo: Boolea
 private fun org.boxtheta.ui.components.ToolbarScope.HexModeControl(ctl: HexController) {
     if (!ctl.readOnly && ctl.resizable) {
         SegmentedControl(
-            "Mode", listOf(SelectOption("Overwrite"), SelectOption("Insert")),
+            Texts.hex.mode.label, listOf(SelectOption("Overwrite", Texts.hex.mode.overwrite), SelectOption("Insert", Texts.hex.mode.insert)),
             value = if (ctl.mode == HexMode.Insert) "Insert" else "Overwrite",
             onChange = { if ((it == "Insert") != (ctl.mode == HexMode.Insert)) ctl.toggleMode() },
             size = org.boxtheta.ui.components.SegmentedControlSize.Sm,
@@ -805,12 +863,27 @@ private fun org.boxtheta.ui.components.ToolbarScope.HexModeControl(ctl: HexContr
 private fun HexOrderControl(ctl: HexController) {
     val view = ctl.view
     SegmentedControl(
-        "Byte order", listOf(SelectOption("LE", "LE"), SelectOption("BE", "BE")),
+        Texts.hex.toolbar.byteOrderLabel, listOf(SelectOption("LE", "LE"), SelectOption("BE", "BE")),
         value = if (view.endianness == Endianness.Big) "BE" else "LE",
-        onChange = { view.endianness = if (it == "BE") Endianness.Big else Endianness.Little; ctl.announce(if (it == "BE") "Big-endian" else "Little-endian") },
+        onChange = {
+            view.endianness = if (it == "BE") Endianness.Big else Endianness.Little
+            ctl.announce(if (it == "BE") Texts.hex.announce.bigEndian else Texts.hex.announce.littleEndian)
+        },
         size = org.boxtheta.ui.components.SegmentedControlSize.Sm,
         enabled = ctl.enabled,
     )
+}
+
+/**
+ * The value a search field is composed with: [text] with the caret and selection of [held], cut to its length. The
+ * cut is kept, as BasicTextField keeps it for a String: a longer text later does not bring the old selection back.
+ * An edit is a text other than this value's: the view's own may be newer, set by the application since.
+ */
+@Composable
+private fun cutToText(held: MutableState<TextFieldValue>, text: String): TextFieldValue {
+    val field = held.value.copy(text = text)
+    SideEffect { if (field.selection != held.value.selection || field.composition != held.value.composition) held.value = field }
+    return field
 }
 
 /** Go to and Find, with Find's previous and next buttons and its message, for the toolbar and the search bar. */
@@ -819,11 +892,16 @@ private fun org.boxtheta.ui.components.ToolbarScope.HexSearchControls(ctl: HexCo
     val view = ctl.view
     val goto = remember { FocusRequester() }
     val find = remember { FocusRequester() }
+    // The caret and selection of each field; the text is the view's, which the application may set at any time.
+    val gotoHeld = remember { mutableStateOf(TextFieldValue(view.gotoText)) }
+    val findHeld = remember { mutableStateOf(TextFieldValue(view.findQuery)) }
     val request = view.focusRequest
     LaunchedEffect(request) {
-        when (request) {
-            HexSearchField.Find -> runCatching { find.requestFocus() }
-            HexSearchField.GoTo -> runCatching { goto.requestFocus() }
+        // The old text is selected, so typing replaces it. A disabled field takes no focus, so nothing is selected.
+        fun all(text: String) = TextFieldValue(text, TextRange(0, text.length))
+        if (ctl.enabled) when (request) {
+            HexSearchField.Find -> { findHeld.value = all(view.findQuery); runCatching { find.requestFocus() } }
+            HexSearchField.GoTo -> { gotoHeld.value = all(view.gotoText); runCatching { goto.requestFocus() } }
             null -> {}
         }
         if (request != null) view.focusRequest = null
@@ -841,31 +919,39 @@ private fun org.boxtheta.ui.components.ToolbarScope.HexSearchControls(ctl: HexCo
         }
     }
     if (only == null || only == HexSearchField.GoTo) {
+        val field = cutToText(gotoHeld, view.gotoText)
         SearchField(
-            "Go to offset",
+            Texts.hex.search.goToLabel,
+            field,
+            {
+                gotoHeld.value = it
+                if (it.text != field.text) { view.gotoText = it.text; view.gotoError = null }
+            },
             Modifier.width(HexEditorSpec.SearchFieldWidth).focusRequester(goto).fieldKeys { if (ctl.goTo()) back() },
-            value = view.gotoText,
-            onChange = { view.gotoText = it; view.gotoError = null },
             hideLabel = true,
-            placeholder = "Go to 0x…",
+            placeholder = Texts.hex.search.goToPlaceholder,
             error = view.gotoError,
             enabled = ctl.enabled,
         )
     }
     if (only == null || only == HexSearchField.Find) {
+        val field = cutToText(findHeld, view.findQuery)
         SearchField(
-            "Find bytes or text",
+            Texts.hex.search.findLabel,
+            field,
+            {
+                findHeld.value = it
+                if (it.text != field.text) { view.findQuery = it.text; view.findMessage = null }
+            },
             Modifier.width(HexEditorSpec.SearchFieldWidth).focusRequester(find).fieldKeys { shift -> ctl.find(!shift) },
-            value = view.findQuery,
-            onChange = { view.findQuery = it; view.findMessage = null },
             hideLabel = true,
-            placeholder = "Find bytes or text",
+            placeholder = Texts.hex.search.findPlaceholder,
             enabled = ctl.enabled,
         )
-        IconButton("Previous match (Shift+F3)", { ctl.find(false) }, enabled = ctl.enabled && view.findQuery.isNotEmpty()) { BtText(BtGlyphs.ARROW_UP) }
-        IconButton("Next match (F3)", { ctl.find(true) }, enabled = ctl.enabled && view.findQuery.isNotEmpty()) { BtText(BtGlyphs.ARROW_DOWN) }
+        IconButton(Texts.hex.search.previousMatch, { ctl.find(false) }, enabled = ctl.enabled && view.findQuery.isNotEmpty()) { BtText(BtGlyphs.ARROW_UP) }
+        IconButton(Texts.hex.search.nextMatch, { ctl.find(true) }, enabled = ctl.enabled && view.findQuery.isNotEmpty()) { BtText(BtGlyphs.ARROW_DOWN) }
         view.findMessage?.let { m ->
-            BtText(m, style = Bt.type.code, color = if (m == HexWords.NOT_FOUND) Bt.colors.fault else Bt.colors.inkMuted, maxLines = 1)
+            BtText(m, style = Bt.type.code, color = if (m == view.notFound) Bt.colors.fault else Bt.colors.inkMuted, maxLines = 1)
         }
     }
 }
@@ -874,10 +960,15 @@ private fun org.boxtheta.ui.components.ToolbarScope.HexSearchControls(ctl: HexCo
 @Composable
 private fun HexSearchBar(ctl: HexController, label: String) {
     val which = ctl.view.searchBar ?: return
-    Toolbar("$label ${if (which == HexSearchField.Find) "find" else "go to"}", dense = true) {
+    val name = if (which == HexSearchField.Find) Texts.hex.toolbar.findBarLabel(label = label) else Texts.hex.toolbar.goToBarLabel(label = label)
+    Toolbar(name, dense = true) {
         HexSearchControls(ctl, toolbar = false, only = which)
         Spacer()
-        IconButton("Close", { ctl.view.searchBar = null; runCatching { ctl.bodyRequester.requestFocus() } }, size = ButtonSize.Sm) { BtText(BtGlyphs.TIMES) }
+        IconButton(
+            Texts.hex.toolbar.closeButton,
+            { ctl.view.searchBar = null; runCatching { ctl.bodyRequester.requestFocus() } },
+            size = ButtonSize.Sm,
+        ) { BtText(BtGlyphs.TIMES) }
     }
 }
 
@@ -897,15 +988,23 @@ private fun HexStatus(ctl: HexController, changedCount: Int, showMode: Boolean, 
     val numbers = HexInspector.read(data, view.endianness).filter { inspector.shows(it.type) }
     val region = if (view.cursor < bytes.size) HexRegion.at(ctl.regions, view.cursor) else null
     val items = buildList {
-        add(StatusBarItem("Offset", "0x${HexText.offset(view.cursor.toLong())}", id = "offset"))
-        add(StatusBarItem("Selection", if (sel == null) "none" else HexWords.bytes(sel.last - sel.first + 1), id = "selection"))
-        if (region != null) add(StatusBarItem("Region", region.label, id = "region"))
+        add(StatusBarItem(Texts.hex.status.offset, "0x${HexText.offset(view.cursor.toLong())}", id = "offset"))
+        add(StatusBarItem(
+            Texts.hex.status.selection,
+            if (sel == null) Texts.hex.status.noSelection else HexWords.bytes(sel.last - sel.first + 1),
+            id = "selection",
+        ))
+        if (region != null) add(StatusBarItem(Texts.hex.status.region, region.label, id = "region"))
         for (n in numbers) add(StatusBarItem(n.type, n.value, id = n.type))
-        if (inspector.types.isNotEmpty()) add(StatusBarItem(null, if (view.endianness == Endianness.Big) "big-endian" else "little-endian", id = "order"))
+        if (inspector.types.isNotEmpty()) add(StatusBarItem(
+            null,
+            if (view.endianness == Endianness.Big) Texts.hex.status.bigEndian else Texts.hex.status.littleEndian,
+            id = "order",
+        ))
         if (showMode && !ctl.readOnly) add(StatusBarItem(null, { HexModeToggle(ctl) }, id = "mode"))
         view.message?.let { m -> add(StatusBarItem(null, { BtText(m, color = Bt.colors.fault, maxLines = 1) }, id = "message")) }
-        add(StatusBarItem(null, if (changedCount == 1) "1 byte changed" else "${"%,d".format(changedCount)} bytes changed", id = "changed", align = StatusBarAlign.End))
-        add(StatusBarItem("Size", HexWords.bytes(bytes.size), id = "size", align = StatusBarAlign.End))
+        add(StatusBarItem(null, Texts.hex.status.bytesChanged(changedCount), id = "changed", align = StatusBarAlign.End))
+        add(StatusBarItem(Texts.hex.status.size, HexWords.bytes(bytes.size), id = "size", align = StatusBarAlign.End))
     }
     // At most two lines: measure the bar in trial compositions (no semantics, never placed), leaving out the next
     // item in the drop order while it is taller; then compose the bar that fits.
@@ -943,7 +1042,7 @@ private fun HexModeToggle(ctl: HexController) {
     val hovered by source.collectIsHoveredAsState()
     val insert = ctl.mode == HexMode.Insert
     val active = ctl.editable && ctl.resizable
-    val text = if (insert) "insert" else "overwrite"
+    val text = if (insert) Texts.hex.status.insertToggle else Texts.hex.status.overwriteToggle
     val style = LocalBtTextStyle.current ?: Bt.type.data
     // Drawn as the bar's text values are (StatusBar's text slot), so it reads as one of them until hovered.
     BtText(

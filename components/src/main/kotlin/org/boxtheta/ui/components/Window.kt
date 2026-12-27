@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -22,7 +23,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.isSpecified
+import androidx.compose.ui.graphics.Canvas
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.toAwtImage
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
@@ -32,8 +39,11 @@ import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogModalityType
@@ -60,6 +70,7 @@ import org.boxtheta.ui.theme.isBtSystemDark
 import java.awt.Dimension
 import java.awt.Frame
 import java.awt.GraphicsConfiguration
+import java.awt.Image
 import java.awt.Point
 import java.awt.Rectangle
 import java.awt.Toolkit
@@ -78,6 +89,15 @@ internal object WindowSpec {
 
     /** The caption glyphs at IconButton's md glyph size (16 px). */
     val CaptionGlyphSize = IconButtonSpec.glyphSize(ButtonSize.Md)
+
+    /** The side of the icon in the title bar: `space-4`, the size a Windows caption draws it. */
+    val IconSize = BtSpace.space4
+
+    /**
+     * The picture a painter without a size of its own (a brush, a colour) makes for the system, and the one a single
+     * `icon` is handed over as, in px: Compose's own for a window's icon.
+     */
+    val DefaultPictureSize = Size(192f, 192f)
 
     /** Horizontal padding of a menu title in the bar: `space-2`, as a Windows menu bar spaces its titles. */
     val MenuTitlePadding = BtSpace.space2
@@ -134,11 +154,13 @@ public enum class BtWindowDecoration {
  * where AWT reports that it can (`Toolkit.isFrameStateSupported`), first setting the frame's maximised bounds to
  * the screen's work area on Windows (an undecorated frame would otherwise cover the taskbar), and otherwise
  * (an X server with no window manager) sets the bounds to the work area itself and remembers the old ones; the
- * drag moves the window with `setLocation`, restoring a maximised one under the pointer first.
+ * drag moves the window with `setLocation`, restoring a maximised one under the pointer first. [openedSize] is the
+ * size it has then when it opened maximised (null: two thirds of the maximised one).
  */
 @Stable
 internal class AwtWindowControls(
     private val onClose: () -> Unit,
+    private val openedSize: Dimension? = null,
     private val windows: Boolean = System.getProperty("os.name").lowercase().contains("win"),
 ) : WindowControls {
     var window: java.awt.Window? by mutableStateOf(null)
@@ -155,6 +177,7 @@ internal class AwtWindowControls(
     private val boundsListener = object : ComponentAdapter() {
         override fun componentMoved(e: ComponentEvent) = boundsChanged()
         override fun componentResized(e: ComponentEvent) = boundsChanged()
+        override fun componentShown(e: ComponentEvent) = boundsChanged()
     }
 
     override val isMaximized: Boolean
@@ -169,7 +192,6 @@ internal class AwtWindowControls(
     fun attach(w: java.awt.Window) {
         if (window === w) return
         window = w
-        frameState = (w as? Frame)?.extendedState ?: Frame.NORMAL
         w.addWindowStateListener(stateListener)
         w.addComponentListener(boundsListener)
         boundsChanged()
@@ -182,9 +204,19 @@ internal class AwtWindowControls(
         window = null
     }
 
+    /**
+     * Asks the frame for its state. A window that opens maximised gets no window state event (X11: the state it is
+     * shown in is no change), and the title bar would take it for one that is not.
+     */
+    private fun readState() {
+        frameState = frame?.extendedState ?: Frame.NORMAL
+    }
+
     private fun boundsChanged() {
         val w = window ?: return
-        if (!isMaximized && frameState and Frame.ICONIFIED == 0) normalBounds = w.bounds
+        readState()
+        // Before it is shown a window may not have its size yet.
+        if (w.isShowing && !isMaximized && frameState and Frame.ICONIFIED == 0) normalBounds = w.bounds
         // Any route to maximised (the button, Win+↑, WindowState.placement) then stops at the taskbar.
         val f = frame
         if (windows && f != null && f.isUndecorated) runCatching { f.maximizedBounds = workArea(f.graphicsConfiguration, relative = true) }
@@ -197,6 +229,7 @@ internal class AwtWindowControls(
 
     override fun toggleMaximize() {
         val f = frame ?: return
+        readState()
         if (isMaximized) restore(f) else maximize(f)
     }
 
@@ -225,6 +258,7 @@ internal class AwtWindowControls(
 
     override fun moveStart(pointer: Offset) {
         val w = window ?: return
+        readState()
         dragStart = pointer
         windowStart = w.location
     }
@@ -238,7 +272,7 @@ internal class AwtWindowControls(
             // Restore under the pointer: the same fraction across the bar, the same distance down.
             val fx = ((start.x - f.x) / f.width.coerceAtLeast(1)).coerceIn(0f, 1f)
             val dy = start.y - f.y
-            val normal = emulatedNormal ?: normalBounds ?: Rectangle(f.x, f.y, f.width * 2 / 3, f.height * 2 / 3)
+            val normal = emulatedNormal ?: normalBounds ?: Rectangle(openedSize ?: Dimension(f.width * 2 / 3, f.height * 2 / 3))
             emulatedNormal = null
             if (f.extendedState and Frame.MAXIMIZED_BOTH != 0) f.extendedState = f.extendedState and Frame.MAXIMIZED_BOTH.inv()
             frameState = f.extendedState
@@ -291,8 +325,14 @@ internal class AwtWindowControls(
  * menu of a custom frame. [minimumSize] limits resizing (AWT logical pixels, which are dp here). Other parameters
  * are Compose `Window`'s.
  *
- * macOS: the native title bar follows the system appearance only if the application sets
- * `System.setProperty("apple.awt.application.appearance", "system")` before AWT starts (first line of `main`);
+ * [icon] is the window's icon in one picture, for the title bar and for the system (the taskbar, the window switcher).
+ * [icons] (library extension) are pictures of it for several sizes, in any order: the system gets each at its own
+ * [Painter.intrinsicSize] and takes the one that suits it, and the drawn title bar shows the smallest that is at least
+ * the size it draws on this screen, else the largest. With both, the title bar shows [icon] and the system has [icons].
+ *
+ * macOS: a window without a [menuBar] leaves the system menu bar without the application's menus, unless the
+ * application has an [ApplicationMenuBar]. The native title bar follows the system appearance only if the application
+ * sets `System.setProperty("apple.awt.application.appearance", "system")` before AWT starts (first line of `main`);
  * AWT reads it once. A [dark] that differs from the system's does not reach the native title bar.
  */
 @OptIn(ExperimentalComposeUiApi::class)
@@ -312,6 +352,7 @@ public fun BtWindow(
     menuBarState: MenuBarState = rememberMenuBarState(),
     onPreviewKeyEvent: (KeyEvent) -> Boolean = { false },
     onKeyEvent: (KeyEvent) -> Boolean = { false },
+    icons: List<Painter> = emptyList(),
     content: @Composable FrameWindowScope.() -> Unit,
 ) {
     val resolved = decoration.resolve()
@@ -320,7 +361,8 @@ public fun BtWindow(
     val nativeMacMenus = BtPlatform.isMac && !custom
     val drawnMenus = menuBar.isNotEmpty() && !nativeMacMenus && resolved != BtWindowDecoration.None
     val close by rememberUpdatedState(onCloseRequest)
-    val controls = remember { AwtWindowControls(onClose = { close() }) }
+    // The state's size is the maximised one once the window is.
+    val controls = remember { AwtWindowControls(onClose = { close() }, openedSize = state.size.toAwtOrNull()) }
     controls.resizable = resizable
     val fullscreen = state.placement == WindowPlacement.Fullscreen
     val maximized = controls.isMaximized || state.placement == WindowPlacement.Maximized
@@ -332,7 +374,6 @@ public fun BtWindow(
         state = state,
         visible = visible,
         title = title,
-        icon = icon,
         decoration = if (undecorated) {
             if (maximized || fullscreen || !resizable) WindowDecoration.Undecorated(WindowSpec.NoResizer) else WindowDecoration.Undecorated()
         } else {
@@ -353,6 +394,7 @@ public fun BtWindow(
             controls.attach(window)
             onDispose { controls.detach() }
         }
+        WindowIcons(icon, icons) { window.iconImages = it }
         DisposableEffect(window, minimumSize) {
             window.minimumSize = Dimension(minimumSize.width.value.roundToInt(), minimumSize.height.value.roundToInt())
             onDispose { }
@@ -381,7 +423,7 @@ public fun BtWindow(
                     WindowTitleBar(
                         title = title,
                         controls = controls,
-                        icon = icon,
+                        icon = barIcon(icon, icons),
                         active = active,
                         menuBar = if (drawnMenus) ({ MenuBar(menuBar, menuBarState, active = active, collapsible = true) }) else null,
                         windowMenuOpen = windowMenuOpen,
@@ -391,7 +433,7 @@ public fun BtWindow(
                     MenuBarStrip(menuBar, menuBarState, active = active, collapsible = true)
                 }
                 Box(Modifier.weight(1f).fillMaxWidth().menuBarPointer(menuBarState)) {
-                    CompositionLocalProvider(LocalBtWidthClass provides widthClass) { content() }
+                    CompositionLocalProvider(LocalBtWidthClass provides widthClass, LocalOwnerMenus provides menuBarState) { content() }
                 }
             }
         }
@@ -402,8 +444,11 @@ public fun BtWindow(
  * A secondary window (a tool window or a dialog such as the on-screen keyboards) with the same frame as [BtWindow]:
  * with a custom frame, a [WindowTitleBar] with [title] and a close button only (no maximise or minimise), the
  * 1 px border, a drag on the bar to move. [modal] blocks its owner (document-modal, as Compose's DialogWindow is by
- * default). Provides its own [BtTheme] ([dark], [reducedMotion]: pass the caller's) and overlay stack. Other
- * parameters are Compose `DialogWindow`'s.
+ * default). Provides its own [BtTheme] ([dark], [reducedMotion]: pass the caller's) and overlay stack. [icon] and
+ * [icons] are as [BtWindow]'s. Other parameters are Compose `DialogWindow`'s.
+ *
+ * In a dialog that is not [modal] the shortcuts in the menus of the window that owns it work too, for keys that neither
+ * its content nor [onKeyEvent] has used.
  */
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -420,6 +465,7 @@ public fun BtDialogWindow(
     modal: Boolean = true,
     onPreviewKeyEvent: (KeyEvent) -> Boolean = { false },
     onKeyEvent: (KeyEvent) -> Boolean = { false },
+    icons: List<Painter> = emptyList(),
     content: @Composable DialogWindowScope.() -> Unit,
 ) {
     val resolved = decoration.resolve()
@@ -428,31 +474,150 @@ public fun BtDialogWindow(
     val close by rememberUpdatedState(onCloseRequest)
     val controls = remember { AwtWindowControls(onClose = { close() }) }
     controls.resizable = false // no maximise for a dialog
+    val ownerMenus = LocalOwnerMenus.current
+    val self = remember { arrayOfNulls<java.awt.Window>(1) }
     DialogWindow(
         onCloseRequest = onCloseRequest,
         state = state,
         visible = visible,
         title = title,
-        icon = icon,
         decoration = if (undecorated) WindowDecoration.Undecorated(if (resizable) DialogResizer else WindowSpec.NoResizer) else WindowDecoration.SystemDefault,
         resizable = resizable,
         modalityType = if (modal) DialogModalityType.DocumentModal else DialogModalityType.Modeless,
         onPreviewKeyEvent = onPreviewKeyEvent,
-        onKeyEvent = onKeyEvent,
+        onKeyEvent = { e -> onKeyEvent(e) || (!modal && runOwnerShortcut(self[0], ownerMenus, e)) },
     ) {
         DisposableEffect(window) {
             controls.attach(window)
+            self[0] = window
             onDispose { controls.detach() }
         }
+        WindowIcons(icon, icons) { window.iconImages = it }
         WindowRoot(dark, reducedMotion) {
             val active = LocalWindowInfo.current.isWindowFocused
             WindowFrame(bordered = custom) {
-                if (custom) WindowTitleBar(title = title, controls = controls, icon = icon, active = active)
-                Box(Modifier.fillMaxWidth()) { content() }
+                if (custom) WindowTitleBar(title = title, controls = controls, icon = barIcon(icon, icons), active = active)
+                Box(Modifier.fillMaxWidth()) {
+                    CompositionLocalProvider(LocalOwnerMenus provides ownerMenus.takeIf { !modal }) { content() }
+                }
             }
         }
     }
 }
+
+/**
+ * A modeless, resizable tool window owned by the calling window (a [DockLayout]'s floating windows): [BtDialogWindow]'s
+ * frame (native on macOS, the library's title bar with a close button and the border elsewhere), its [content]
+ * filling the window below the bar. [minimumSize] limits resizing (AWT logical pixels, which are dp). [icons] are as
+ * [BtWindow]'s. It opens without asking for the keyboard focus (the user keeps typing where they were; a click gives
+ * it the focus). A key that its content does not use goes to the shortcuts in the menus of the window that owns it.
+ */
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+internal fun BtToolWindow(
+    onCloseRequest: () -> Unit,
+    state: DialogState,
+    title: String,
+    dark: Boolean,
+    reducedMotion: Boolean,
+    minimumSize: DpSize,
+    icons: List<Painter>,
+    decoration: BtWindowDecoration = BtWindowDecoration.Auto,
+    content: @Composable DialogWindowScope.() -> Unit,
+) {
+    val resolved = decoration.resolve()
+    val undecorated = resolved == BtWindowDecoration.Custom || resolved == BtWindowDecoration.None
+    val custom = resolved == BtWindowDecoration.Custom
+    val close by rememberUpdatedState(onCloseRequest)
+    val controls = remember { AwtWindowControls(onClose = { close() }) }
+    controls.resizable = false // no maximise for a tool window
+    val ownerMenus = LocalOwnerMenus.current
+    val self = remember { arrayOfNulls<java.awt.Window>(1) }
+    var shown by remember { mutableStateOf(false) }
+    DialogWindow(
+        onCloseRequest = onCloseRequest,
+        state = state,
+        visible = shown,
+        title = title,
+        decoration = if (undecorated) WindowDecoration.Undecorated(DialogResizer) else WindowDecoration.SystemDefault,
+        resizable = true,
+        modalityType = DialogModalityType.Modeless,
+        onKeyEvent = { e -> runOwnerShortcut(self[0], ownerMenus, e) },
+    ) {
+        DisposableEffect(window) {
+            controls.attach(window)
+            self[0] = window
+            onDispose { controls.detach() }
+        }
+        WindowIcons(null, icons) { window.iconImages = it }
+        DisposableEffect(window, minimumSize) {
+            window.minimumSize = Dimension(minimumSize.width.value.roundToInt(), minimumSize.height.value.roundToInt())
+            onDispose { }
+        }
+        LaunchedEffect(window) {
+            window.isAutoRequestFocus = false
+            shown = true
+        }
+        WindowRoot(dark, reducedMotion) {
+            val active = LocalWindowInfo.current.isWindowFocused
+            WindowFrame(bordered = custom) {
+                if (custom) WindowTitleBar(title = title, controls = controls, icon = barIcon(null, icons), active = active)
+                Box(Modifier.weight(1f).fillMaxWidth()) { content() }
+            }
+        }
+    }
+}
+
+/**
+ * Has [set] give the window its pictures for the system ([windowPictures]), and none once it has neither [icon] nor
+ * [icons] any more. A window that never had any is left alone: the application may set its pictures in another way. The
+ * windows here do this themselves and give Compose no `icon`, since Compose would set its one picture over these.
+ */
+@Composable
+internal fun WindowIcons(icon: Painter?, icons: List<Painter>, set: (List<Image>) -> Unit) {
+    val density = LocalDensity.current
+    val direction = LocalLayoutDirection.current
+    val given = remember { booleanArrayOf(false) }
+    DisposableEffect(icon, icons, density, direction) {
+        val pictures = windowPictures(icon, icons, density, direction)
+        if (pictures.isNotEmpty() || given[0]) set(pictures)
+        given[0] = pictures.isNotEmpty()
+        onDispose { } // a window that closes keeps its icon to the end
+    }
+}
+
+/**
+ * The pictures of a window for the system: [icons], each at its own size, or without them [icon] as Compose hands it
+ * over, which draws itself at any size asked of it. The pictures of [icons] must not do that: AWT asks each for the
+ * size it wants before it looks for the best of them, so all would fit equally and the first would always be taken.
+ */
+internal fun windowPictures(icon: Painter?, icons: List<Painter>, density: Density, direction: LayoutDirection): List<Image> {
+    if (icons.isEmpty()) return listOfNotNull(icon?.toAwtImage(density, direction, WindowSpec.DefaultPictureSize))
+    return icons.map { painter ->
+        val size = painter.pictureSize()
+        val bitmap = ImageBitmap(size.width.roundToInt(), size.height.roundToInt())
+        CanvasDrawScope().draw(density, direction, Canvas(bitmap), size) { with(painter) { draw(size) } }
+        bitmap.toAwtImage()
+    }
+}
+
+/** The size of this painter's own picture, in px. */
+private fun Painter.pictureSize(): Size =
+    intrinsicSize.takeIf { it.isSpecified && it.width >= 1f && it.height >= 1f } ?: WindowSpec.DefaultPictureSize
+
+/** What the drawn title bar shows: [icon] if there is one, else the one of [icons] for this screen ([iconFor]). */
+@Composable
+private fun barIcon(icon: Painter?, icons: List<Painter>): Painter? =
+    icon ?: iconFor(icons, with(LocalDensity.current) { WindowSpec.IconSize.roundToPx() })
+
+/** The one of [icons] to draw [side] px large: the smallest that is at least that, else the largest; null without any. */
+internal fun iconFor(icons: List<Painter>, side: Int): Painter? =
+    icons.filter { it.pictureSize().minDimension >= side }.minByOrNull { it.pictureSize().minDimension }
+        ?: icons.maxByOrNull { it.pictureSize().minDimension }
+
+/** In AWT's logical pixels, which are dp here; null when the size is left to the content or the system. */
+private fun DpSize.toAwtOrNull(): Dimension? =
+    if (isSpecified && width.isSpecified && height.isSpecified) Dimension(width.value.roundToInt(), height.value.roundToInt()) else null
 
 /** Compose's default resizer thickness, for a resizable undecorated dialog. */
 @OptIn(ExperimentalComposeUiApi::class)

@@ -1,0 +1,165 @@
+{
+  "graph": {
+    "label": "Graf",
+    "newFrameTitle": "Komentarz",
+    "emptyTitle": "Brak węzłów",
+    "emptyText": "Ten graf jest pusty. Dodane do niego węzły pojawią się tutaj.",
+    "counts": {
+      "nodes": {
+        "one": "{n} węzeł",
+        "few": "{n} węzły",
+        "many": "{n} węzłów",
+        "other": "{n} węzłów"
+      },
+      "connections": {
+        "one": "{n} połączenie",
+        "few": "{n} połączenia",
+        "many": "{n} połączeń",
+        "other": "{n} połączeń"
+      },
+      "frames": {
+        "one": "{n} ramka",
+        "few": "{n} ramki",
+        "many": "{n} ramek",
+        "other": "{n} ramek"
+      },
+      "selected": {
+        "one": "zaznaczono {n} węzeł",
+        "few": "zaznaczono {n} węzły",
+        "many": "zaznaczono {n} węzłów",
+        "other": "zaznaczono {n} węzłów"
+      }
+    },
+    "frame": {
+      "untitled": "Bez tytułu",
+      "fallbackName": "bez tytułu",
+      "titleField": "Tytuł ramki",
+      "description": "Ramka {title}"
+    },
+    "node": {
+      "description": "Węzeł {title}",
+      "typedDescription": "{title}, węzeł typu {type}",
+      "inputPort": "Wejście {label}, {type}",
+      "outputPort": "Wyjście {label}, {type}"
+    },
+    "links": {
+      "notConnected": "niepołączone",
+      "connectedTo": "połączone z: {ports}",
+      "outputTo": "wyjście {port} połączone z: {ports}",
+      "inputsConnected": {
+        "one": "połączone wejścia: {connected} z {n}",
+        "few": "połączone wejścia: {connected} z {n}",
+        "many": "połączone wejścia: {connected} z {n}",
+        "other": "połączone wejścia: {connected} z {n}"
+      },
+      "outputsNotConnected": {
+        "one": "wyjście niepołączone",
+        "few": "wyjścia niepołączone",
+        "many": "wyjścia niepołączone",
+        "other": "wyjścia niepołączone"
+      }
+    },
+    "announce": {
+      "connected": "Połączono port {from} z portem {to}",
+      "frame": "Ramka {name}",
+      "deleted": "Usunięto: {items}",
+      "deletedTwo": "Usunięto: {first} i {second}",
+      "deletedThree": "Usunięto: {first}, {second} i {third}",
+      "selectedNodes": {
+        "one": "Zaznaczono {n} węzeł",
+        "few": "Zaznaczono {n} węzły",
+        "many": "Zaznaczono {n} węzłów",
+        "other": "Zaznaczono {n} węzłów"
+      },
+      "nothingToDisconnect": "Nie ma czego rozłączyć",
+      "removedConnections": {
+        "one": "Usunięto {n} połączenie",
+        "few": "Usunięto {n} połączenia",
+        "many": "Usunięto {n} połączeń",
+        "other": "Usunięto {n} połączeń"
+      },
+      "moved": "Przesunięto: {name}",
+      "movedWith": "Przesunięto ramkę {name} i {nodes}",
+      "movedBoth": "Przesunięto: {nodes} i {frames}",
+      "zoom": "Powiększenie {percent}",
+      "fitSelection": "Dopasowano widok do zaznaczenia, powiększenie {percent}",
+      "fitGraph": "Dopasowano widok do grafu, powiększenie {percent}",
+      "undone": "Cofnięto",
+      "redone": "Ponowiono",
+      "nothingToUndo": "Nie ma czego cofnąć",
+      "nothingToRedo": "Nie ma czego ponowić",
+      "nodeEmpty": "{title}: brak portów i pól",
+      "enteredInput": "W węźle {title}: wejście {port}",
+      "enteredOutput": "W węźle {title}: wyjście {port}",
+      "enteredFields": "W węźle {title}: pola",
+      "input": "wejście {port}",
+      "output": "wyjście {port}",
+      "fields": "pola",
+      "leftNode": "Opuszczono węzeł {name}",
+      "noFields": "Brak pól",
+      "noCompatiblePorts": "Brak portów zgodnych z portem {port}",
+      "connecting": "Łączenie portu {from}: {to}, 1 z {count}",
+      "candidate": "{port}, {index} z {count}",
+      "selectToFrame": "Zaznacz węzły, które chcesz objąć ramką",
+      "framed": {
+        "one": "Objęto ramką {n} węzeł; Enter zmienia tytuł ramki",
+        "few": "Objęto ramką {n} węzły; Enter zmienia tytuł ramki",
+        "many": "Objęto ramką {n} węzłów; Enter zmienia tytuł ramki",
+        "other": "Objęto ramką {n} węzłów; Enter zmienia tytuł ramki"
+      },
+      "renamedFrame": "Nowy tytuł ramki: {title}",
+      "nothingToCopy": "Nie zaznaczono niczego do skopiowania",
+      "tooDeepToCopy": "Nie można skopiować: wartości są zbyt głęboko zagnieżdżone",
+      "nothingToPaste": "Nie ma czego wkleić",
+      "nothingToDuplicate": "Nie zaznaczono niczego do zduplikowania",
+      "copied": "Skopiowano: {items}",
+      "copiedTwo": "Skopiowano: {nodes} i {frames}",
+      "cut": "Wycięto: {items}",
+      "cutTwo": "Wycięto: {nodes} i {frames}",
+      "pasted": "Wklejono: {items}",
+      "pastedTwo": "Wklejono: {nodes} i {frames}",
+      "duplicated": "Zduplikowano: {items}",
+      "duplicatedTwo": "Zduplikowano: {nodes} i {frames}",
+      "noNodeTypes": "Schemat nie zawiera typów węzłów, które można dodać",
+      "addNode": "Dodaj węzeł",
+      "addNodeFor": "Dodaj węzeł do portu {port}",
+      "added": "Dodano węzeł {title}",
+      "addedConnected": "Dodano węzeł {title} połączony z portem {port}",
+      "selected": "{name}: zaznaczono",
+      "notSelected": "{name}: odznaczono",
+      "selectionCleared": "Odznaczono wszystko",
+      "frameSize": "Ramka {name}: {width} na {height}",
+      "portNotConnected": "Port {port} nie jest połączony",
+      "disconnected": "Rozłączono port {port}",
+      "connectionCancelled": "Anulowano łączenie",
+      "cancelled": "Anulowano",
+      "movingConnection": "Przenoszenie połączenia z portu {port}",
+      "connectionKept": "Połączenie bez zmian",
+      "movedConnection": "Przeniesiono połączenie do portu {port}",
+      "resized": "Zmieniono rozmiar ramki {name}"
+    }
+  },
+  "menus": {
+    "addNode": "Dodaj węzeł",
+    "addNodeMenu": "Menu dodawania węzła",
+    "searchPlaceholder": "Szukaj typów węzłów",
+    "noMatch": "Brak pasujących typów węzłów",
+    "otherCategory": "Inne",
+    "copy": "Kopiuj",
+    "cut": "Wytnij",
+    "duplicate": "Duplikuj",
+    "disconnect": "Rozłącz",
+    "frameSelection": "Obejmij ramką",
+    "delete": "Usuń",
+    "rename": "Zmień tytuł",
+    "selectContents": "Zaznacz zawartość",
+    "deleteFrame": "Usuń ramkę",
+    "zoomIn": "Powiększ (+)",
+    "zoomOut": "Pomniejsz (−)",
+    "fit": "Dopasuj widok (F)",
+    "minimap": "Minimapa grafu",
+    "nodeActions": "Akcje węzła",
+    "connectionActions": "Akcje połączenia",
+    "frameActions": "Akcje ramki"
+  }
+}

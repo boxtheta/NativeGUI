@@ -32,7 +32,7 @@ import org.gradle.plugins.signing.Sign
 // Credentials come from Gradle properties (~/.gradle/gradle.properties, or ORG_GRADLE_PROJECT_<name> in the
 // environment) or the environment, never from a file of this project:
 //   boxtheta.registryToken                                       the additional registry's publish token, sent as the
-//                                                                header `Authorization: token <value>`; else the
+//                                                                header `Authorization: Bearer <value>`; else the
 //                                                                environment variable named by the Gradle property
 //                                                                `boxtheta.registryTokenEnv` (default
 //                                                                BOXTHETA_REGISTRY_TOKEN)
@@ -232,7 +232,7 @@ publishing {
                 val token = providers.gradleProperty("boxtheta.registryToken").orElse(providers.environmentVariable(tokenEnv))
                 credentials(HttpHeaderCredentials::class) {
                     name = "Authorization"
-                    value = token.map { "token $it" }.orNull
+                    value = token.map { "Bearer $it" }.orNull
                 }
                 authentication { create<HttpHeaderAuthentication>("header") }
             }

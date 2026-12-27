@@ -13,11 +13,11 @@ import org.boxtheta.ui.components.Skeleton
 import org.boxtheta.ui.components.SkeletonWidth
 import org.boxtheta.ui.gallery.BtStackLayout
 import org.boxtheta.ui.gallery.GalleryPage
+import org.boxtheta.ui.gallery.ReducedMotion
 import org.boxtheta.ui.gallery.StatesSection
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtSpace
 import org.boxtheta.ui.theme.BtText
-import org.boxtheta.ui.theme.BtTheme
 
 val SkeletonPage = GalleryPage(
     name = "Skeleton",
@@ -70,7 +70,7 @@ fun SkeletonStates() {
             }
         }
         StatesSection("Reduced motion: no pulse") {
-            BtTheme(dark = Bt.isDark, reducedMotion = true) { Sample("reduced motion") { Skeleton(lines = 3) } }
+            ReducedMotion { Sample("reduced motion") { Skeleton(lines = 3) } }
         }
     }
 }

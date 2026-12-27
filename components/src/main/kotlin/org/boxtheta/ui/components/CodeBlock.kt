@@ -61,15 +61,18 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.boxtheta.ui.components.primitives.InDirection
 import org.boxtheta.ui.components.primitives.btCssTextAdvance
 import org.boxtheta.ui.components.primitives.btCssTextWidth
 import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.forValue
 import org.boxtheta.ui.components.primitives.rememberBtCssStrut
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtRadius
@@ -93,8 +96,8 @@ internal object CodeBlockSpec {
     const val NUMBER_CH = 3
     /** bundle.js: "Copied" shows for 1.6 s after a copy. */
     const val COPIED_MILLIS = 1600L
-    const val COPY = "Copy"
-    const val COPIED = "Copied"
+    val COPY: String get() = Texts.controls.codeBlock.copyButton
+    val COPIED: String get() = Texts.controls.codeBlock.copiedButton
     /** Chrome scrolls a focused scroller by 40 px per arrow key press. */
     val ArrowStep = 40.dp
     /** `pre` keeps tabs at `tab-size: 8`. */
@@ -125,7 +128,8 @@ internal object CodeBlockSpec {
  * puts [code] on the clipboard (`LocalClipboard`) and reads "Copied" for 1.6 s. [lineNumbers] numbers the lines
  * in `ink-faint`; the numbers cannot be selected. The code is selectable and never wraps: a long line scrolls
  * the block sideways, and then the block is a Tab stop whose Left and Right arrows scroll it by 40 px.
- * [copyInteractionSource] receives the Copy button's hover and focus.
+ * [copyInteractionSource] receives the Copy button's hover and focus. Code runs from left to right in a right-to-left
+ * layout too; the header is mirrored.
  */
 @Composable
 public fun CodeBlock(
@@ -149,7 +153,8 @@ public fun CodeBlock(
             .clip(RoundedCornerShape(BtRadius.radiusMd - BtStroke.strokeHairline)),
     ) {
         if (filename != null || language != null) CodeHead(code, filename, language, copyInteractionSource)
-        CodePre(code, lineNumbers)
+        // Code runs from left to right in any layout, its line numbers at the left; only the head is mirrored.
+        InDirection(LayoutDirection.Ltr) { CodePre(code, lineNumbers) }
     }
 }
 
@@ -180,7 +185,7 @@ private fun CodeHead(code: String, filename: String?, language: String?, copyInt
         val file = filename.orEmpty()
         BtText(
             file, Modifier.btProbe("bt-code-file").btCssTextWidth(file, fileStyle),
-            style = fileStyle, color = c.ink, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible,
+            style = fileStyle.forValue(), color = c.ink, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible,
         )
         Spacer(Modifier.width(BtSpace.space3))
         Spacer(Modifier.weight(1f))

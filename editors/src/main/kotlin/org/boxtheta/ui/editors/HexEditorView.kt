@@ -129,6 +129,9 @@ public class HexEditorView(
     /** What the Find and Go to fields hold, and what they report ("Not found", "Wrapped to the start"; an offset error). */
     public var findQuery: String by mutableStateOf("")
     public var findMessage: String? by mutableStateOf(null)
+
+    /** The [findMessage] that says nothing was found, as it was said, so that it can be told from the others. */
+    internal var notFound: String? by mutableStateOf(null)
     public var gotoText: String by mutableStateOf("")
     public var gotoError: String? by mutableStateOf(null)
 

@@ -10,7 +10,7 @@ public sealed interface TableCsvResult {
 
     /** The text is not CSV: one-based [line] and [column] of the problem, and the [message]. */
     public data class Failure(val line: Int, val column: Int, val message: String) : TableCsvResult {
-        override fun toString(): String = "line $line, column $column: $message"
+        override fun toString(): String = Texts.table.csv.failure(line = line, column = column, message = message)
     }
 
     /** The table, or throws [IllegalArgumentException] with the failure. */
@@ -128,7 +128,7 @@ public object TableCsv {
                 val qCol = i - lineStart + 1
                 i++
                 while (true) {
-                    if (i >= n) return Parsed.Bad(TableCsvResult.Failure(qLine, qCol, "a quoted field is not closed"))
+                    if (i >= n) return Parsed.Bad(TableCsvResult.Failure(qLine, qCol, Texts.table.csv.quoteNotClosed))
                     val q = text[i]
                     if (q == '"') {
                         if (i + 1 < n && text[i + 1] == '"') { field.append('"'); i += 2; continue }
@@ -145,7 +145,7 @@ public object TableCsv {
                     i++
                 }
                 if (i < n && text[i] != sep && text[i] != '\r' && text[i] != '\n') {
-                    return Parsed.Bad(TableCsvResult.Failure(line, i - lineStart + 1, "text after a closing quote"))
+                    return Parsed.Bad(TableCsvResult.Failure(line, i - lineStart + 1, Texts.table.csv.textAfterQuote))
                 }
                 atFieldStart = false
                 pendingRecord = true

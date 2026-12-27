@@ -60,6 +60,9 @@ import org.boxtheta.ui.components.primitives.LocalFieldMaxWidth
 import org.boxtheta.ui.components.primitives.btCssTextWidth
 import org.boxtheta.ui.components.primitives.btIntrinsicWidth
 import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.forValue
+import org.boxtheta.ui.components.primitives.forWords
+import org.boxtheta.ui.components.primitives.mirroredInRtl
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtSpace
 import org.boxtheta.ui.theme.BtText
@@ -146,7 +149,7 @@ public fun Textarea(
 
     val source = interactionSource ?: remember { MutableInteractionSource() }
     val focused by source.collectIsFocusedAsState()
-    val textStyle = (if (mono) Bt.type.data else Bt.type.bodySm).merge(TextStyle(lineHeight = TextareaSpec.LineHeight, color = c.ink))
+    val textStyle = (if (mono) Bt.type.data.forValue(current) else Bt.type.bodySm.forWords(current)).merge(TextStyle(lineHeight = TextareaSpec.LineHeight, color = c.ink))
 
     val density = LocalDensity.current
     val focusManager = LocalFocusManager.current
@@ -230,7 +233,7 @@ public fun Textarea(
                 }
                 if (maxLength != null) {
                     val count = "${current.length} / $maxLength"
-                    val countStyle = Bt.type.code.merge(TextStyle(fontSize = TextareaSpec.CountFontSize, lineHeight = TextareaSpec.CountLineHeight))
+                    val countStyle = Bt.type.code.merge(TextStyle(fontSize = TextareaSpec.CountFontSize, lineHeight = TextareaSpec.CountLineHeight)).forValue()
                     BtText(
                         count,
                         Modifier
@@ -251,7 +254,10 @@ public fun Textarea(
     }
 }
 
-/** The bottom-right resize grip (`resize: vertical`): drag it to change the height; the pointer shows a resize cursor. */
+/**
+ * The resize grip in the bottom corner at the end (`resize: vertical`): drag it to change the height; the pointer shows
+ * a resize cursor.
+ */
 @Composable
 private fun ResizeGrip(modifier: Modifier, onDrag: (Float) -> Unit) {
     val ink = Bt.colors.inkMuted
@@ -270,8 +276,10 @@ private fun ResizeGrip(modifier: Modifier, onDrag: (Float) -> Unit) {
                         drawRect(ink, Offset(endX - (squares - i) * px, bottom - (i + 1) * px), Size(px, px))
                     }
                 }
-                stroke(TextareaSpec.GRIP_LONG, right)
-                stroke(TextareaSpec.GRIP_SHORT, right)
+                mirroredInRtl {
+                    stroke(TextareaSpec.GRIP_LONG, right)
+                    stroke(TextareaSpec.GRIP_SHORT, right)
+                }
             },
     )
 }

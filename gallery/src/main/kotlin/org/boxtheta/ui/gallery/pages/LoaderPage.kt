@@ -23,13 +23,13 @@ import org.boxtheta.ui.components.LoaderSize
 import org.boxtheta.ui.components.LoaderVariant
 import org.boxtheta.ui.gallery.BtStackLayout
 import org.boxtheta.ui.gallery.GalleryPage
+import org.boxtheta.ui.gallery.ReducedMotion
 import org.boxtheta.ui.gallery.StatesSection
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtRadius
 import org.boxtheta.ui.theme.BtSpace
 import org.boxtheta.ui.theme.BtStroke
 import org.boxtheta.ui.theme.BtText
-import org.boxtheta.ui.theme.BtTheme
 import org.boxtheta.ui.theme.LocalBtContentColor
 
 val LoaderPage = GalleryPage(
@@ -102,7 +102,7 @@ fun LoaderStates() {
             }
         }
         StatesSection("Reduced motion: the outer parts fade (1.6 s) instead of turning (headless renders hold t = 0)") {
-            BtTheme(dark = Bt.isDark, reducedMotion = true) {
+            ReducedMotion {
                 Row(horizontalArrangement = Arrangement.spacedBy(BtSpace.space6), verticalAlignment = Alignment.CenterVertically) {
                     Loader()
                     Loader(variant = LoaderVariant.Tile)

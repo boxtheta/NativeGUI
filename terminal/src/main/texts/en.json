@@ -1,0 +1,29 @@
+{
+  "terminal": {
+    "status": {
+      "notConnected": "Not connected",
+      "connecting": "Connecting",
+      "connected": "Connected",
+      "disconnected": "Disconnected",
+      "error": "Error"
+    },
+    "defaultTitle": "Terminal",
+    "connectButton": "Connect",
+    "reconnectButton": "Reconnect",
+    "hint": "{enter} to type, {leave} to leave",
+    "@hint": "In the header of a terminal. {enter} and {leave} are drawn as key caps with the texts of enterKey and leaveKeys.",
+    "enterKey": "Enter",
+    "@enterKey": "Short name of the Enter key, as printed on keys.",
+    "leaveKeys": "Shift+Esc",
+    "@leaveKeys": "Short names of the keys that leave the terminal, as printed on keys.",
+    "connectionFailed": "Connection failed: {url}",
+    "closedWithCode": "Closed with code {code}",
+    "@closedWithCode": "A connection was closed; {code} is a WebSocket close code.",
+    "closedWithReason": "Closed with code {code}: {reason}",
+    "@closedWithReason": "{code} is a WebSocket close code; {reason} is what the server said.",
+    "commands": "Commands: {names}",
+    "@commands": "Answer of the help command; {names} are command names.",
+    "commandNotFound": "{name}: command not found",
+    "@commandNotFound": "{name} is what was typed."
+  }
+}

@@ -399,9 +399,9 @@ public final class org/boxtheta/ui/graph/GraphEditKt {
 
 public final class org/boxtheta/ui/graph/GraphEditorDefaults {
 	public static final field $stable I
-	public static final field FRAME_TITLE Ljava/lang/String;
 	public static final field INSTANCE Lorg/boxtheta/ui/graph/GraphEditorDefaults;
-	public static final field LABEL Ljava/lang/String;
+	public final fun getFRAME_TITLE ()Ljava/lang/String;
+	public final fun getLABEL ()Ljava/lang/String;
 }
 
 public final class org/boxtheta/ui/graph/GraphEditorKt {
@@ -668,25 +668,25 @@ public final class org/boxtheta/ui/graph/GraphJsonResult$Success : org/boxtheta/
 
 public final class org/boxtheta/ui/graph/GraphMenuText {
 	public static final field $stable I
-	public static final field ADD_NODE Ljava/lang/String;
-	public static final field ADD_NODE_MENU Ljava/lang/String;
-	public static final field COPY Ljava/lang/String;
-	public static final field CUT Ljava/lang/String;
-	public static final field DELETE Ljava/lang/String;
-	public static final field DELETE_FRAME Ljava/lang/String;
-	public static final field DISCONNECT Ljava/lang/String;
-	public static final field DUPLICATE Ljava/lang/String;
-	public static final field FIT Ljava/lang/String;
-	public static final field FRAME_SELECTION Ljava/lang/String;
 	public static final field INSTANCE Lorg/boxtheta/ui/graph/GraphMenuText;
-	public static final field MINIMAP Ljava/lang/String;
-	public static final field NO_MATCH Ljava/lang/String;
-	public static final field OTHER_CATEGORY Ljava/lang/String;
-	public static final field RENAME Ljava/lang/String;
-	public static final field SEARCH_PLACEHOLDER Ljava/lang/String;
-	public static final field SELECT_CONTENTS Ljava/lang/String;
-	public static final field ZOOM_IN Ljava/lang/String;
-	public static final field ZOOM_OUT Ljava/lang/String;
+	public final fun getADD_NODE ()Ljava/lang/String;
+	public final fun getADD_NODE_MENU ()Ljava/lang/String;
+	public final fun getCOPY ()Ljava/lang/String;
+	public final fun getCUT ()Ljava/lang/String;
+	public final fun getDELETE ()Ljava/lang/String;
+	public final fun getDELETE_FRAME ()Ljava/lang/String;
+	public final fun getDISCONNECT ()Ljava/lang/String;
+	public final fun getDUPLICATE ()Ljava/lang/String;
+	public final fun getFIT ()Ljava/lang/String;
+	public final fun getFRAME_SELECTION ()Ljava/lang/String;
+	public final fun getMINIMAP ()Ljava/lang/String;
+	public final fun getNO_MATCH ()Ljava/lang/String;
+	public final fun getOTHER_CATEGORY ()Ljava/lang/String;
+	public final fun getRENAME ()Ljava/lang/String;
+	public final fun getSEARCH_PLACEHOLDER ()Ljava/lang/String;
+	public final fun getSELECT_CONTENTS ()Ljava/lang/String;
+	public final fun getZOOM_IN ()Ljava/lang/String;
+	public final fun getZOOM_OUT ()Ljava/lang/String;
 }
 
 public final class org/boxtheta/ui/graph/GraphNode {

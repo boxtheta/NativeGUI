@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.boxtheta.ui.components.primitives.btCssTextWidth
 import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.forValue
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtRadius
 import org.boxtheta.ui.theme.BtText
@@ -59,7 +60,7 @@ public fun Badge(modifier: Modifier = Modifier, tone: BadgeTone = BadgeTone.Neut
     val c = Bt.colors
     val ground = if (tone == BadgeTone.Signal) c.signalSoft else c.surfaceSunken
     val ink = if (tone == BadgeTone.Signal) c.signal else c.inkMuted
-    val style = Bt.type.data.merge(TextStyle(fontSize = BadgeSpec.FontSize, lineHeight = BadgeSpec.FontSize, fontWeight = BadgeSpec.Weight))
+    val style = Bt.type.data.merge(TextStyle(fontSize = BadgeSpec.FontSize, lineHeight = BadgeSpec.FontSize, fontWeight = BadgeSpec.Weight)).forValue()
     Box(
         modifier
             .btProbe("bt-badge")

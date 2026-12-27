@@ -61,12 +61,14 @@ import org.boxtheta.ui.components.primitives.TypeAhead
 import org.boxtheta.ui.components.primitives.btOverlayEnter
 import org.boxtheta.ui.components.primitives.btOverlaySurface
 import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.forValue
 import org.boxtheta.ui.components.primitives.rememberTypeAhead
 import org.boxtheta.ui.components.primitives.revealItem
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtSpace
 import org.boxtheta.ui.theme.BtStroke
 import org.boxtheta.ui.theme.BtText
+import org.boxtheta.ui.theme.LocalBtTextStyle
 
 /**
  * One choice of a [Select] (`index.d.ts` Option): the [value] reported by `onChange`, the [label] shown,
@@ -97,7 +99,7 @@ private object SelectSpec {
     val HintWeight = FontWeight(400)
 
     /** The open list's content description. */
-    fun listDescription(label: String): String = "$label options"
+    fun listDescription(label: String): String = Texts.controls.select.list(label = label)
 }
 
 /**
@@ -218,7 +220,7 @@ public fun Select(
     }
 
     // The box is as wide as the widest option, like a native select (`padding-right` leaves room for the caret).
-    val textStyle = Bt.type.data
+    val textStyle = Bt.type.data.forValue()
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
     val widest = remember(labels, placeholder, textStyle, density) {
@@ -304,14 +306,15 @@ public fun Select(
                                 {
                                     BtText(
                                         h,
-                                        style = Bt.type.code.merge(TextStyle(fontSize = SelectSpec.HintFontSize, fontWeight = SelectSpec.HintWeight)),
+                                        style = Bt.type.code.merge(TextStyle(fontSize = SelectSpec.HintFontSize, fontWeight = SelectSpec.HintWeight)).forValue(),
                                         color = c.inkFaint,
                                         maxLines = 1,
                                     )
                                 }
                             },
                         ) {
-                            BtText(o.label, Modifier.weight(1f), maxLines = 1)
+                            // set as the field will show it
+                            BtText(o.label, Modifier.weight(1f), style = LocalBtTextStyle.current!!.forValue(), maxLines = 1)
                         }
                     }
                 }

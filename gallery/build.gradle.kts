@@ -12,10 +12,12 @@ dependencies {
 
 // The pages that need the editors module and those that need the graph module live in source folders of their own,
 // src/editors/kotlin and src/graph/kotlin, because the kiosk gallery (kiosk/) compiles src/main/kotlin without
-// those modules.
+// those modules. So do the pages of components that open windows of their own (src/multiwindow/kotlin: Dock), which
+// the kiosk, one window, leaves out.
 kotlin.sourceSets.named("main") {
     kotlin.srcDir("src/editors/kotlin")
     kotlin.srcDir("src/graph/kotlin")
+    kotlin.srcDir("src/multiwindow/kotlin")
 }
 
 val mainClassName = "org.boxtheta.ui.gallery.MainKt"

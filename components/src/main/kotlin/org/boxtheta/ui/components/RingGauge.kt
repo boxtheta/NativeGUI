@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import org.boxtheta.ui.components.primitives.btCssLineBox
 import org.boxtheta.ui.components.primitives.btCssTextWidth
 import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.forValue
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtMotion
 import org.boxtheta.ui.theme.BtSpace
@@ -85,7 +86,7 @@ internal object RingSpec {
     fun valueSize(size: RingGaugeSize): Pair<TextUnit, TextUnit> = if (size == RingGaugeSize.Lg) 14.sp to 20.sp else 12.sp to 16.sp
 
     const val DASH = "—"
-    const val NO_READING = "No reading"
+    val NO_READING: String get() = Texts.gauge.noReading
     const val UNIT = "%"
 
     /** bundle.js: the share of [max] in percent, clamped to 0–100. */
@@ -202,7 +203,7 @@ private fun RingFigure(size: RingGaugeSize, figure: String, unit: Boolean) {
     val style = Bt.type.data.merge(TextStyle(fontSize = fs, lineHeight = lh, fontWeight = RingSpec.PctWeight))
     Row(
         Modifier.btProbe("bt-ring-pct").size(RingSpec.dial(size).dp),
-        horizontalArrangement = Arrangement.Center,
+        horizontalArrangement = Arrangement.Absolute.spacedBy(RingSpec.UnitGap, Alignment.CenterHorizontally), // "76%" in any layout
         verticalAlignment = Alignment.CenterVertically,
     ) {
         BtText(
@@ -215,7 +216,7 @@ private fun RingFigure(size: RingGaugeSize, figure: String, unit: Boolean) {
             val unitStyle = Bt.type.data.merge(TextStyle(fontSize = RingSpec.UnitFontSize, lineHeight = lh, fontWeight = RingSpec.UnitWeight))
             BtText(
                 RingSpec.UNIT,
-                Modifier.padding(start = RingSpec.UnitGap).btProbe("bt-ring-unit").btCssLineBox(lh).btCssTextWidth(RingSpec.UNIT, unitStyle),
+                Modifier.btProbe("bt-ring-unit").btCssLineBox(lh).btCssTextWidth(RingSpec.UNIT, unitStyle),
                 style = unitStyle, color = Bt.colors.inkFaint, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible,
             )
         }
@@ -229,7 +230,7 @@ private fun RingText(size: RingGaugeSize, label: String?, value: String?) {
         TextStyle(fontSize = RingSpec.LabelFontSize, lineHeight = RingSpec.LabelLineHeight, letterSpacing = RingSpec.LABEL_TRACKING_EM.em),
     )
     val (vs, vl) = RingSpec.valueSize(size)
-    val valueStyle = Bt.type.data.merge(TextStyle(fontSize = vs, lineHeight = vl))
+    val valueStyle = Bt.type.data.merge(TextStyle(fontSize = vs, lineHeight = vl)).forValue()
     // aria-hidden: the meter already carries the label and the value.
     Column(Modifier.btProbe("bt-ring-text").width(IntrinsicSize.Max).clearAndSetSemantics { }) {
         if (label != null) {

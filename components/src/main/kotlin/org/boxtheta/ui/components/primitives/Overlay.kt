@@ -36,6 +36,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.boundsInParent
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
@@ -298,6 +299,44 @@ public fun PositionedOverlay(
     val dismiss = rememberFocusReturn(open, returnFocus, returnOnOutsideClick = false, onDismissRequest)
     if (!open) return
     OverlayPopup(level, focusable, positionProvider, dismissOnOutsideClick, dismiss, onKeyEvent, content)
+}
+
+/** The size of a [PassThroughOverlay]'s content, which its popup does not report. */
+private class PassThroughContent {
+    var size: IntSize by mutableStateOf(IntSize.Zero)
+}
+
+/**
+ * A floating layer that takes neither pointer nor key input (CSS `pointer-events: none`): what lies under it stays
+ * hovered and gets the clicks and the wheel. [positionProvider] places it (as in [PositionedOverlay]) and keeps it
+ * inside the window itself.
+ *
+ * Compose sends a popup every pointer event inside its bounds, whether or not its content handles input, so this one
+ * reports empty bounds and draws its content beyond them. The content is measured with the window's size as its limit.
+ */
+@Composable
+internal fun PassThroughOverlay(
+    open: Boolean,
+    positionProvider: PopupPositionProvider,
+    level: OverlayLevel,
+    content: @Composable () -> Unit,
+) {
+    if (!open) return
+    val measured = remember { PassThroughContent() }
+    val provider = remember(positionProvider) {
+        object : PopupPositionProvider {
+            // The size is read here, in the popup's placement: a change of it places the popup again.
+            override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize, layoutDirection: LayoutDirection, popupContentSize: IntSize): IntOffset =
+                positionProvider.calculatePosition(anchorBounds, windowSize, layoutDirection, measured.size)
+        }
+    }
+    OverlayPopup(level, focusable = false, provider, dismissOnOutsideClick = false, onDismiss = {}, onKeyEvent = null) {
+        Layout(content) { measurables, constraints ->
+            val placeables = measurables.map { it.measure(constraints.copy(minWidth = 0, minHeight = 0)) }
+            measured.size = IntSize(placeables.maxOfOrNull { it.width } ?: 0, placeables.maxOfOrNull { it.height } ?: 0)
+            layout(0, 0) { placeables.forEach { it.place(0, 0) } }
+        }
+    }
 }
 
 /**

@@ -58,7 +58,7 @@ public fun Bracket(
                 Modifier.btProbe("bt-bracket-body").layout { m, c ->
                     // A block box: as wide as the frame's content even when its own content is narrower.
                     val p = m.measure(c.copy(minWidth = 0))
-                    layout(maxOf(p.width, c.minWidth), p.height) { p.place(0, 0) }
+                    layout(maxOf(p.width, c.minWidth), p.height) { p.placeRelative(0, 0) }
                 },
                 content = content,
             )

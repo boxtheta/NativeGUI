@@ -17,7 +17,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.withFrameNanos
@@ -27,16 +26,15 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.boxtheta.ui.components.ScrollArea
 import org.boxtheta.ui.components.ScrollAxes
 import org.boxtheta.ui.components.Scrollbar
 import org.boxtheta.ui.gallery.BtStackLayout
 import org.boxtheta.ui.gallery.GalleryPage
+import org.boxtheta.ui.gallery.RightToLeft
 import org.boxtheta.ui.gallery.StatesSection
 import org.boxtheta.ui.testkit.BtSceneInput
 import org.boxtheta.ui.testkit.ForcedState
@@ -201,7 +199,7 @@ fun ScrollAreaStates() {
             }
         }
         StatesSection("Right to left: the vertical bar is on the left, the horizontal thumb starts on the right") {
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+            RightToLeft {
                 ScrollArea(Modifier.width(440.dp).height(120.dp).framedArea(), axes = ScrollAxes.Both) { RegisterGrid() }
             }
         }

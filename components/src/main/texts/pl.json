@@ -1,0 +1,231 @@
+{
+  "controls": {
+    "button": {
+      "busy": "Zajęte",
+      "working": "W toku"
+    },
+    "codeBlock": {
+      "copyButton": "Kopiuj",
+      "copiedButton": "Skopiowano"
+    },
+    "combobox": {
+      "noMatch": "Brak wyników"
+    },
+    "contextMenu": {
+      "label": "Menu kontekstowe"
+    },
+    "descriptionList": {
+      "copy": "Kopiuj"
+    },
+    "loader": {
+      "loading": "Wczytywanie"
+    },
+    "spinner": {
+      "loading": "Wczytywanie"
+    },
+    "matrixSpinner": {
+      "loading": "Wczytywanie"
+    },
+    "numberField": {
+      "decreaseButton": "Zmniejsz",
+      "increaseButton": "Zwiększ"
+    },
+    "searchField": {
+      "clearButton": "Wyczyść"
+    },
+    "splitPane": {
+      "label": "Zmień rozmiar paneli"
+    },
+    "statusBar": {
+      "label": "Pasek stanu"
+    },
+    "switch": {
+      "on": "WŁ",
+      "off": "WYŁ"
+    },
+    "select": {
+      "list": "Opcje: {label}"
+    },
+    "tag": {
+      "remove": "Usuń tag {name}",
+      "removeTag": "Usuń tag"
+    },
+    "toast": {
+      "dismissButton": "Zamknij"
+    },
+    "tree": {
+      "expanded": "Rozwinięte",
+      "collapsed": "Zwinięte",
+      "loading": "Wczytywanie",
+      "position": "Poziom {level}, {position} z {size}",
+      "rename": "Zmień nazwę elementu {name}"
+    }
+  },
+  "dock": {
+    "defaultLabel": "Obszar paneli",
+    "empty": "Brak otwartych paneli",
+    "close": "Zamknij",
+    "float": "Odepnij",
+    "dock": "Zadokuj",
+    "moveLeft": "Przenieś na lewo",
+    "moveRight": "Przenieś na prawo",
+    "moveTop": "Przenieś na górę",
+    "moveBottom": "Przenieś na dół",
+    "moveNext": "Przenieś do następnej grupy",
+    "movePrevious": "Przenieś do poprzedniej grupy",
+    "menuLabel": "Menu panelu",
+    "closePanel": "Zamknij panel {title}",
+    "floatPanel": "Odepnij panel {title}",
+    "dockPanel": "Zadokuj panel {title}",
+    "tabGroup": "Grupa panelu {title}"
+  },
+  "gauge": {
+    "noSignal": "Brak sygnału",
+    "noSignalCritical": "Brak sygnału, czujnik krytyczny",
+    "noSignalCriticalAcknowledged": "Brak sygnału, czujnik krytyczny, potwierdzono",
+    "noReading": "Brak odczytu",
+    "status": {
+      "nominal": "W normie",
+      "caution": "Uwaga",
+      "fault": "Awaria",
+      "standby": "Gotowość",
+      "info": "Informacja"
+    }
+  },
+  "keyboard": {
+    "backspaceKey": "Backspace",
+    "clearKey": "Wyczyść",
+    "enterKey": "Enter",
+    "shiftKey": "Shift",
+    "showKey": "Pokaż",
+    "hideKey": "Ukryj",
+    "showPasswordName": "Pokaż hasło",
+    "hidePasswordName": "Ukryj hasło",
+    "caretLeftName": "Kursor w lewo",
+    "caretRightName": "Kursor w prawo",
+    "spaceName": "Spacja",
+    "numbersName": "Cyfry i symbole",
+    "lettersName": "Litery",
+    "exponentName": "Wykładnik e",
+    "minusName": "Minus",
+    "plusName": "Plus",
+    "decimalPointName": "Kropka dziesiętna",
+    "shiftOnState": "Włączony",
+    "shiftLockedState": "Caps Lock",
+    "numericPrompt": "Wpisz liczbę (na przykład 1.2e-3):",
+    "textPrompt": "Wpisz tekst:",
+    "cancelButton": "Anuluj",
+    "useValueButton": "Wstaw wartość",
+    "useTextButton": "Wstaw tekst",
+    "error": {
+      "noValue": "Wpisz wartość.",
+      "notANumber": "To nie jest liczba.",
+      "atLeast": "Co najmniej {min}.",
+      "atMost": "Co najwyżej {max}.",
+      "wholeNumbersOnly": "Tylko liczby całkowite.",
+      "atMostDecimals": {
+        "one": "Co najwyżej {n} miejsce po przecinku.",
+        "few": "Co najwyżej {n} miejsca po przecinku.",
+        "many": "Co najwyżej {n} miejsc po przecinku.",
+        "other": "Co najwyżej {n} miejsc po przecinku."
+      },
+      "steps": "Dozwolone wartości co {step}, począwszy od {base}."
+    },
+    "hint": {
+      "fromTo": "Od {min} do {max}",
+      "atLeast": "Co najmniej {min}",
+      "atMost": "Co najwyżej {max}",
+      "step": "krok {step}",
+      "wholeNumbers": "liczby całkowite",
+      "decimals": {
+        "one": "{n} miejsce po przecinku",
+        "few": "{n} miejsca po przecinku",
+        "many": "{n} miejsc po przecinku",
+        "other": "{n} miejsc po przecinku"
+      }
+    }
+  },
+  "keys": {
+    "ctrl": "Ctrl",
+    "alt": "Alt",
+    "shift": "Shift",
+    "meta": "Meta",
+    "left": "Lewo",
+    "right": "Prawo",
+    "up": "Góra",
+    "down": "Dół",
+    "enter": "Enter",
+    "esc": "Esc",
+    "tab": "Tab",
+    "space": "Spacja",
+    "del": "Del",
+    "backspace": "Backspace",
+    "home": "Home",
+    "end": "End",
+    "pageUp": "PgUp",
+    "pageDown": "PgDn",
+    "ins": "Ins"
+  },
+  "navigation": {
+    "currentPage": "Bieżąca strona",
+    "breadcrumbs": {
+      "label": "Ścieżka nawigacji"
+    },
+    "pagination": {
+      "label": "Strony",
+      "previousButton": "← Poprzednia",
+      "nextButton": "Następna →",
+      "page": "Strona {number}"
+    },
+    "sidebar": {
+      "label": "Sekcje"
+    },
+    "stepper": {
+      "label": "Postęp",
+      "done": "{step} (gotowe)",
+      "currentStep": "Bieżący krok"
+    },
+    "shell": {
+      "menuButton": "Menu",
+      "drawerTitle": "Nawigacja"
+    },
+    "menuBar": {
+      "collapsedTitle": "Menu"
+    },
+    "toolbar": {
+      "moreButton": "Więcej"
+    }
+  },
+  "table": {
+    "sortedAscending": "Posortowano rosnąco",
+    "sortedDescending": "Posortowano malejąco",
+    "notSorted": "Bez sortowania",
+    "toneSignal": "Wyróżnione",
+    "toneOk": "OK",
+    "toneWarning": "Ostrzeżenie",
+    "toneFault": "Awaria",
+    "inkMuted": "Wyszarzone",
+    "inkFaint": "Blade",
+    "struckThrough": "Przekreślone",
+    "columnWidth": "Szerokość {width}",
+    "sortAndWidth": "{sort}, szerokość {width}",
+    "widenColumn": "Poszerz kolumnę",
+    "narrowColumn": "Zwęź kolumnę",
+    "fitColumn": "Dopasuj kolumnę do zawartości",
+    "multipleSelection": {
+      "one": "Wybór wielokrotny, zaznaczono {count} wiersz",
+      "few": "Wybór wielokrotny, zaznaczono {count} wiersze",
+      "many": "Wybór wielokrotny, zaznaczono {count} wierszy",
+      "other": "Wybór wielokrotny, zaznaczono {count} wierszy"
+    }
+  },
+  "window": {
+    "minimize": "Minimalizuj",
+    "maximize": "Maksymalizuj",
+    "restore": "Przywróć",
+    "close": "Zamknij",
+    "menu": "Menu okna",
+    "dialogClose": "Zamknij",
+    "drawerClose": "Zamknij"
+  }
+}

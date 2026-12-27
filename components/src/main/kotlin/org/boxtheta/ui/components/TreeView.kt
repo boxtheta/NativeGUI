@@ -70,6 +70,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.CollectionInfo
 import androidx.compose.ui.semantics.CollectionItemInfo
 import androidx.compose.ui.semantics.collapse
@@ -89,6 +90,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.CoroutineScope
@@ -100,8 +102,11 @@ import org.boxtheta.ui.components.primitives.LocalProbeRecorder
 import org.boxtheta.ui.components.primitives.TypeAhead
 import org.boxtheta.ui.components.primitives.btProbe
 import org.boxtheta.ui.components.primitives.btSelectionMark
+import org.boxtheta.ui.components.primitives.forValue
 import org.boxtheta.ui.components.primitives.rememberTypeAhead
 import org.boxtheta.ui.components.primitives.revealItem
+import org.boxtheta.ui.components.primitives.startEdgeInWindow
+import org.boxtheta.ui.components.primitives.startOffset
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtRadius
 import org.boxtheta.ui.theme.BtSize
@@ -177,11 +182,11 @@ internal object TreeViewSpec {
     val InputHeight = 22.dp
     val InputWeight = FontWeight(400)
 
-    const val EXPANDED = "Expanded"
-    const val COLLAPSED = "Collapsed"
-    const val LOADING = "Loading"
-    fun position(level: Int, pos: Int, size: Int): String = "Level $level, $pos of $size"
-    fun renameLabel(label: String): String = "Rename $label"
+    val EXPANDED: String get() = Texts.controls.tree.expanded
+    val COLLAPSED: String get() = Texts.controls.tree.collapsed
+    val LOADING: String get() = Texts.controls.tree.loading
+    fun position(level: Int, pos: Int, size: Int): String = Texts.controls.tree.position(level = level, position = pos, size = size)
+    fun renameLabel(label: String): String = Texts.controls.tree.rename(name = label)
 }
 
 /**
@@ -262,7 +267,7 @@ internal fun flattenTree(nodes: List<TreeNode>, expanded: Set<String>, loaded: M
 private fun DrawScope.drawAncestorTrunks(row: TreeRow, color: Color) {
     val w = TreeLineSpec.Width.toPx()
     for (j in 2 until row.level) {
-        if (row.continues[j]) drawRect(color, Offset(TreeLineSpec.trunkX(j - 1).toPx(), 0f), Size(w, size.height))
+        if (row.continues[j]) drawRect(color, startOffset(TreeLineSpec.trunkX(j - 1).toPx(), w), Size(w, size.height))
     }
 }
 
@@ -272,9 +277,9 @@ private fun DrawScope.drawOwnLines(row: TreeRow, opens: Boolean, color: Color) {
     val w = TreeLineSpec.Width.toPx()
     val x = TreeLineSpec.trunkX(row.level - 1).toPx()
     val last = !row.continues[row.level]
-    drawRect(color, Offset(x, 0f), Size(w, if (last) TreeLineSpec.LastTrunkHeight.toPx() else size.height))
-    val branch = if (opens) TreeLineSpec.BranchToGlyph else TreeLineSpec.BranchToLabel
-    drawRect(color, Offset(x, TreeLineSpec.BranchTop.toPx()), Size(branch.toPx(), w))
+    drawRect(color, startOffset(x, w), Size(w, if (last) TreeLineSpec.LastTrunkHeight.toPx() else size.height))
+    val branch = (if (opens) TreeLineSpec.BranchToGlyph else TreeLineSpec.BranchToLabel).toPx()
+    drawRect(color, startOffset(x, branch, TreeLineSpec.BranchTop.toPx()), Size(branch, w))
 }
 
 /**
@@ -283,14 +288,16 @@ private fun DrawScope.drawOwnLines(row: TreeRow, opens: Boolean, color: Color) {
  * children, labels in the code face with [mono], and a count badge for [TreeNode.count].
  *
  * The tree is one Tab stop and selection follows focus: ↑/↓/Home/End move by visible row skipping disabled nodes;
- * → opens a node, then steps to its first child; ← closes, then steps to the parent; Enter and double-click call
+ * → opens a node, then steps to its first child; ← closes, then steps to the parent (the other way round in a
+ * right-to-left layout, where the children stand to the left); Enter and double-click call
  * [onActivate] (double-click also opens or closes); typing jumps to the next matching label. Selection
  * ([selectedId], null = uncontrolled from [defaultSelectedId]) and expansion ([expandedIds], null = uncontrolled
  * from [defaultExpandedIds]) report through [onSelect] and [onExpandedChange]. A node with `hasChildren` and no
  * children calls [loadChildren] when it first opens and shows a Spinner until it returns; a failed load is retried
  * the next time the node opens. With [onRename], F2 edits the label (Enter commits, Esc or leaving cancels). With
  * [onMove], rows can be dragged onto another node (not onto themselves or below themselves): `onMove(id, parentId)`.
- * [onContextMenu] gets the node id and the window position (px) on right click, the context-menu key or Shift+F10.
+ * [onContextMenu] gets the node id and the window position (px) on right click, the context-menu key or Shift+F10:
+ * the pointer, or the row's lower corner at its start.
  * [renderLabel] replaces a label's text. The tree never edits [nodes]: the app applies renames and moves.
  * [loader] (library extension) reloads loaded children on request: see [TreeViewLoader].
  */
@@ -316,6 +323,7 @@ public fun TreeView(
     state: LazyListState = rememberLazyListState(),
     loader: TreeViewLoader? = null,
 ) {
+    val layout = LocalLayoutDirection.current
     val c = Bt.colors
     val scope = rememberCoroutineScope()
     var innerSelected by remember { mutableStateOf(defaultSelectedId) }
@@ -447,10 +455,10 @@ public fun TreeView(
         while (i in flat.rows.indices && flat.rows[i].node.disabled) i += dir
         if (i in flat.rows.indices) pick(flat.rows[i].node.id)
     }
-    fun rowBottomLeftInWindow(id: String): Offset? {
+    fun rowCornerInWindow(id: String): Offset? {
         val coords = treeCoords ?: return null
         val item = state.layoutInfo.visibleItemsInfo.firstOrNull { it.key == id } ?: return null
-        return coords.localToWindow(Offset(0f, (item.offset + item.size).toFloat()))
+        return coords.startEdgeInWindow((item.offset + item.size).toFloat(), layout)
     }
     fun endRename(commit: Boolean, value: String, refocus: Boolean) {
         val id = renaming ?: return
@@ -467,17 +475,20 @@ public fun TreeView(
         if (i < 0) return false
         val r = flat.rows[i]
         val n = r.node
+        // The children stand further from the start: → goes to them, ← in a right-to-left layout.
+        val inwards = if (layout == LayoutDirection.Rtl) Key.DirectionLeft else Key.DirectionRight
+        val outwards = if (layout == LayoutDirection.Rtl) Key.DirectionRight else Key.DirectionLeft
         when {
             e.key == Key.DirectionDown -> go(i + 1, 1)
             e.key == Key.DirectionUp -> go(i - 1, -1)
             e.key == Key.MoveHome -> go(0, 1)
             e.key == Key.MoveEnd -> go(flat.rows.lastIndex, -1)
-            e.key == Key.DirectionRight -> if (canOpen(n, loaded) && !isOpen(n, expanded, loaded)) open(n) else if (isOpen(n, expanded, loaded)) go(i + 1, 1)
-            e.key == Key.DirectionLeft -> if (isOpen(n, expanded, loaded)) close(n) else if (r.parent != null) pick(r.parent)
+            e.key == inwards -> if (canOpen(n, loaded) && !isOpen(n, expanded, loaded)) open(n) else if (isOpen(n, expanded, loaded)) go(i + 1, 1)
+            e.key == outwards -> if (isOpen(n, expanded, loaded)) close(n) else if (r.parent != null) pick(r.parent)
             e.key == Key.Enter || e.key == Key.NumPadEnter -> onActivate?.invoke(n.id)
             e.key == Key.F2 && onRename != null && !n.disabled -> renaming = n.id
             (e.key == Key.Menu || (e.key == Key.F10 && e.isShiftPressed)) && onContextMenu != null ->
-                rowBottomLeftInWindow(n.id)?.let { onContextMenu(n.id, it) }
+                rowCornerInWindow(n.id)?.let { onContextMenu(n.id, it) }
             TypeAhead.typeAheadChar(e) != null -> {
                 val j = typeAhead.onKey(e, flat.rows.map { it.node.label }, i) { !flat.rows[it].node.disabled }
                 if (j >= 0) pick(flat.rows[j].node.id)
@@ -512,8 +523,8 @@ public fun TreeView(
     }
 
     val type = Bt.type
-    val textStyle = remember(mono, type) {
-        val base = if (mono) type.code else type.bodySm
+    val textStyle = remember(mono, type, layout) {
+        val base = if (mono) type.code.forValue(layout) else type.bodySm
         base.merge(TextStyle(lineHeight = TreeViewSpec.LineHeight))
     }
 
@@ -842,7 +853,7 @@ private fun RenameField(
         value = value,
         onValueChange = { value = it },
         singleLine = true,
-        textStyle = style.merge(TextStyle(fontWeight = TreeViewSpec.InputWeight, color = c.ink)),
+        textStyle = style.merge(TextStyle(fontWeight = TreeViewSpec.InputWeight, color = c.ink)).forValue(value.text),
         cursorBrush = SolidColor(c.ink),
         modifier = modifier
             .height(TreeViewSpec.InputHeight)

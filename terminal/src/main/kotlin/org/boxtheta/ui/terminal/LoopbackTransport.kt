@@ -18,7 +18,7 @@ internal class LoopbackTransport(
     private val line = StringBuilder()
 
     private val commands: Map<String, (List<String>) -> String> = LinkedHashMap<String, (List<String>) -> String>().apply {
-        put("help") { _ -> "Commands: " + this.keys.sorted().joinToString(", ") }
+        put("help") { _ -> Texts.terminal.commands(names = this.keys.sorted().joinToString(", ")) }
         put("echo") { args -> args.joinToString(" ") }
         put("clear") { _ -> CLEAR }
         putAll(commands)
@@ -81,7 +81,7 @@ internal class LoopbackTransport(
     private fun run(input: String): String {
         val parts = input.trim().split(WHITESPACE).filter { it.isNotEmpty() }
         val name = parts.firstOrNull() ?: return ""
-        val command = commands[name] ?: return "$name: command not found"
+        val command = commands[name] ?: return Texts.terminal.commandNotFound(name = name)
         return command(parts.drop(1))
     }
 

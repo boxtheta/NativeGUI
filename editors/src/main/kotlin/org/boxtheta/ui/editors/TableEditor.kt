@@ -295,9 +295,9 @@ private fun TableEditorImpl(
 private fun TableEmpty(ctl: TableController) {
     Box(Modifier.fillMaxWidth().padding(org.boxtheta.ui.theme.BtSpace.space3)) {
         EmptyState(
-            "No columns",
-            if (ctl.structureColumns) "Add a column to start." else "This table has no columns.",
-            action = if (ctl.structureColumns) ({ Button("Add column", { ctl.insertColumn(0) }, size = ButtonSize.Sm) }) else null,
+            Texts.table.empty.title,
+            if (ctl.structureColumns) Texts.table.empty.addHint else Texts.table.empty.lockedHint,
+            action = if (ctl.structureColumns) ({ Button(Texts.table.toolbar.addColumn, { ctl.insertColumn(0) }, size = ButtonSize.Sm) }) else null,
         )
     }
 }
@@ -404,11 +404,12 @@ private fun TableGridBody(
     val activeProblem = if (view.row < table.rowCount && activeCol != null) table.problemAt(view.row, view.column) else null
     val summary = buildString {
         append("${TableWords.rows(table.rowCount)}, ${TableWords.columns(table.columnCount)}; ")
-        if (view.row >= table.rowCount) append("new row line, ${activeCol?.name ?: ""}")
-        else append("$activeName, ${activeCol?.name}: ${activeText.ifEmpty { "empty" }}")
-        if (activeProblem != null) append(", invalid: $activeProblem")
-        if (view.editing) append(", editing")
-        if (sel.rows > 1 || sel.columns > 1) append("; ${TableWords.cells(sel.rows, sel.columns)} selected")
+        if (view.row >= table.rowCount) append(Texts.table.summary.newRowLine(column = activeCol?.name ?: ""))
+        else if (activeText.isEmpty()) append(Texts.table.summary.emptyCell(cell = activeName, column = activeCol?.name.toString()))
+        else append("$activeName, ${activeCol?.name}: $activeText")
+        if (activeProblem != null) append(", " + Texts.table.summary.invalid(problem = activeProblem))
+        if (view.editing) append(", " + Texts.table.summary.editing)
+        if (sel.rows > 1 || sel.columns > 1) append("; " + Texts.table.summary.selected(cells = TableWords.cells(sel.rows, sel.columns)))
     }
     val announcement = view.announcement
 
@@ -670,7 +671,7 @@ private fun DrawScope.drawTable(ctl: TableController, geo: TableGeometry, styles
                     val shown: String?
                     val color: Color
                     when {
-                        isNew -> { shown = if (k == 0) "New row" else null; color = c.inkFaint }
+                        isNew -> { shown = if (k == 0) Texts.table.cell.newRow else null; color = c.inkFaint }
                         showMark -> { shown = null; color = c.ink }
                         text!!.isEmpty() -> { shown = col.type.placeholder; color = c.inkFaint }
                         problem != null -> { shown = oneLine(text); color = c.fault }
@@ -690,7 +691,7 @@ private fun DrawScope.drawTable(ctl: TableController, geo: TableGeometry, styles
             drawRect(c.line, Offset(left, bottom - hair), Size(w - left, hair))
         }
         if (ctl.lines == 0) {
-            val layout = measurer.measure("No rows", styles.plain.copy(color = c.inkFaint))
+            val layout = measurer.measure(Texts.table.empty.noRows, styles.plain.copy(color = c.inkFaint))
             drawText(layout, topLeft = Offset(left + geo.pad, bodyTop + ((geo.row - layout.size.height) / 2).roundToInt()))
         }
     }
@@ -790,14 +791,16 @@ private fun TableCells(ctl: TableController, geo: TableGeometry, styles: TableSt
                 val text = if (isNew) "" else table.cell(r, k)
                 val problem = if (isNew) null else col.check(text)
                 val bool = col.type is TableColumnType.Boolean && problem == null && !isNew
+                // Asked for here, while composing, so that a change of language reaches the node.
+                val name = if (isNew) Texts.table.cell.newRowNamed(column = col.name) else "${ctl.cellName(r, k)}, ${col.name}"
+                val said = when {
+                    bool -> name
+                    text.isEmpty() -> Texts.table.cell.empty(name = name)
+                    else -> "$name: $text"
+                }
                 Box(
                     Modifier.clearAndSetSemantics {
-                        val name = if (isNew) "New row, ${col.name}" else "${ctl.cellName(r, k)}, ${col.name}"
-                        contentDescription = when {
-                            bool -> name
-                            text.isEmpty() -> "$name: empty"
-                            else -> "$name: $text"
-                        }
+                        contentDescription = said
                         collectionItemInfo = CollectionItemInfo(rowIndex = r + 1, rowSpan = 1, columnIndex = k, columnSpan = 1)
                         selected = !isNew && r in sel.top..sel.bottom && k in sel.left..sel.right
                         if (bool) toggleableState = ToggleableState(TableColumnType.Boolean.isChecked(text))
@@ -869,6 +872,7 @@ private fun TableCellEditor(ctl: TableController, geo: TableGeometry, styles: Ta
     if (col.type is TableColumnType.Choice) {
         val type = col.type
         val current = if (view.row < table.rowCount) table.cell(view.row, k) else ""
+        val listLabel = Texts.table.choiceListLabel(column = col.name)
         Box(Modifier.offset { IntOffset(x, y) }.requiredSize(cw, ch)) {
             AnchoredOverlay(
                 open = view.choiceOpen,
@@ -881,7 +885,7 @@ private fun TableCellEditor(ctl: TableController, geo: TableGeometry, styles: Ta
                         .widthIn(min = max(cw.value, TableEditorSpec.ChoiceMinWidth.value).dp)
                         .width(IntrinsicSize.Max)
                         .padding(vertical = org.boxtheta.ui.theme.BtSpace.space1)
-                        .semantics { contentDescription = "${col.name} options" },
+                        .semantics { contentDescription = listLabel },
                 ) {
                     type.options.forEachIndexed { i, o ->
                         ListBoxRow(
@@ -910,10 +914,13 @@ private fun TableHeaders(ctl: TableController, geo: TableGeometry, styles: Table
         content = {
             for (k in cols) {
                 val col = table.columns[k]
+                val required = if (col.required) ", " + Texts.table.header.required else ""
+                val locked = if (!col.editable) ", " + Texts.table.header.readOnly else ""
+                val said = "${col.name}, ${col.type.typeName}$required$locked"
                 Box(
                     Modifier.clearAndSetSemantics {
                         heading()
-                        contentDescription = "${col.name}, ${col.type.typeName}" + (if (col.required) ", required" else "") + (if (!col.editable) ", read only" else "")
+                        contentDescription = said
                         collectionItemInfo = CollectionItemInfo(rowIndex = 0, rowSpan = 1, columnIndex = k, columnSpan = 1)
                     },
                 )
@@ -927,6 +934,7 @@ private fun TableHeaders(ctl: TableController, geo: TableGeometry, styles: Table
     val k = view.renaming ?: return
     if (k !in geo.x.indices) return
     val requester = remember { androidx.compose.ui.focus.FocusRequester() }
+    val nameFieldLabel = Texts.table.header.nameFieldLabel
     LaunchedEffect(k) { runCatching { requester.requestFocus() } }
     Box(
         Modifier
@@ -954,7 +962,7 @@ private fun TableHeaders(ctl: TableController, geo: TableGeometry, styles: Table
                         else -> false
                     }
                 }
-                .semantics { contentDescription = "Column name" },
+                .semantics { contentDescription = nameFieldLabel },
             textStyle = styles.plain.copy(color = c.ink),
             singleLine = true,
             cursorBrush = SolidColor(c.signal),
@@ -972,37 +980,48 @@ private fun TableMenu(ctl: TableController) {
         val cols = ctl.structureColumns
         val onData = view.row < ctl.table.rowCount
         if (rows) {
-            add(MenuItem.Action("insert-above", "Insert row above", enabled = onData && ctl.canAddRows))
-            add(MenuItem.Action("insert-below", "Insert row below", enabled = ctl.canAddRows))
+            add(MenuItem.Action("insert-above", Texts.table.menu.insertRowAbove, enabled = onData && ctl.canAddRows))
+            add(MenuItem.Action("insert-below", Texts.table.menu.insertRowBelow, enabled = ctl.canAddRows))
         }
         if (cols) {
-            add(MenuItem.Action("insert-left", "Insert column left"))
-            add(MenuItem.Action("insert-right", "Insert column right"))
+            add(MenuItem.Action("insert-left", Texts.table.menu.insertColumnLeft))
+            add(MenuItem.Action("insert-right", Texts.table.menu.insertColumnRight))
         }
         if (rows || cols) add(MenuItem.Separator)
         if (rows) {
-            add(MenuItem.Action("move-up", "Move rows up", shortcut = "Alt+↑", enabled = onData && view.selection.top > 0))
-            add(MenuItem.Action("move-down", "Move rows down", shortcut = "Alt+↓", enabled = onData && view.selection.bottom < ctl.table.rowCount - 1))
+            add(MenuItem.Action("move-up", Texts.table.menu.moveRowsUp, shortcut = "Alt+↑", enabled = onData && view.selection.top > 0))
+            add(MenuItem.Action(
+                "move-down",
+                Texts.table.menu.moveRowsDown,
+                shortcut = "Alt+↓",
+                enabled = onData && view.selection.bottom < ctl.table.rowCount - 1,
+            ))
             add(MenuItem.Separator)
         }
         if (ctl.editable) {
-            add(MenuItem.Action("copy", "Copy", enabled = onData))
-            add(MenuItem.Action("paste", "Paste"))
-            add(MenuItem.Action("clear", "Clear cells", enabled = onData))
+            add(MenuItem.Action("copy", Texts.table.menu.copy, enabled = onData))
+            add(MenuItem.Action("paste", Texts.table.menu.paste))
+            add(MenuItem.Action("clear", Texts.table.menu.clearCells, enabled = onData))
         } else {
-            add(MenuItem.Action("copy", "Copy", enabled = onData))
+            add(MenuItem.Action("copy", Texts.table.menu.copy, enabled = onData))
         }
         if (cols) {
             add(MenuItem.Separator)
-            add(MenuItem.Action("rename", "Rename column…"))
+            add(MenuItem.Action("rename", Texts.table.menu.renameColumn))
             val current = ctl.table.columns.getOrNull(view.column)?.type
-            for ((id, name) in listOf("text" to "text", "number" to "number", "choice" to "choice", "checkbox" to "checkbox")) {
-                add(MenuItem.Action("type-$id", "Type: $name", enabled = current !is TableColumnType.Custom && current?.typeName != name))
+            val types = listOf(
+                Triple("text", Texts.table.menu.typeText, current is TableColumnType.Text),
+                Triple("number", Texts.table.menu.typeNumber, current is TableColumnType.Number),
+                Triple("choice", Texts.table.menu.typeChoice, current is TableColumnType.Choice),
+                Triple("checkbox", Texts.table.menu.typeCheckbox, current is TableColumnType.Boolean),
+            )
+            for ((id, name, isCurrent) in types) {
+                add(MenuItem.Action("type-$id", name, enabled = current !is TableColumnType.Custom && !isCurrent))
             }
         }
         if (rows || cols) add(MenuItem.Separator)
-        if (rows) add(MenuItem.Action("delete-rows", "Delete rows", danger = true, enabled = onData))
-        if (cols) add(MenuItem.Action("delete-columns", "Delete columns", danger = true))
+        if (rows) add(MenuItem.Action("delete-rows", Texts.table.menu.deleteRows, danger = true, enabled = onData))
+        if (cols) add(MenuItem.Action("delete-columns", Texts.table.menu.deleteColumns, danger = true))
     }.dropLastWhile { it is MenuItem.Separator }
     ContextMenu(
         items,
@@ -1029,7 +1048,7 @@ private fun TableMenu(ctl: TableController) {
                 else -> if (id.startsWith("type-")) ctl.retype(view.column, id.removePrefix("type-"))
             }
         },
-        label = "Table actions",
+        label = Texts.table.menu.label,
     )
 }
 
@@ -1045,24 +1064,56 @@ private fun TableToolbar(
 ) {
     val view = ctl.view
     val onData = view.row < ctl.table.rowCount
-    Toolbar("$label tools") {
+    Toolbar(Texts.table.toolbar.toolsLabel(label = label)) {
         // Read-only hides the editing controls; disabled keeps them (dimmed with the editor, and the controller
         // refuses every edit while disabled) so the layout does not jump.
         if (!ctl.readOnly) {
-            IconButton("Undo", { ctl.undo() }, size = ButtonSize.Sm, enabled = canUndo) { BtText("↩") }
-            IconButton("Redo", { ctl.redo() }, size = ButtonSize.Sm, enabled = canRedo) { BtText("↪") }
+            IconButton(Texts.table.toolbar.undo, { ctl.undo() }, size = ButtonSize.Sm, enabled = canUndo) { BtText("↩") }
+            IconButton(Texts.table.toolbar.redo, { ctl.redo() }, size = ButtonSize.Sm, enabled = canRedo) { BtText("↪") }
             if (ctl.rowsEditable || ctl.columnsEditable) Separator()
-            if (ctl.rowsEditable) Button("Add row", { ctl.insertRows(if (onData) min(view.selection.bottom, ctl.table.rowCount - 1) + 1 else ctl.table.rowCount) }, variant = ButtonVariant.Ghost, size = ButtonSize.Sm, enabled = ctl.canAddRows)
-            if (ctl.columnsEditable) Button("Add column", { ctl.insertColumn(if (ctl.table.columnCount == 0) 0 else view.selection.right + 1) }, variant = ButtonVariant.Ghost, size = ButtonSize.Sm)
-            if (ctl.rowsEditable || ctl.columnsEditable) Button("Delete", { ctl.deleteSelection() }, variant = ButtonVariant.Ghost, size = ButtonSize.Sm, enabled = ctl.table.columnCount > 0 && (onData || ctl.columnsSelected))
+            if (ctl.rowsEditable) Button(
+                Texts.table.toolbar.addRow,
+                { ctl.insertRows(if (onData) min(view.selection.bottom, ctl.table.rowCount - 1) + 1 else ctl.table.rowCount) },
+                variant = ButtonVariant.Ghost,
+                size = ButtonSize.Sm,
+                enabled = ctl.canAddRows,
+            )
+            if (ctl.columnsEditable) Button(
+                Texts.table.toolbar.addColumn,
+                { ctl.insertColumn(if (ctl.table.columnCount == 0) 0 else view.selection.right + 1) },
+                variant = ButtonVariant.Ghost,
+                size = ButtonSize.Sm,
+            )
+            if (ctl.rowsEditable || ctl.columnsEditable) Button(
+                Texts.table.toolbar.delete,
+                { ctl.deleteSelection() },
+                variant = ButtonVariant.Ghost,
+                size = ButtonSize.Sm,
+                enabled = ctl.table.columnCount > 0 && (onData || ctl.columnsSelected),
+            )
             if (ctl.rowsEditable) {
-                IconButton("Move rows up (Alt+↑)", { ctl.moveRows(-1) }, size = ButtonSize.Sm, enabled = onData && view.selection.top > 0) { BtText(BtGlyphs.ARROW_UP) }
-                IconButton("Move rows down (Alt+↓)", { ctl.moveRows(1) }, size = ButtonSize.Sm, enabled = onData && view.selection.bottom < ctl.table.rowCount - 1) { BtText(BtGlyphs.ARROW_DOWN) }
+                IconButton(
+                    Texts.table.toolbar.moveRowsUp,
+                    { ctl.moveRows(-1) },
+                    size = ButtonSize.Sm,
+                    enabled = onData && view.selection.top > 0,
+                ) { BtText(BtGlyphs.ARROW_UP) }
+                IconButton(
+                    Texts.table.toolbar.moveRowsDown,
+                    { ctl.moveRows(1) },
+                    size = ButtonSize.Sm,
+                    enabled = onData && view.selection.bottom < ctl.table.rowCount - 1,
+                ) { BtText(BtGlyphs.ARROW_DOWN) }
             }
         }
         Spacer()
-        if (onImportRequest != null && !ctl.readOnly) Button("Import CSV", onImportRequest, variant = ButtonVariant.Ghost, size = ButtonSize.Sm)
-        if (onExportRequest != null) Button("Export", onExportRequest, variant = ButtonVariant.Ghost, size = ButtonSize.Sm)
+        if (onImportRequest != null && !ctl.readOnly) Button(
+            Texts.table.toolbar.importCsv,
+            onImportRequest,
+            variant = ButtonVariant.Ghost,
+            size = ButtonSize.Sm,
+        )
+        if (onExportRequest != null) Button(Texts.table.toolbar.export, onExportRequest, variant = ButtonVariant.Ghost, size = ButtonSize.Sm)
     }
 }
 
@@ -1074,12 +1125,16 @@ private fun TableStatus(ctl: TableController) {
     val sel = view.selection
     val problem = table.firstProblem
     val items = buildList {
-        val cell = if (table.columnCount == 0) "—" else if (view.row >= table.rowCount) "new row" else ctl.cellName(view.row, view.column)
-        add(StatusBarItem("Cell", if (view.editing) "$cell · editing" else cell, id = "cell"))
-        add(StatusBarItem("Selection", TableWords.cells(sel.rows, sel.columns), id = "selection"))
-        if (problem != null) add(StatusBarItem("Invalid", { BtText(problem.describe(ctl.firstRowNumber), color = Bt.colors.fault, maxLines = 1) }, id = "invalid"))
+        val cell = if (table.columnCount == 0) "—" else if (view.row >= table.rowCount) Texts.table.status.newRow else ctl.cellName(view.row, view.column)
+        add(StatusBarItem(Texts.table.status.cell, if (view.editing) Texts.table.status.editing(cell = cell) else cell, id = "cell"))
+        add(StatusBarItem(Texts.table.status.selection, TableWords.cells(sel.rows, sel.columns), id = "selection"))
+        if (problem != null) add(StatusBarItem(
+            Texts.table.status.invalid,
+            { BtText(problem.describe(ctl.firstRowNumber), color = Bt.colors.fault, maxLines = 1) },
+            id = "invalid",
+        ))
         view.message?.let { m -> add(StatusBarItem(null, { BtText(m, color = Bt.colors.fault, maxLines = 1) }, id = "message")) }
         add(StatusBarItem(null, "${TableWords.rows(table.rowCount)}, ${TableWords.columns(table.columnCount)}", id = "size", align = StatusBarAlign.End))
     }
-    StatusBar(items, label = "Table editor status")
+    StatusBar(items, label = Texts.table.status.label)
 }

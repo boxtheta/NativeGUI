@@ -158,6 +158,10 @@ fun DataTableStates() {
                 caption = "captionInset = true: inset by the cells' padding (space-3) on both sides.",
             )
         }
+        StatesSection("dense (library extension): 24 dp rows for a tool panel, the header's too; a StatusPill makes its row 28.5 dp, a Badge fits. onSelectBy says what selected the row") {
+            DenseValues()
+            DataTable(regressionColumns, regressionRows, rowId = { it.id }, selectedId = "t2", dense = true)
+        }
         StatesSection("Empty") {
             DataTable(paramColumns, emptyList(), rowId = { it.id }, caption = "No parameters.")
         }
@@ -232,6 +236,30 @@ private fun ResizableValues() {
         columnWidths = widths,
         onColumnWidthsChange = { widths = it },
         caption = "columnWidths = " + widths.entries.joinToString(", ", "{", "}") { (k, v) -> "$k: ${v.value.toInt()} dp" },
+    )
+}
+
+/** Dense rows with everything that is drawn on a row, and what the last selection was made by. */
+@Composable
+private fun DenseValues() {
+    var selected by remember { mutableStateOf<Any?>("path") }
+    var by by remember { mutableStateOf("—") }
+    DataTable(
+        listOf(
+            DataTableColumn<RegValue>("name", "Name", { it.name }, sortable = true),
+            DataTableColumn("type", "Type", { it.type }, render = { _, r ->
+                Row(horizontalArrangement = Arrangement.spacedBy(BtSpace.space2), verticalAlignment = Alignment.CenterVertically) {
+                    Badge(if (r.type == "REG_DWORD") "32" else "SZ")
+                    DataTableCellText(r.type)
+                }
+            }),
+            DataTableColumn("data", "Data", { it.data }, mono = true),
+        ),
+        styledValues, rowId = { it.id },
+        selectedId = selected, onSelectBy = { id, cause -> selected = id; by = cause.name },
+        rowStyle = { it.style },
+        dense = true,
+        caption = "Selected ${selected ?: "—"} by: $by. A click, the keys that move and a row's menu are told apart.",
     )
 }
 

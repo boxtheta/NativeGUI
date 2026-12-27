@@ -183,11 +183,14 @@ internal fun GraphNodeView(
     val width = ctl.geometry.nodeWidth(node).dp
     val typeTitle = type?.title ?: node.type
 
+    val said = if (node.title == typeTitle) Texts.graph.node.description(title = node.title)
+    else Texts.graph.node.typedDescription(title = node.title, type = typeTitle)
+
     Box(
         modifier
             .onSizeChanged { ctl.sizes.set(id, it.height / density) }
             .semantics {
-                contentDescription = if (node.title == typeTitle) "${node.title} node" else "${node.title}, $typeTitle node"
+                contentDescription = said
                 links?.description?.takeIf { it.isNotEmpty() }?.let { stateDescription = it }
                 this.selected = selected
             }
@@ -262,12 +265,14 @@ private fun PortLabel(
     val cursor by remember(key) { derivedStateOf { ctl.cursorPort == key && ctl.canvasFocused } }
     val input = direction == PortDirection.Input
     val typeLabel = schema.portType(port.type).label
-    val state = links?.ports?.get(key) ?: "not connected"
+    val state = links?.ports?.get(key) ?: Texts.graph.links.notConnected
+    val said = if (input) Texts.graph.node.inputPort(label = port.label, type = typeLabel)
+    else Texts.graph.node.outputPort(label = port.label, type = typeLabel)
     BtText(
         port.label,
         modifier
             .semantics {
-                contentDescription = "${if (input) "Input" else "Output"} ${port.label}, $typeLabel"
+                contentDescription = said
                 stateDescription = state
                 selected = cursor
             }

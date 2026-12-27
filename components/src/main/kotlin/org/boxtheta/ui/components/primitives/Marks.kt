@@ -31,7 +31,8 @@ import kotlin.math.floor
 /**
  * The selection mark of rows (`.bt-row-selected`, `.bt-combo-option[data-active]`, `.bt-menu-item:hover`,
  * `.bt-treeview-item[aria-selected]`, `.bt-sidebar-link[aria-current]`): `signal-soft` ground and a
- * `stroke-bracket` `signal` edge on the left (`box-shadow: inset 2px 0 0 var(--signal)`).
+ * `stroke-bracket` `signal` edge at the start, the left (`box-shadow: inset 2px 0 0 var(--signal)`) or in a
+ * right-to-left layout the right.
  */
 @Composable
 public fun Modifier.btSelectionMark(active: Boolean): Modifier {
@@ -39,7 +40,10 @@ public fun Modifier.btSelectionMark(active: Boolean): Modifier {
     val edge = Bt.colors.signal
     return this
         .background(Bt.colors.signalSoft)
-        .drawBehind { drawRect(edge, size = Size(BtStroke.strokeBracket.toPx(), size.height)) }
+        .drawBehind {
+            val w = BtStroke.strokeBracket.toPx()
+            drawRect(edge, startOffset(0f, w), Size(w, size.height))
+        }
 }
 
 /** The system's glyphs, all from JetBrains Mono (design-system README, Iconography). */
@@ -63,7 +67,8 @@ public object BtGlyphs {
 /**
  * One glyph from [BtGlyphs] (or any text) set in JetBrains Mono with `line-height: 1`, as bundle.css sets
  * glyph spans (e.g. `.bt-pill-glyph`). [fontSize] defaults to the surrounding text size; decorative, so it
- * carries no semantics (the component states the meaning in words).
+ * carries no semantics (the component states the meaning in words). One that points to the right points to the left
+ * in a right-to-left layout: [BtGlyphs.ARROW_RIGHT], [BtGlyphs.ARROW_UP_RIGHT] and [BtGlyphs.DISCLOSURE_CLOSED].
  */
 @Composable
 public fun Glyph(glyph: String, modifier: Modifier = Modifier, fontSize: TextUnit = TextUnit.Unspecified, color: Color = Color.Unspecified) {
@@ -73,6 +78,7 @@ public fun Glyph(glyph: String, modifier: Modifier = Modifier, fontSize: TextUni
         glyph,
         modifier
             .clearAndSetSemantics { }
+            .then(if (glyph in pointingRight) Modifier.mirroredInRtl() else Modifier)
             // Skia keeps the font's ascent + descent when line-height is below it; CSS gives a line box of
             // exactly line-height with the glyph centred (negative half-leading), so clip the box to it.
             .layout { measurable, constraints ->
@@ -87,7 +93,12 @@ public fun Glyph(glyph: String, modifier: Modifier = Modifier, fontSize: TextUni
     )
 }
 
-/** Caret directions as the CSS `rotate()` of `.bt-caret` (down is the default 45deg). */
+private val pointingRight = setOf(BtGlyphs.ARROW_RIGHT, BtGlyphs.ARROW_UP_RIGHT, BtGlyphs.DISCLOSURE_CLOSED)
+
+/**
+ * Caret directions as the CSS `rotate()` of `.bt-caret` (down is the default 45deg), in a left-to-right layout: in a
+ * right-to-left one a [Caret] is mirrored, so that [Right], towards the end, points to the left.
+ */
 public enum class CaretDirection(public val cssAngle: Float) { Down(45f), Right(-45f), Up(225f), Left(135f) }
 
 /** `.bt-caret` geometry (bundle.css): a 6×6 box with 1.5px right and bottom borders, rotated; margin -3px 2px 0 2px. */
@@ -102,6 +113,7 @@ private object CaretSpec {
  * The chevron of `.bt-caret`: an L of two 1.5px borders rotated by [angle] (CSS degrees; see [CaretDirection]),
  * about 10×6 px of ink. Its layout box is the CSS margin box (11.5 × 4.5 px; 11 × 4 at 1x, where the border is
  * 1px as in the browser), so it lines up with text like the reference; animate [angle] to turn it (Sidebar groups, Select open state).
+ * It is mirrored in a right-to-left layout: the caret of a closed group or a submenu then points to the left.
  */
 @Composable
 public fun Caret(modifier: Modifier = Modifier, color: Color = Bt.colors.inkMuted, angle: Float = CaretDirection.Down.cssAngle) {
@@ -126,7 +138,7 @@ public fun Caret(modifier: Modifier = Modifier, color: Color = Bt.colors.inkMute
                     lineTo(s - b, top + s - b)
                     close()
                 }
-                rotate(angle, pivot = Offset(s / 2, top + s / 2)) { drawPath(path, color) }
+                mirroredInRtl { rotate(angle, pivot = Offset(s / 2, top + s / 2)) { drawPath(path, color) } }
             },
     )
 }

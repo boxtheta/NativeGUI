@@ -11,15 +11,16 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -44,12 +45,14 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import org.boxtheta.ui.components.primitives.BtGlyphs
 import org.boxtheta.ui.components.primitives.Glyph
@@ -96,11 +99,11 @@ public enum class WindowButton { Minimize, Maximize, Close }
 
 /** The accessible names (and tooltips) of the window buttons and the window menu items. */
 public object WindowText {
-    public const val MINIMIZE: String = "Minimise"
-    public const val MAXIMIZE: String = "Maximise"
-    public const val RESTORE: String = "Restore"
-    public const val CLOSE: String = "Close"
-    public const val MOVE_HINT: String = "Window menu"
+    public val MINIMIZE: String get() = Texts.window.minimize
+    public val MAXIMIZE: String get() = Texts.window.maximize
+    public val RESTORE: String get() = Texts.window.restore
+    public val CLOSE: String get() = Texts.window.close
+    public val MOVE_HINT: String get() = Texts.window.menu
 }
 
 /**
@@ -136,9 +139,11 @@ public fun WindowTitleBar(
     val density = LocalDensity.current
     var menuAtInner by remember { mutableStateOf<DpOffset?>(null) }
     var barOrigin by remember { mutableStateOf(Offset.Zero) }
+    var barStart by remember { mutableFloatStateOf(0f) } // where the bar begins: at its right in a right-to-left layout
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val barHeight = WindowSpec.BarHeight
     // Controlled: open at the bar's lower start corner, as Alt+Space opens the system menu.
-    val menuAt = if (windowMenuOpen == null) menuAtInner else if (windowMenuOpen) menuAtInner ?: with(density) { DpOffset(barOrigin.x.toDp(), barOrigin.y.toDp() + barHeight) } else null
+    val menuAt = if (windowMenuOpen == null) menuAtInner else if (windowMenuOpen) menuAtInner ?: with(density) { DpOffset(barStart.toDp(), barOrigin.y.toDp() + barHeight) } else null
     fun openMenu(at: DpOffset?) {
         menuAtInner = at
         onWindowMenuOpenChange(at != null)
@@ -150,12 +155,15 @@ public fun WindowTitleBar(
             .height(barHeight)
             .background(c.surface)
             .bottomRule(c.line)
-            .onGloballyPositioned { barOrigin = it.positionInWindow() }
+            .onGloballyPositioned {
+                barOrigin = it.positionInWindow()
+                barStart = barOrigin.x + if (rtl) it.size.width else 0
+            }
             .windowDrag(controls) { local -> openMenu(with(density) { DpOffset((barOrigin.x + local.x).toDp(), (barOrigin.y + local.y).toDp()) }) },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {
-            Image(icon, contentDescription = null, Modifier.padding(horizontal = BtSpace.space3).size(BtSpace.space4))
+            Image(icon, contentDescription = null, Modifier.padding(horizontal = BtSpace.space3).size(WindowSpec.IconSize))
         } else {
             Spacer(Modifier.width(BtSpace.space2))
         }
@@ -169,7 +177,7 @@ public fun WindowTitleBar(
                     .layout { m, c ->
                         val reserve = (WindowSpec.CaptionButtonWidth * buttons + WindowSpec.MinDragWidth).roundToPx()
                         val p = m.measure(if (c.hasBoundedWidth) c.copy(maxWidth = (c.maxWidth - reserve).coerceAtLeast(c.minWidth)) else c)
-                        layout(p.width, p.height) { p.place(0, 0) }
+                        layout(p.width, p.height) { p.placeRelative(0, 0) }
                     },
             ) { menuBar() }
         }
@@ -322,7 +330,7 @@ private fun CaptionButton(
     ) { glyph(fg) }
 }
 
-/** Restore: two □ glyphs, the back one up and to the end, with the part behind the front square cut away. */
+/** Restore: two □ glyphs, the back one up and to the right, with the part behind the front square cut away. */
 @Composable
 private fun RestoreGlyph(size: TextUnit, color: Color) {
     val em = with(LocalDensity.current) { size.toPx() }
@@ -331,7 +339,7 @@ private fun RestoreGlyph(size: TextUnit, color: Color) {
         Glyph(
             WindowSpec.SQUARE_GLYPH,
             Modifier
-                .offset { IntOffset(shift.roundToInt(), -shift.roundToInt()) }
+                .absoluteOffset { IntOffset(shift.roundToInt(), -shift.roundToInt()) } // the same icon in either layout direction
                 .drawWithContent {
                     // The front square's ink, in this (shifted) glyph's coordinates.
                     val s = shift.roundToInt().toFloat()

@@ -25,11 +25,13 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.LayoutDirection
 import org.boxtheta.ui.components.primitives.btProbe
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtSpace
@@ -40,10 +42,10 @@ public object ResponsiveShellSpec {
     public val DrawerClasses: Set<BtWidthClass> = setOf(BtWidthClass.Compact)
 
     /** The button that opens the drawer: SiteHeader's narrow form opens its links with a "Menu" button too. */
-    public const val MENU_LABEL: String = "Menu"
+    public val MENU_LABEL: String get() = Texts.navigation.shell.menuButton
 
     /** The drawer's title unless the application gives one. */
-    public const val DEFAULT_DRAWER_TITLE: String = "Navigation"
+    public val DEFAULT_DRAWER_TITLE: String get() = Texts.navigation.shell.drawerTitle
 
     /** Padding around the Menu button in the compact bar: the Toolbar's (`space-2` × `space-4`), so a toolbar beside it lines up. */
     internal val BarPaddingX = BtSpace.space4
@@ -156,7 +158,7 @@ public fun ResponsiveShell(
                 drawerTitle,
                 open = scope.open,
                 onClose = { scope.open = false },
-                side = DrawerSide.Left,
+                side = if (LocalLayoutDirection.current == LayoutDirection.Rtl) DrawerSide.Right else DrawerSide.Left, // where it is docked
                 returnFocus = menuButton,
             ) {
                 Box(Modifier.drawerBodyBleed().then(trackFocus)) { scope.sidebar() }
@@ -233,8 +235,8 @@ private fun CompactBar(menu: @Composable () -> Unit, bar: (@Composable () -> Uni
         val h = maxOf(natural, barPs.maxOfOrNull { it.height } ?: 0)
         val menuP = menu.measure(Constraints.fixed(menuW, h))
         layout(constraints.maxWidth, h) {
-            menuP.place(0, 0)
-            barPs.forEach { it.place(menuW, 0) }
+            menuP.placeRelative(0, 0)
+            barPs.forEach { it.placeRelative(menuW, 0) }
         }
     }
 }

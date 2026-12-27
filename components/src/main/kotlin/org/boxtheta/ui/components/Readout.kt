@@ -23,7 +23,10 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import org.boxtheta.ui.components.primitives.absoluteStart
 import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.forValue
+import org.boxtheta.ui.components.primitives.valueAndUnit
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtLabel
 import org.boxtheta.ui.theme.BtRadius
@@ -59,7 +62,7 @@ public fun Readout(
 ) {
     val c = Bt.colors
     val shape = RoundedCornerShape(BtRadius.radiusMd)
-    val valueStyle = Bt.type.dataLg
+    val valueStyle = Bt.type.dataLg.forValue()
     Column(
         modifier
             .btProbe("bt-readout")
@@ -83,7 +86,10 @@ public fun Readout(
             )
             if (state != null) StatusPill(state)
         }
-        Row(Modifier.btProbe("bt-readout-value").fillMaxWidth()) {
+        Row(
+            Modifier.btProbe("bt-readout-value").fillMaxWidth(),
+            horizontalArrangement = valueAndUnit(value, unit, ReadoutSpec.UnitGap, absoluteStart()),
+        ) {
             BtText(
                 value,
                 Modifier.alignByBaseline(),
@@ -99,7 +105,6 @@ public fun Readout(
                     Modifier
                         .alignByBaseline()
                         .cssInlineLineBox(valueStyle.lineHeight)
-                        .padding(start = ReadoutSpec.UnitGap)
                         .btProbe("bt-readout-unit"),
                     style = valueStyle.merge(
                         TextStyle(fontSize = ReadoutSpec.UnitFontSize, fontWeight = ReadoutSpec.UnitWeight, letterSpacing = 0.em),
@@ -114,7 +119,7 @@ public fun Readout(
             BtText(
                 detail,
                 Modifier.btProbe("bt-readout-detail").fillMaxWidth(),
-                style = Bt.type.code.merge(TextStyle(fontSize = ReadoutSpec.DetailFontSize, lineHeight = ReadoutSpec.DetailLineHeight)),
+                style = Bt.type.code.merge(TextStyle(fontSize = ReadoutSpec.DetailFontSize, lineHeight = ReadoutSpec.DetailLineHeight)).forValue(),
                 color = c.inkFaint,
             )
         }

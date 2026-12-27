@@ -1,0 +1,324 @@
+{
+  "hex": {
+    "label": "Hex editor",
+    "@label": "The accessible name of the editing surface.",
+    "bytes": {
+      "one": "{n} byte",
+      "other": "{n} bytes"
+    },
+    "status": {
+      "label": "Hex editor status",
+      "offset": "Offset",
+      "selection": "Selection",
+      "noSelection": "none",
+      "@noSelection": "Shown under Selection when no bytes are selected.",
+      "region": "Region",
+      "@region": "A named stretch of the bytes.",
+      "size": "Size",
+      "bigEndian": "big-endian",
+      "littleEndian": "little-endian",
+      "bytesChanged": {
+        "one": "{n} byte changed",
+        "other": "{n} bytes changed"
+      },
+      "insertToggle": "insert",
+      "@insertToggle": "The edit mode as shown in the status bar: typing inserts bytes.",
+      "overwriteToggle": "overwrite",
+      "@overwriteToggle": "The edit mode as shown in the status bar: typing replaces bytes.",
+      "toggleModeAction": "Toggle overwrite and insert"
+    },
+    "mode": {
+      "label": "Mode",
+      "overwrite": "Overwrite",
+      "insert": "Insert",
+      "insertOn": "Insert mode",
+      "overwriteOn": "Overwrite mode",
+      "fixedSize": "Fixed size: overwrite only"
+    },
+    "toolbar": {
+      "toolsLabel": "{label} tools",
+      "@toolsLabel": "The name of the toolbar. {label} is the name of the editor.",
+      "findBarLabel": "{label} find",
+      "@findBarLabel": "The name of the search bar with the Find field. {label} is the name of the editor.",
+      "goToBarLabel": "{label} go to",
+      "@goToBarLabel": "The name of the search bar with the Go to field. {label} is the name of the editor.",
+      "undo": "Undo",
+      "redo": "Redo",
+      "rowWidthLabel": "Bytes per row",
+      "rowWidthAuto": "Auto",
+      "rowWidthOption": "{count} / row",
+      "@rowWidthOption": "{count} bytes in each row.",
+      "byteOrderLabel": "Byte order",
+      "more": "More",
+      "goToItem": "Go to offset…",
+      "findItem": "Find…",
+      "findNext": "Find next",
+      "findPrevious": "Find previous",
+      "closeButton": "Close"
+    },
+    "search": {
+      "goToLabel": "Go to offset",
+      "goToPlaceholder": "Go to 0x…",
+      "findLabel": "Find bytes or text",
+      "findPlaceholder": "Find bytes or text",
+      "previousMatch": "Previous match (Shift+F3)",
+      "nextMatch": "Next match (F3)",
+      "noQuery": "Type bytes (DE AD) or text",
+      "notFound": "Not found",
+      "notFoundQuery": "Not found: {query}",
+      "wrappedToStart": "Wrapped to the start",
+      "wrappedToEnd": "Wrapped to the end",
+      "found": "Found {bytes} at {offset}",
+      "foundWrappedToStart": "Found {bytes} at {offset}; wrapped to the start",
+      "foundWrappedToEnd": "Found {bytes} at {offset}; wrapped to the end",
+      "notOffset": "Not an offset: type 0x1F or 31",
+      "pastEndEmpty": "0x{offset} is past the end: there are no bytes",
+      "pastEnd": "0x{offset} is past the end (last byte 0x{last})",
+      "atOffset": "At {offset}",
+      "@atOffset": "Announced after Go to: the cursor is now at {offset}."
+    },
+    "announce": {
+      "bigEndian": "Big-endian",
+      "littleEndian": "Little-endian",
+      "hexColumn": "Hex column",
+      "textColumn": "Text column",
+      "halfByteAbandoned": "Half-typed byte abandoned",
+      "pasted": "Pasted {bytes} at {offset}",
+      "zeroed": "Zeroed {bytes}",
+      "@zeroed": "The bytes were set to 00.",
+      "removed": "Removed {bytes}",
+      "undone": "Undone",
+      "redone": "Redone",
+      "selectedAll": "Selected all {bytes}",
+      "selected": "Selected {bytes}",
+      "copiedAsHex": "Copied {bytes} as hex",
+      "copiedAsText": "Copied {bytes} as text",
+      "cutNeedsInsert": "Copied; cut removes bytes in insert mode only"
+    },
+    "refused": {
+      "notHex": "Paste refused: the clipboard does not hold hex bytes",
+      "emptyClipboard": "Nothing to paste",
+      "edit": "Edit refused",
+      "pastEnd": "Refused: no room past the end (fixed size)",
+      "tooBig": "Refused: more than the maximum of {bytes}"
+    },
+    "summary": {
+      "offsetHex": "offset {offset}, {byte}, hex column",
+      "@offsetHex": "Read by a screen reader. {byte} is the value of the byte at the cursor, as two hex digits.",
+      "offsetText": "offset {offset}, {byte}, text column",
+      "endHex": "offset {offset}, end, hex column",
+      "@endHex": "The cursor is after the last byte.",
+      "endText": "offset {offset}, end, text column",
+      "selected": "{bytes} selected from {offset}",
+      "region": "in {region}",
+      "@region": "The cursor is in the region called {region}.",
+      "regionDescribed": "in {region}: {description}",
+      "insertMode": "insert mode",
+      "overwriteMode": "overwrite mode",
+      "regions": "regions: {list}",
+      "regionRange": "{region} {first} to {last}",
+      "@regionRange": "One entry of the list of regions: its name, its first and its last offset."
+    },
+    "row": "Row {offset}: {bytes}; text {text}",
+    "@row": "Read by a screen reader for one row: {bytes} are its hex pairs, {text} the same bytes as characters."
+  },
+  "table": {
+    "label": "Table editor",
+    "@label": "The accessible name of the grid.",
+    "readOnly": "Read only",
+    "columnName": "Column {number}",
+    "@columnName": "The name a new column is given. It becomes part of the table.",
+    "choiceListLabel": "{column} options",
+    "@choiceListLabel": "The list of a choice cell's values; {column} is the column's name.",
+    "counts": {
+      "rows": {
+        "one": "{n} row",
+        "other": "{n} rows"
+      },
+      "columns": {
+        "one": "{n} column",
+        "other": "{n} columns"
+      },
+      "oneCell": "1 cell"
+    },
+    "type": {
+      "text": "text",
+      "@text": "Type of a column, shown in its header.",
+      "number": "number",
+      "choice": "choice",
+      "@choice": "Type of a column: one of a list of options.",
+      "checkbox": "checkbox"
+    },
+    "problem": {
+      "required": "required",
+      "@required": "Why a cell is not valid: it is empty and must not be.",
+      "notNumber": "not a number",
+      "belowMinimum": "below the minimum {minimum}",
+      "aboveMaximum": "above the maximum {maximum}",
+      "notWholeNumber": "not a whole number",
+      "tooManyDecimals": {
+        "one": "more than {n} decimals",
+        "other": "more than {n} decimals"
+      },
+      "notOption": "not one of the options",
+      "notBoolean": "not true or false"
+    },
+    "csv": {
+      "failure": "line {line}, column {column}: {message}",
+      "@failure": "Where a CSV file could not be read; {message} says why. Both numbers count from 1.",
+      "quoteNotClosed": "a quoted field is not closed",
+      "textAfterQuote": "text after a closing quote"
+    },
+    "empty": {
+      "title": "No columns",
+      "addHint": "Add a column to start.",
+      "lockedHint": "This table has no columns.",
+      "noRows": "No rows"
+    },
+    "summary": {
+      "newRowLine": "new row line, {column}",
+      "@newRowLine": "Read by a screen reader: the cursor is on the empty line that adds a row, in the column {column}.",
+      "emptyCell": "{cell}, {column}: empty",
+      "invalid": "invalid: {problem}",
+      "editing": "editing",
+      "selected": "{cells} selected",
+      "@selected": "{cells} is rows × columns."
+    },
+    "cell": {
+      "newRow": "New row",
+      "newRowNamed": "New row, {column}",
+      "empty": "{name}: empty",
+      "@empty": "Read by a screen reader: {name} is a cell and its column, and it holds nothing."
+    },
+    "header": {
+      "required": "required",
+      "@required": "Said of a column whose cells must not be empty.",
+      "readOnly": "read only",
+      "nameFieldLabel": "Column name"
+    },
+    "menu": {
+      "label": "Table actions",
+      "insertRowAbove": "Insert row above",
+      "insertRowBelow": "Insert row below",
+      "insertColumnLeft": "Insert column left",
+      "insertColumnRight": "Insert column right",
+      "moveRowsUp": "Move rows up",
+      "moveRowsDown": "Move rows down",
+      "copy": "Copy",
+      "paste": "Paste",
+      "clearCells": "Clear cells",
+      "renameColumn": "Rename column…",
+      "typeText": "Type: text",
+      "@typeText": "Changes the column's type.",
+      "typeNumber": "Type: number",
+      "typeChoice": "Type: choice",
+      "typeCheckbox": "Type: checkbox",
+      "deleteRows": "Delete rows",
+      "deleteColumns": "Delete columns"
+    },
+    "toolbar": {
+      "toolsLabel": "{label} tools",
+      "@toolsLabel": "The name of the toolbar. {label} is the name of the grid.",
+      "undo": "Undo",
+      "redo": "Redo",
+      "addRow": "Add row",
+      "addColumn": "Add column",
+      "delete": "Delete",
+      "moveRowsUp": "Move rows up (Alt+↑)",
+      "moveRowsDown": "Move rows down (Alt+↓)",
+      "importCsv": "Import CSV",
+      "export": "Export"
+    },
+    "status": {
+      "label": "Table editor status",
+      "cell": "Cell",
+      "newRow": "new row",
+      "editing": "{cell} · editing",
+      "selection": "Selection",
+      "invalid": "Invalid"
+    },
+    "announce": {
+      "rowsSelected": {
+        "one": "{n} row selected",
+        "other": "{n} rows selected"
+      },
+      "columnsSelected": {
+        "one": "{n} column selected",
+        "other": "{n} columns selected"
+      },
+      "allOneCellSelected": "All 1 cell selected",
+      "allSelected": "All {cells} selected",
+      "@allSelected": "{cells} is rows × columns.",
+      "editing": "Editing {cell}",
+      "editCancelled": "Edit cancelled",
+      "rowAdded": "Row {row} added",
+      "@rowAdded": "{row} is the number of the row.",
+      "rowInserted": "Row {row} inserted",
+      "options": {
+        "one": "{n} options",
+        "other": "{n} options"
+      },
+      "checked": "Checked",
+      "unchecked": "Unchecked",
+      "cleared": "Cleared {cells}",
+      "@cleared": "{cells} is \"1 cell\" or rows × columns.",
+      "copied": "Copied {cells}",
+      "@copied": "{cells} is \"1 cell\" or rows × columns.",
+      "pasted": "Pasted {cells}",
+      "@pasted": "{cells} is \"1 cell\" or rows × columns.",
+      "columnsDidNotFit": {
+        "one": "{n} column did not fit",
+        "other": "{n} columns did not fit"
+      },
+      "rowsDidNotFit": {
+        "one": "{n} row did not fit",
+        "other": "{n} rows did not fit"
+      },
+      "rowsPastMaximum": {
+        "one": "{n} row past the maximum of {max}",
+        "other": "{n} rows past the maximum of {max}"
+      },
+      "@rowsPastMaximum": "{max} is a number of rows, such as \"5 rows\".",
+      "rowsDeleted": {
+        "one": "{n} row deleted",
+        "other": "{n} rows deleted"
+      },
+      "columnsDeleted": {
+        "one": "{n} column deleted",
+        "other": "{n} columns deleted"
+      },
+      "rowsMoved": {
+        "one": "Row moved to {row}",
+        "other": "{n} rows moved to {row}"
+      },
+      "@rowsMoved": "{row} is the row number they moved to.",
+      "columnInserted": "Column {column} inserted",
+      "@columnInserted": "{column} is the column's letter.",
+      "renaming": "Renaming column {name}",
+      "nowText": "Column {name} is now text",
+      "@nowText": "The column's type was changed to text.",
+      "nowNumber": "Column {name} is now number",
+      "nowChoice": "Column {name} is now choice",
+      "nowCheckbox": "Column {name} is now checkbox",
+      "misfits": {
+        "one": "{n} cell do not fit",
+        "other": "{n} cells do not fit"
+      },
+      "@misfits": "Cells whose text is not valid for the column's new type.",
+      "undone": "Undone",
+      "redone": "Redone",
+      "nothingToUndo": "Nothing to undo",
+      "nothingToRedo": "Nothing to redo"
+    },
+    "refused": {
+      "edit": "Edit refused",
+      "nothingToPaste": "Nothing to paste",
+      "rowsLocked": "Rows cannot be added, removed or moved here",
+      "columnsLocked": "Columns cannot be changed here",
+      "noColumns": "The table has no columns",
+      "notEditable": "Column {name} is not editable",
+      "maxRows": "Refused: at most {rows}",
+      "@maxRows": "{rows} is a number of rows, such as \"5 rows\"."
+    }
+  }
+}

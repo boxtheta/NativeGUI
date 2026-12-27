@@ -20,6 +20,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -61,8 +62,10 @@ import org.boxtheta.ui.components.primitives.BtStates
 import org.boxtheta.ui.components.primitives.FieldFrame
 import org.boxtheta.ui.components.primitives.btCssTextWidth
 import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.forValue
 import org.boxtheta.ui.components.primitives.rememberBtCssStrut
 import org.boxtheta.ui.components.primitives.rememberBtTextWidth
+import org.boxtheta.ui.components.primitives.valueAndUnit
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtRadius
 import org.boxtheta.ui.theme.BtSize
@@ -261,26 +264,26 @@ private fun DrawScope.drawSlider(fraction: Float, rtl: Boolean, ink: Color, rail
 }
 
 /**
- * `.bt-slider-value`: the value in `data` (mono 14/20, tabular figures), at least 5ch wide and right-aligned,
- * then the unit after `space-1` in `ink-faint`. The unit's box is its inline content area (the font's
- * ascent + descent), as the browser reports the `<span>`.
+ * `.bt-slider-value`: the value in `data` (mono 14/20, tabular figures), at least 5ch wide and right-aligned
+ * (in either layout direction, as numbers are), then the unit after `space-1` in `ink-faint`. The unit's box is its
+ * inline content area (the font's ascent + descent), as the browser reports the `<span>`.
  */
 @Composable
 private fun SliderValue(text: String, unit: String?) {
     val c = Bt.colors
-    val style = Bt.type.data
+    val style = Bt.type.data.forValue()
     val minWidth = rememberBtTextWidth(SliderSpec.VALUE_MIN_CH, style)
     Row(
         Modifier.btProbe("bt-slider-value").widthIn(min = minWidth).height(SliderSpec.InputHeight)
             .clearAndSetSemantics { }, // the input's state description carries the value (an <output> for the same input)
-        horizontalArrangement = Arrangement.End,
+        horizontalArrangement = valueAndUnit(text, unit, BtSpace.space1, AbsoluteAlignment.Right),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         BtText(text, Modifier.btCssTextWidth(text, style), style = style, color = c.ink, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible)
         if (unit != null) {
             val line = rememberBtCssStrut(style)
             val content = rememberBtCssStrut(style.copy(lineHeight = TextUnit.Unspecified))
-            Box(Modifier.padding(start = BtSpace.space1)) {
+            Box {
                 BtText(unit, Modifier.btCssTextWidth(unit, style), style = style, color = c.inkFaint, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible)
                 Box(
                     Modifier

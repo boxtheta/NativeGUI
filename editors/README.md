@@ -30,7 +30,7 @@ Changed marks are by provenance, not by value: `HexChanges(saved)` knows which s
 
 ## Look
 
-Toolbar, body, status bar, top to bottom. The body is `surface-sunken`, in the `code` face (13/20 mono), with three columns separated by `line` hairlines running its full height: offsets (eight hex digits or more, `ink-faint`), the bytes as two upper-case hex digits with a wider gap after every eighth, and the same bytes as text (printable ASCII, `.` for the rest, `ink-muted`). Every row is one line of 20 dp; padding is `space-3` across and `space-1` above and below, column gaps `space-3`; every rectangle is snapped to whole pixels at 1x and 2x.
+Toolbar, body, status bar, top to bottom. The body is `surface-sunken`, in the `code` face (13/20 mono), with three columns separated by `line` hairlines running its full height: offsets (eight hex digits or more, `ink-faint`), the bytes as two upper-case hex digits with a wider gap after every eighth, and the same bytes as text (printable ASCII, `.` for the rest, `ink-muted`; one character per byte, the face's ligatures are off). Every row is one line of 20 dp; padding is `space-3` across and `space-1` above and below, column gaps `space-3`; every rectangle is snapped to whole pixels at 1x and 2x.
 
 The selection is `signal-soft` in both columns, joined across the gaps between bytes. Bytes changed since the save point are `caution` in both columns. The cursor byte has a `signal` outline in both columns: `stroke-bracket` (2 dp) in the column the keys go to, a hairline in the other. A half-typed byte shows its first digit and `_` in `signal`. Regions are a soft ground in both columns (`line` for Neutral, so it shows on the sunken body in both themes, `nominal-soft`, `caution-soft`, `fault-soft`) with a hairline underline in the tone's full colour, and a boundary where each region starts: a `stroke-hairline` tick the row's height in the tone's line colour (`line-strong` for Neutral) before its first byte, in both columns, on the row where it starts after a wrap too; where a region ends right before the next one on the same row, its ground and underline stop a hairline short, so two adjacent regions of the same tone read as two. Ticks and gaps are snapped to whole pixels (one device pixel at 1x and 2x); the selection paints over the ground and the underline over the selection, so a region still shows inside a selection and the changed marks (text colour) show over both. The focus ring is drawn inset around the body.
 
@@ -38,7 +38,7 @@ The full toolbar (`HexEditorToolbar.Full`, `Toolbar`) holds Undo (↩) and Redo 
 
 The status bar (`StatusBar`) shows the cursor offset in hex, the selection length, the region under the cursor, the inspector's values for the selection's first bytes (or the bytes from the cursor) as far as `inspector` asks, the byte order (left out with `HexInspectorFields.None`), the mode (when there is no toolbar: a control, "Overwrite" or "Insert", that a click toggles when the size may change), the last refusal or error in `fault`, then on the right "N bytes changed" and the size. It takes at most two lines (`HexEditorSpec.STATUS_MAX_LINES`): when the items do not fit, they are left out in `HexEditorSpec.STATUS_DROP_ORDER` (f64, i64, u64, f32, i16, i8, i32, u16, u8, then u32, the byte order, the region, the changed count and the selection); the offset, the mode, the size and a message always stay. The screen reader reads them all.
 
-Bytes per row: Auto is 16 when the width holds 16 (with the scrollbar), else 8, else 4; the grid stays aligned at every width. The body grows with its rows up to `maxVisibleRows`, then scrolls (an 8 dp overlay scrollbar); a height from the modifier or the parent wins. There is no large minimum: at 520 dp wide, 8 per row fits with room to spare. Read-only hides the mode control and the undo buttons. Disabled is 40 % opacity and leaves the Tab order. No animation; both themes come from the tokens.
+Bytes per row: Auto is 16 when the width holds 16 (with the scrollbar), else 8, else 4; the grid stays aligned at every width. A fixed row too wide for the panel is cut off at its edge, never wrapped. The body grows with its rows up to `maxVisibleRows`, then scrolls (an 8 dp overlay scrollbar); a height from the modifier or the parent wins. There is no large minimum: at 520 dp wide, 8 per row fits with room to spare. Read-only hides the mode control and the undo buttons. Disabled is 40 % opacity and leaves the Tab order. No animation; both themes come from the tokens.
 
 ## Pointer
 
@@ -49,6 +49,7 @@ Bytes per row: Auto is 16 when the width holds 16 (with the scrollbar), else 8, 
 | Shift-click | Extends the selection to the byte clicked. |
 | Double-click | In the hex column, selects the byte; in the text column, the run of letters, digits and `_` around it (a word in a string). |
 | Wheel | Scrolls. |
+| Drag the scrollbar, or press beside its thumb | Scrolls, and leaves the cursor and selection alone. |
 | Hover a region | A tooltip with its label and description. |
 
 ## Keyboard
@@ -72,8 +73,8 @@ The editor is one Tab stop.
 | Cmd/Ctrl + C | Copies the selection (or the cursor byte): from the hex column as hex pairs ("DE AD BE EF"), from the text column as the characters shown. |
 | Cmd/Ctrl + X | Insert mode: copies and removes. Overwrite mode: copies only (and says cut removes bytes in insert mode only). |
 | Cmd/Ctrl + V | In the hex column, the clipboard must read as hex bytes (else "Paste refused: the clipboard does not hold hex bytes" is announced and shown); in the text column it is written as UTF-8. Insert mode replaces the selection or inserts; overwrite mode writes from the selection's start, appending what runs past the end when the bytes can grow. |
-| Cmd/Ctrl + G | Go to: hex with `0x`, `$`, `#` or a trailing `h`, or with any of A–F; decimal when it is digits only. Enter goes there; an offset past the end is an error under the field. |
-| Cmd/Ctrl + F | Find: a quoted query is text; one that reads as hex bytes ("DE AD", "dead") is bytes; anything else is UTF-8 text. Enter and F3 find the next match after the selection's start, Shift + Enter and Shift + F3 the previous; the search wraps (and says so); "Not found" otherwise. Esc in either field returns to the bytes. |
+| Cmd/Ctrl + G | Go to: hex with `0x`, `$`, `#` or a trailing `h`, or with any of A–F; decimal when it is digits only. Enter goes there; an offset past the end is an error under the field. Opened again, its old text is selected, so typing replaces it. |
+| Cmd/Ctrl + F | Find: a quoted query is text; one that reads as hex bytes ("DE AD", "dead") is bytes; anything else is UTF-8 text. Enter and F3 find the next match after the selection's start, Shift + Enter and Shift + F3 the previous; the search wraps (and says so); "Not found" otherwise. Esc in either field returns to the bytes. Opened again, its old text is selected, as in Go to. |
 
 Typing past `maxSize`, or past the end of a fixed size, is refused, announced and shown in the status bar ("Refused: more than the maximum of 65,536 bytes"). Read-only takes no edits but selection, copy, find, go to and the inspector all work.
 

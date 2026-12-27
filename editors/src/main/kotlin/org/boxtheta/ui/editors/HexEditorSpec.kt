@@ -21,7 +21,7 @@ public enum class HexEditorToolbar { Full, Compact, None }
 /** HexEditor words and defaults. */
 public object HexEditorDefaults {
     /** The accessible name of the editing surface when none is given. */
-    public const val LABEL: String = "Hex editor"
+    public val LABEL: String get() = Texts.hex.label
     /** `bytesPerRow`: 16 when the width allows, else 8, else 4. */
     public const val BYTES_PER_ROW_AUTO: Int = 0
     /** The fixed row widths the toolbar offers besides Auto. */
@@ -77,6 +77,11 @@ public object HexEditorSpec {
     public val STATUS_DROP_ORDER: List<String> = listOf(
         "f64", "i64", "u64", "f32", "i16", "i8", "i32", "u16", "u8", "u32", "order", "region", "changed", "selection",
     )
+    /**
+     * Turns off the code face's ligatures, which draw `!=` as one sign and `->` as an arrow: each byte is a character
+     * of its own. Without the quotes CSS has around the names: with them Compose ignores it.
+     */
+    internal const val NO_LIGATURES: String = "calt 0, liga 0"
     /** Text layouts the body keeps (a row is three: offset, hex, text): several screens of rows. */
     public const val LAYOUT_CACHE: Int = 512
 }

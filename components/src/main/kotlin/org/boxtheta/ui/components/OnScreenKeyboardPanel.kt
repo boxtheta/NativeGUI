@@ -36,6 +36,7 @@ import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.password
 import androidx.compose.ui.semantics.semantics
@@ -48,11 +49,15 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.boxtheta.ui.components.primitives.FieldBox
 import org.boxtheta.ui.components.primitives.FieldFrame
+import org.boxtheta.ui.components.primitives.InDirection
 import org.boxtheta.ui.components.primitives.LocalFieldMaxWidth
 import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.forValue
+import org.boxtheta.ui.components.primitives.valueDirection
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtSpace
 import org.boxtheta.ui.theme.BtText
@@ -71,11 +76,11 @@ public object OnScreenKeyboardPanelSpec {
     /** Height of a multi-line input box: four 20 px lines of `data` plus padding. */
     public val MultiLineHeight: Dp = 96.dp
 
-    public const val NUMERIC_PROMPT: String = "Enter a number (for example, 1.2e-3):"
-    public const val TEXT_PROMPT: String = "Enter text:"
-    public const val CANCEL: String = "Cancel"
-    public const val USE_VALUE: String = "Use value"
-    public const val USE_TEXT: String = "Use text"
+    public val NUMERIC_PROMPT: String get() = Texts.keyboard.numericPrompt
+    public val TEXT_PROMPT: String get() = Texts.keyboard.textPrompt
+    public val CANCEL: String get() = Texts.keyboard.cancelButton
+    public val USE_VALUE: String get() = Texts.keyboard.useValueButton
+    public val USE_TEXT: String get() = Texts.keyboard.useTextButton
 }
 
 /**
@@ -156,19 +161,19 @@ internal sealed interface NumericCheck {
 
 /** [text] checked against [o]: a number (scientific notation accepted: 1.2e-3, -4E+6) within its limits. */
 internal fun checkNumber(text: String, o: NumericEntryOptions): NumericCheck {
-    if (text.isEmpty()) return if (o.required) NumericCheck.Invalid("Enter a value.") else NumericCheck.Valid(null)
-    val v = parseNumber(text) ?: return NumericCheck.Invalid("Not a number.")
-    val d = runCatching { BigDecimal(text) }.getOrNull() ?: return NumericCheck.Invalid("Not a number.")
+    if (text.isEmpty()) return if (o.required) NumericCheck.Invalid(Texts.keyboard.error.noValue) else NumericCheck.Valid(null)
+    val v = parseNumber(text) ?: return NumericCheck.Invalid(Texts.keyboard.error.notANumber)
+    val d = runCatching { BigDecimal(text) }.getOrNull() ?: return NumericCheck.Invalid(Texts.keyboard.error.notANumber)
     val unit = o.unit?.let { " $it" }.orEmpty()
-    if (o.min != null && v < o.min) return NumericCheck.Invalid("At least ${formatNumber(o.min)}$unit.")
-    if (o.max != null && v > o.max) return NumericCheck.Invalid("At most ${formatNumber(o.max)}$unit.")
+    if (o.min != null && v < o.min) return NumericCheck.Invalid(Texts.keyboard.error.atLeast(min = formatNumber(o.min) + unit))
+    if (o.max != null && v > o.max) return NumericCheck.Invalid(Texts.keyboard.error.atMost(max = formatNumber(o.max) + unit))
     if (o.decimals != null && d.stripTrailingZeros().scale() > o.decimals) {
-        return NumericCheck.Invalid(if (o.decimals == 0) "Whole numbers only." else "At most ${o.decimals} decimal places.")
+        return NumericCheck.Invalid(if (o.decimals == 0) Texts.keyboard.error.wholeNumbersOnly else Texts.keyboard.error.atMostDecimals(o.decimals))
     }
     if (o.step != null) {
         val base = BigDecimal.valueOf(o.min ?: 0.0)
         if (d.subtract(base).remainder(BigDecimal.valueOf(o.step)).signum() != 0) {
-            return NumericCheck.Invalid("Use steps of ${formatNumber(o.step)} from ${formatNumber(o.min ?: 0.0)}.")
+            return NumericCheck.Invalid(Texts.keyboard.error.steps(step = formatNumber(o.step), base = formatNumber(o.min ?: 0.0)))
         }
     }
     return NumericCheck.Valid(v)
@@ -179,12 +184,12 @@ internal fun numericHint(o: NumericEntryOptions): String? {
     val unit = o.unit?.let { " $it" }.orEmpty()
     val parts = buildList {
         when {
-            o.min != null && o.max != null -> add("From ${formatNumber(o.min)} to ${formatNumber(o.max)}$unit")
-            o.min != null -> add("At least ${formatNumber(o.min)}$unit")
-            o.max != null -> add("At most ${formatNumber(o.max)}$unit")
+            o.min != null && o.max != null -> add(Texts.keyboard.hint.fromTo(min = formatNumber(o.min), max = formatNumber(o.max) + unit))
+            o.min != null -> add(Texts.keyboard.hint.atLeast(min = formatNumber(o.min) + unit))
+            o.max != null -> add(Texts.keyboard.hint.atMost(max = formatNumber(o.max) + unit))
         }
-        if (o.step != null) add("step ${formatNumber(o.step)}")
-        if (o.decimals != null) add(if (o.decimals == 0) "whole numbers" else "${o.decimals} decimals")
+        if (o.step != null) add(Texts.keyboard.hint.step(step = formatNumber(o.step)))
+        if (o.decimals != null) add(if (o.decimals == 0) Texts.keyboard.hint.wholeNumbers else Texts.keyboard.hint.decimals(o.decimals))
     }
     return parts.takeIf { it.isNotEmpty() }?.joinToString(" · ")
 }
@@ -293,6 +298,7 @@ public fun TextKeyboardPanel(
     showTitle: Boolean = true,
     keyboardState: KeyboardState = rememberKeyboardState(layout),
 ) {
+    val direction = LocalLayoutDirection.current
     val max = options.maxLength
     var field by remember(value) { mutableStateOf(selectedAll(if (max != null) value.take(max) else value)) }
     var masked by remember(value) { mutableStateOf(true) }
@@ -360,7 +366,9 @@ public fun TextKeyboardPanel(
                     }
                     else -> {
                         if (a !is KeyboardAction.Insert) reveal = null // also a caret key with nowhere to go
-                        edit(field.applyKeyboardAction(a, max))
+                        // ◀ and ▶ go to where they point, also in a Hebrew text, whose characters follow each other to the left.
+                        val turned = a is KeyboardAction.MoveCaret && valueDirection(field.text, direction) == LayoutDirection.Rtl
+                        edit(field.applyKeyboardAction(if (turned) KeyboardAction.MoveCaret(-a.delta) else a, max))
                     }
                 }
             },
@@ -402,7 +410,9 @@ private fun EntryPanel(
     val currentOnBlur by rememberUpdatedState(onBlur)
     val focusRequester = remember { FocusRequester() }
     if (autoFocus) LaunchedEffect(Unit) { focusRequester.requestFocus() }
-    val style = textStyle.merge(TextStyle(color = c.ink))
+    val style = textStyle.merge(TextStyle(color = c.ink)).forValue(field.text)
+    val layout = LocalLayoutDirection.current
+    val direction = valueDirection(field.text, layout)
     Column(
         modifier
             .background(c.surface)
@@ -425,35 +435,42 @@ private fun EntryPanel(
         if (title != null && showTitle) BtText(title, style = Bt.type.h3, color = c.ink, maxLines = 1)
         BtText(prompt, style = Bt.type.bodySm, color = c.inkMuted)
         CompositionLocalProvider(LocalFieldMaxWidth provides Dp.Unspecified) {
-            FieldFrame(null, Modifier.fillMaxWidth(), hint = hint, error = error) {
+            // The error in the hint's place, unlike in a field: a line more would push the keys from under the finger,
+            // and the buttons out of a window that was sized to the panel when it opened.
+            FieldFrame(null, Modifier.fillMaxWidth(), hint = hint.takeIf { error == null }, error = error) {
                 FieldBox(focused = focused, error = error != null, unit = unit) {
                     CompositionLocalProvider(LocalTextSelectionColors provides btTextSelectionColors()) {
-                        BasicTextField(
-                            value = field,
-                            onValueChange = onFieldChange,
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(if (singleLine) OnScreenKeyboardSpec.KeyHeight else OnScreenKeyboardPanelSpec.MultiLineHeight)
-                                .focusRequester(focusRequester)
-                                .onFocusChanged { if (!it.isFocused) currentOnBlur() }
-                                .btProbe("bt-osk-input")
-                                .semantics {
-                                    contentDescription = title ?: prompt
-                                    // Also while one character is shown, which is not a PasswordVisualTransformation.
-                                    if (masked) password()
+                        InDirection(direction) {
+                            BasicTextField(
+                                value = field,
+                                onValueChange = onFieldChange,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(if (singleLine) OnScreenKeyboardSpec.KeyHeight else OnScreenKeyboardPanelSpec.MultiLineHeight)
+                                    .focusRequester(focusRequester)
+                                    .onFocusChanged { if (!it.isFocused) currentOnBlur() }
+                                    .btProbe("bt-osk-input")
+                                    .semantics {
+                                        contentDescription = title ?: prompt
+                                        // Also while one character is shown, which is not a
+                                        // PasswordVisualTransformation.
+                                        if (masked) password()
+                                    },
+                                textStyle = style,
+                                singleLine = singleLine,
+                                visualTransformation = visualTransformation,
+                                interactionSource = source,
+                                cursorBrush = SolidColor(c.ink),
+                                decorationBox = { inner ->
+                                    InDirection(layout) {
+                                        Box(
+                                            Modifier.padding(horizontal = BtSpace.space3, vertical = if (singleLine) 0.dp else BtSpace.space2),
+                                            contentAlignment = if (singleLine) Alignment.CenterStart else Alignment.TopStart,
+                                        ) { InDirection(direction, inner) }
+                                    }
                                 },
-                            textStyle = style,
-                            singleLine = singleLine,
-                            visualTransformation = visualTransformation,
-                            interactionSource = source,
-                            cursorBrush = SolidColor(c.ink),
-                            decorationBox = { inner ->
-                                Box(
-                                    Modifier.padding(horizontal = BtSpace.space3, vertical = if (singleLine) 0.dp else BtSpace.space2),
-                                    contentAlignment = if (singleLine) Alignment.CenterStart else Alignment.TopStart,
-                                ) { inner() }
-                            },
-                        )
+                            )
+                        }
                     }
                 }
             }

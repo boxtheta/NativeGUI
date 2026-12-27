@@ -81,7 +81,7 @@ internal object SplitPaneSpec {
     val FocusSpread = 1.dp
 
     /** bundle.js: `aria-label={label || 'Resize panes'}`. */
-    const val DEFAULT_LABEL = "Resize panes"
+    val DEFAULT_LABEL: String get() = Texts.controls.splitPane.label
 }
 
 /** [v] within [min]..[max] in whole px, as bundle.js `clamp` (`Math.max(min, Math.min(max, n))`: min wins if they cross). */
@@ -115,7 +115,6 @@ public fun SplitPane(
     first: @Composable () -> Unit,
     second: @Composable () -> Unit,
 ) {
-    val c = Bt.colors
     val vertical = orientation == SplitPaneOrientation.Vertical
     var inner by remember { mutableStateOf(defaultSize) }
     val current = size ?: inner
@@ -128,106 +127,23 @@ public fun SplitPane(
         }
     })
     val source = interactionSource ?: remember { MutableInteractionSource() }
-    val hovered by source.collectIsHoveredAsState()
-    val focused by source.collectIsFocusedAsState()
-    val ring = btFocusRingVisible(focused)
-    // `.bt-split-handle { transition: background-color 80ms linear }`: line, ink on hover, signal with focus (focus wins).
-    val lineColor by animateBtColor(
-        when {
-            ring -> c.signal
-            hovered -> c.ink
-            else -> c.line
-        },
-        label = "splitHandle",
-    )
-    val signal = c.signal
-    val focus = remember { FocusRequester() }
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    // In a right-to-left row the first pane is on the right: the divider follows the pointer and the arrow keys.
-    val sign = if (!vertical && rtl) -1f else 1f
     val hairline = BtStroke.strokeHairline
     val grab = SplitPaneSpec.GrabOutset
 
     Layout(
         content = {
             Box(Modifier.layoutId(SplitSlot.First).btProbe("bt-split-pane").clipToBounds()) { first() }
-            Box(
-                Modifier
-                    .layoutId(SplitSlot.Handle)
-                    .pointerHoverIcon(PointerIcon(Cursor(if (vertical) Cursor.N_RESIZE_CURSOR else Cursor.E_RESIZE_CURSOR)))
-                    .drawBehind {
-                        // `box-shadow: 0 0 0 1px var(--signal)` around the line while it shows keyboard focus.
-                        if (!ring) return@drawBehind
-                        val g = grab.toPx()
-                        val s = SplitPaneSpec.FocusSpread.toPx()
-                        val w = hairline.toPx()
-                        if (vertical) drawRect(signal, Offset(0f, g - s), Size(this.size.width, w + 2 * s))
-                        else drawRect(signal, Offset(g - s, 0f), Size(w + 2 * s, this.size.height))
-                    }
-                    .semantics {
-                        contentDescription = label
-                        // aria-orientation: a side-by-side split has a vertical divider.
-                        separator(if (vertical) DividerOrientation.Horizontal else DividerOrientation.Vertical)
-                        progressBarRangeInfo = ProgressBarRangeInfo(current.value, min.value..max(min.value, max.value))
-                        setProgress { target -> emit(target.dp); true }
-                    }
-                    .focusRequester(focus)
-                    .onKeyEvent { e ->
-                        if (e.type != KeyEventType.KeyDown || e.isCtrlPressed || e.isMetaPressed || e.isAltPressed) return@onKeyEvent false
-                        val step = if (e.isShiftPressed) SplitPaneSpec.ShiftStep else SplitPaneSpec.Step
-                        val next = when (e.key) {
-                            (if (vertical) Key.DirectionUp else Key.DirectionLeft) -> current - step * sign
-                            (if (vertical) Key.DirectionDown else Key.DirectionRight) -> current + step * sign
-                            Key.MoveHome -> min
-                            Key.MoveEnd -> max
-                            else -> return@onKeyEvent false
-                        }
-                        emit(next)
-                        true
-                    }
-                    .focusable(interactionSource = source)
-                    .hoverable(source)
-                    .pointerInput(vertical, sign) {
-                        var lastUp = Long.MIN_VALUE / 2
-                        awaitEachGesture {
-                            val down = awaitFirstDown()
-                            if (!currentEvent.buttons.isPrimaryPressed) return@awaitEachGesture // bundle.js: `if (e.button) return`
-                            down.consume()
-                            runCatching { focus.requestFocus() }
-                            val second = down.uptimeMillis - lastUp <= viewConfiguration.doubleTapTimeoutMillis
-                            val start = latest
-                            var travel = 0f
-                            while (true) {
-                                val event = awaitPointerEvent()
-                                val change = event.changes.firstOrNull { it.id == down.id } ?: break
-                                if (change.changedToUp() || !change.pressed) {
-                                    change.consume()
-                                    if (second) {
-                                        emit(defaultSize) // `onDoubleClick: setSize(clamp(def))`
-                                        lastUp = Long.MIN_VALUE / 2
-                                    } else {
-                                        lastUp = change.uptimeMillis
-                                    }
-                                    break
-                                }
-                                val d = change.positionChange()
-                                if (d != Offset.Zero) {
-                                    travel += (if (vertical) d.y else d.x) * sign
-                                    emit(start + (travel / density).dp)
-                                    change.consume()
-                                }
-                            }
-                        }
-                    },
-            ) {
-                Box(
-                    Modifier
-                        .align(Alignment.Center)
-                        .btProbe("bt-split-handle")
-                        .then(if (vertical) Modifier.fillMaxWidth().height(hairline) else Modifier.fillMaxHeight().width(hairline))
-                        .background(lineColor),
-                )
-            }
+            SplitHandle(
+                vertical = vertical,
+                current = current,
+                min = min,
+                max = max,
+                label = label,
+                source = source,
+                onChange = { emit(it) },
+                onDoubleClick = { emit(defaultSize) }, // `onDoubleClick: setSize(clamp(def))`
+                modifier = Modifier.layoutId(SplitSlot.Handle),
+            )
             Box(Modifier.layoutId(SplitSlot.Second).btProbe("bt-split-pane").clipToBounds()) { second() }
         },
         modifier = modifier.btProbe("bt-split"),
@@ -275,3 +191,124 @@ public fun SplitPane(
 }
 
 private enum class SplitSlot { First, Handle, Second }
+
+/**
+ * The divider of a [SplitPane], also between the children of a [DockLayout] split: the 8 px grab area (give it
+ * `stroke-hairline + 2 × GrabOutset` across) around a `line` hairline, `ink` on hover and `signal` with keyboard
+ * focus, the resize cursor, a separator named [label] with [current] as its range value within [min]..[max].
+ * The arrow keys along the split ask for [current] ± 16 px (64 with Shift; reversed in a right-to-left row),
+ * Home and End for [min] and [max], a drag for the start size plus the travel, a double-click calls [onDoubleClick];
+ * [onChange] gets the asked size unclamped. A press focuses it.
+ */
+@Composable
+internal fun SplitHandle(
+    vertical: Boolean,
+    current: Dp,
+    min: Dp,
+    max: Dp,
+    label: String,
+    source: MutableInteractionSource,
+    onChange: (Dp) -> Unit,
+    onDoubleClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val c = Bt.colors
+    val latest by rememberUpdatedState(current)
+    val change by rememberUpdatedState(onChange)
+    val double by rememberUpdatedState(onDoubleClick)
+    val hovered by source.collectIsHoveredAsState()
+    val focused by source.collectIsFocusedAsState()
+    val ring = btFocusRingVisible(focused)
+    // `.bt-split-handle { transition: background-color 80ms linear }`: line, ink on hover, signal with focus (focus wins).
+    val lineColor by animateBtColor(
+        when {
+            ring -> c.signal
+            hovered -> c.ink
+            else -> c.line
+        },
+        label = "splitHandle",
+    )
+    val signal = c.signal
+    val focus = remember { FocusRequester() }
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    // In a right-to-left row the first pane is on the right: the divider follows the pointer and the arrow keys.
+    val sign = if (!vertical && rtl) -1f else 1f
+    val hairline = BtStroke.strokeHairline
+    val grab = SplitPaneSpec.GrabOutset
+    Box(
+        modifier
+            .pointerHoverIcon(PointerIcon(Cursor(if (vertical) Cursor.N_RESIZE_CURSOR else Cursor.E_RESIZE_CURSOR)))
+            .drawBehind {
+                // `box-shadow: 0 0 0 1px var(--signal)` around the line while it shows keyboard focus.
+                if (!ring) return@drawBehind
+                val g = grab.toPx()
+                val s = SplitPaneSpec.FocusSpread.toPx()
+                val w = hairline.toPx()
+                if (vertical) drawRect(signal, Offset(0f, g - s), Size(this.size.width, w + 2 * s))
+                else drawRect(signal, Offset(g - s, 0f), Size(w + 2 * s, this.size.height))
+            }
+            .semantics {
+                contentDescription = label
+                // aria-orientation: a side-by-side split has a vertical divider.
+                separator(if (vertical) DividerOrientation.Horizontal else DividerOrientation.Vertical)
+                progressBarRangeInfo = ProgressBarRangeInfo(current.value, min.value..max(min.value, max.value))
+                setProgress { target -> change(target.dp); true }
+            }
+            .focusRequester(focus)
+            .onKeyEvent { e ->
+                if (e.type != KeyEventType.KeyDown || e.isCtrlPressed || e.isMetaPressed || e.isAltPressed) return@onKeyEvent false
+                val step = if (e.isShiftPressed) SplitPaneSpec.ShiftStep else SplitPaneSpec.Step
+                val next = when (e.key) {
+                    (if (vertical) Key.DirectionUp else Key.DirectionLeft) -> latest - step * sign
+                    (if (vertical) Key.DirectionDown else Key.DirectionRight) -> latest + step * sign
+                    Key.MoveHome -> min
+                    Key.MoveEnd -> max
+                    else -> return@onKeyEvent false
+                }
+                change(next)
+                true
+            }
+            .focusable(interactionSource = source)
+            .hoverable(source)
+            .pointerInput(vertical, sign) {
+                var lastUp = Long.MIN_VALUE / 2
+                awaitEachGesture {
+                    val down = awaitFirstDown()
+                    if (!currentEvent.buttons.isPrimaryPressed) return@awaitEachGesture // bundle.js: `if (e.button) return`
+                    down.consume()
+                    runCatching { focus.requestFocus() }
+                    val second = down.uptimeMillis - lastUp <= viewConfiguration.doubleTapTimeoutMillis
+                    val start = latest
+                    var travel = 0f
+                    while (true) {
+                        val event = awaitPointerEvent()
+                        val ch = event.changes.firstOrNull { it.id == down.id } ?: break
+                        if (ch.changedToUp() || !ch.pressed) {
+                            ch.consume()
+                            if (second) {
+                                double()
+                                lastUp = Long.MIN_VALUE / 2
+                            } else {
+                                lastUp = ch.uptimeMillis
+                            }
+                            break
+                        }
+                        val d = ch.positionChange()
+                        if (d != Offset.Zero) {
+                            travel += (if (vertical) d.y else d.x) * sign
+                            change(start + (travel / density).dp)
+                            ch.consume()
+                        }
+                    }
+                }
+            },
+    ) {
+        Box(
+            Modifier
+                .align(Alignment.Center)
+                .btProbe("bt-split-handle")
+                .then(if (vertical) Modifier.fillMaxWidth().height(hairline) else Modifier.fillMaxHeight().width(hairline))
+                .background(lineColor),
+        )
+    }
+}

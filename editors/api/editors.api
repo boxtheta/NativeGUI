@@ -135,9 +135,9 @@ public final class org/boxtheta/ui/editors/HexEditorDefaults {
 	public static final field $stable I
 	public static final field BYTES_PER_ROW_AUTO I
 	public static final field INSTANCE Lorg/boxtheta/ui/editors/HexEditorDefaults;
-	public static final field LABEL Ljava/lang/String;
 	public static final field MAX_VISIBLE_ROWS I
 	public final fun getBYTES_PER_ROW_CHOICES ()Ljava/util/List;
+	public final fun getLABEL ()Ljava/lang/String;
 }
 
 public final class org/boxtheta/ui/editors/HexEditorKt {
@@ -751,8 +751,8 @@ public final class org/boxtheta/ui/editors/TableEditKt {
 public final class org/boxtheta/ui/editors/TableEditorDefaults {
 	public static final field $stable I
 	public static final field INSTANCE Lorg/boxtheta/ui/editors/TableEditorDefaults;
-	public static final field LABEL Ljava/lang/String;
 	public static final field MAX_VISIBLE_ROWS I
+	public final fun getLABEL ()Ljava/lang/String;
 }
 
 public final class org/boxtheta/ui/editors/TableEditorKt {

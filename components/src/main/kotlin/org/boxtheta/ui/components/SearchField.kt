@@ -34,6 +34,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -43,19 +44,25 @@ import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.boxtheta.ui.components.primitives.BtGlyphs
 import org.boxtheta.ui.components.primitives.FieldBox
 import org.boxtheta.ui.components.primitives.FieldFrame
+import org.boxtheta.ui.components.primitives.InDirection
 import org.boxtheta.ui.components.primitives.LocalFieldMaxWidth
 import org.boxtheta.ui.components.primitives.Glyph
 import org.boxtheta.ui.components.primitives.btFocusRing
 import org.boxtheta.ui.components.primitives.btIntrinsicWidth
 import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.forValue
+import org.boxtheta.ui.components.primitives.valueDirection
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtRadius
 import org.boxtheta.ui.theme.BtSpace
@@ -79,7 +86,7 @@ private object SearchFieldSpec {
     val ClearFontSize = 16.sp
 
     /** bundle.js: the clear button's `aria-label`. */
-    const val CLEAR_LABEL = "Clear"
+    val CLEAR_LABEL: String get() = Texts.controls.searchField.clearButton
 }
 
 /**
@@ -118,62 +125,122 @@ public fun SearchField(
     onSubmit: (() -> Unit)? = null,
     maxWidth: Dp = LocalFieldMaxWidth.current,
 ) {
-    val c = Bt.colors
     var inner by remember { mutableStateOf(defaultValue) }
     val current = value ?: inner
     fun set(next: String) {
         if (value == null) inner = next
         onChange(next)
     }
+    SearchFieldImpl(
+        label, modifier, current, onText = ::set, field = null, onField = {},
+        onSearch, hideLabel, placeholder, hint, error, required, enabled, readOnly, interactionSource, clearInteractionSource, onSubmit, maxWidth,
+    )
+}
+
+/**
+ * A [SearchField] whose owner holds the text with its selection, e.g. to select the old query when the search is
+ * opened again, so that typing replaces it.
+ *
+ * Controlled with [value] and [onValueChange], which reports every edit and every move of the caret or the
+ * selection: compare the texts to react to edits alone. The clear (×, or Esc in the field) and the on-screen
+ * keyboard's result are reported through it too, with the caret at the end. All else is as in the String form.
+ */
+@Composable
+public fun SearchField(
+    label: String,
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
+    modifier: Modifier = Modifier,
+    onSearch: ((String) -> Unit)? = null,
+    hideLabel: Boolean = false,
+    placeholder: String? = null,
+    hint: String? = null,
+    error: String? = null,
+    required: Boolean = false,
+    enabled: Boolean = true,
+    readOnly: Boolean = false,
+    interactionSource: MutableInteractionSource? = null,
+    clearInteractionSource: MutableInteractionSource? = null,
+    onSubmit: (() -> Unit)? = null,
+    maxWidth: Dp = LocalFieldMaxWidth.current,
+) {
+    SearchFieldImpl(
+        label, modifier, value.text, onText = { onValueChange(TextFieldValue(it, TextRange(it.length))) }, field = value, onField = onValueChange,
+        onSearch, hideLabel, placeholder, hint, error, required, enabled, readOnly, interactionSource, clearInteractionSource, onSubmit, maxWidth,
+    )
+}
+
+/**
+ * Both forms: [onText] takes a whole new text (the clear, the on-screen keyboard, and an edit in the String form).
+ * [field] is null in the String form, where BasicTextField keeps the selection itself; else it is [current] with the
+ * owner's selection, and [onField] takes what the text field reports.
+ */
+@Composable
+private fun SearchFieldImpl(
+    label: String,
+    modifier: Modifier,
+    current: String,
+    onText: (String) -> Unit,
+    field: TextFieldValue?,
+    onField: (TextFieldValue) -> Unit,
+    onSearch: ((String) -> Unit)?,
+    hideLabel: Boolean,
+    placeholder: String?,
+    hint: String?,
+    error: String?,
+    required: Boolean,
+    enabled: Boolean,
+    readOnly: Boolean,
+    interactionSource: MutableInteractionSource?,
+    clearInteractionSource: MutableInteractionSource?,
+    onSubmit: (() -> Unit)?,
+    maxWidth: Dp,
+) {
+    val c = Bt.colors
     val source = interactionSource ?: remember { MutableInteractionSource() }
     val clearSource = clearInteractionSource ?: remember { MutableInteractionSource() }
     val focused by source.collectIsFocusedAsState()
     val clearFocused by clearSource.collectIsFocusedAsState()
     val focusRequester = remember { FocusRequester() }
-    val textStyle = Bt.type.data.merge(TextStyle(color = c.ink))
+    val textStyle = Bt.type.data.merge(TextStyle(color = c.ink)).forValue(current)
+    val layout = LocalLayoutDirection.current
+    val direction = valueDirection(current, layout)
     FieldFrame(label, modifier, hint = hint, error = error, required = required, enabled = enabled, hideLabel = hideLabel, maxWidth = maxWidth) {
         FieldBox(focused = (focused || clearFocused) && enabled, error = error != null) {
             if (hideLabel) HiddenLabelBox()
             CompositionLocalProvider(LocalTextSelectionColors provides btTextSelectionColors()) {
-                BasicTextField(
-                    value = current,
-                    onValueChange = { if (it != current) set(it) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .defaultMinSize(minWidth = SearchFieldSpec.InputWidth)
-                        .btIntrinsicWidth(SearchFieldSpec.InputWidth)
-                        .height(SearchFieldSpec.InputHeight)
-                        .btProbe("bt-field-input")
-                        .focusRequester(focusRequester)
-                        .pointerHoverIcon(PointerIcon.Text)
-                        .onScreenKeyboardTap(enabled && !readOnly) {
-                            OnScreenKeyboardRequest.Text(label, current, TextEntryOptions()) { if (it != current) set(it) }
-                        }
-                        .onPreviewKeyEvent { e ->
-                            if (e.type != KeyEventType.KeyDown || !enabled) return@onPreviewKeyEvent false
-                            when (e.key) {
-                                Key.Enter, Key.NumPadEnter -> when {
-                                    onSearch != null -> { onSearch(current); true }
-                                    onSubmit != null && isSubmitKey(e) -> { onSubmit(); true }
-                                    else -> false
-                                }
-                                Key.Escape -> if (current.isNotEmpty() && !readOnly) { set(""); true } else false
+                val input = Modifier
+                    .weight(1f)
+                    .defaultMinSize(minWidth = SearchFieldSpec.InputWidth)
+                    .btIntrinsicWidth(SearchFieldSpec.InputWidth)
+                    .height(SearchFieldSpec.InputHeight)
+                    .btProbe("bt-field-input")
+                    .focusRequester(focusRequester)
+                    .pointerHoverIcon(PointerIcon.Text)
+                    .onScreenKeyboardTap(enabled && !readOnly) {
+                        OnScreenKeyboardRequest.Text(label, current, TextEntryOptions()) { if (it != current) onText(it) }
+                    }
+                    .onPreviewKeyEvent { e ->
+                        if (e.type != KeyEventType.KeyDown || !enabled) return@onPreviewKeyEvent false
+                        when (e.key) {
+                            Key.Enter, Key.NumPadEnter -> when {
+                                onSearch != null -> { onSearch(current); true }
+                                onSubmit != null && isSubmitKey(e) -> { onSubmit(); true }
                                 else -> false
                             }
+                            Key.Escape -> if (current.isNotEmpty() && !readOnly) { onText(""); true } else false
+                            else -> false
                         }
-                        .semantics {
-                            contentDescription = label
-                            if (error != null) error(error)
-                        },
-                    enabled = enabled,
-                    readOnly = readOnly,
-                    textStyle = textStyle,
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    keyboardActions = KeyboardActions(onSearch = { if (onSearch != null) onSearch(current) else onSubmit?.invoke() }),
-                    interactionSource = source,
-                    cursorBrush = SolidColor(c.ink),
-                    decorationBox = { field ->
+                    }
+                    .semantics {
+                        contentDescription = label
+                        if (error != null) error(error)
+                    }
+                val keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search)
+                val keyboardActions = KeyboardActions(onSearch = { if (onSearch != null) onSearch(current) else onSubmit?.invoke() })
+                val cursor = SolidColor(c.ink)
+                val decoration: @Composable (@Composable () -> Unit) -> Unit = { inner ->
+                    InDirection(layout) {
                         Box(
                             Modifier.padding(start = BtSpace.space3 + SearchFieldSpec.TextInset, end = BtSpace.space3),
                             contentAlignment = Alignment.CenterStart,
@@ -181,14 +248,35 @@ public fun SearchField(
                             if (current.isEmpty() && placeholder != null) {
                                 BtText(placeholder, style = textStyle, color = c.inkFaint, maxLines = 1)
                             }
-                            field()
+                            InDirection(direction, inner)
                         }
-                    },
-                )
+                    }
+                }
+                InDirection(direction) {
+                    if (field == null) {
+                        BasicTextField(
+                            value = current,
+                            onValueChange = { if (it != current) onText(it) },
+                            modifier = input,
+                            enabled = enabled, readOnly = readOnly, textStyle = textStyle, singleLine = true,
+                            keyboardOptions = keyboardOptions, keyboardActions = keyboardActions, interactionSource = source,
+                            cursorBrush = cursor, decorationBox = decoration,
+                        )
+                    } else {
+                        BasicTextField(
+                            value = field,
+                            onValueChange = onField,
+                            modifier = input,
+                            enabled = enabled, readOnly = readOnly, textStyle = textStyle, singleLine = true,
+                            keyboardOptions = keyboardOptions, keyboardActions = keyboardActions, interactionSource = source,
+                            cursorBrush = cursor, decorationBox = decoration,
+                        )
+                    }
+                }
             }
             if (current.isNotEmpty()) {
                 ClearButton(enabled = enabled && !readOnly, source = clearSource) {
-                    set("")
+                    onText("")
                     focusRequester.requestFocus()
                 }
             }
@@ -198,7 +286,7 @@ public fun SearchField(
 
 /**
  * The visually hidden label of `.bt-field-hidelabel` (`position: absolute; width: 1px; height: 1px; margin: -1px;
- * clip`): an empty 1px box just outside the field's top-left corner, which takes no room. It is here so the
+ * clip`): an empty 1px box just outside the field's top corner at the start, which takes no room. It is here so the
  * geometry probe finds the element the reference has; the label itself reaches assistive technology as the
  * input's content description.
  */
@@ -213,7 +301,7 @@ private fun RowScope.HiddenLabelBox() {
             .layout { measurable, _ ->
                 val one = BtStroke.strokeHairline.roundToPx()
                 val p = measurable.measure(Constraints.fixed(one, one))
-                layout(0, 0) { p.place(-2 * one, -2 * one) }
+                layout(0, 0) { p.place(if (layoutDirection == LayoutDirection.Rtl) one else -2 * one, -2 * one) } // placeRelative needs a width
             }
             .btProbe("bt-field-label"),
     )

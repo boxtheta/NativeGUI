@@ -32,6 +32,8 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import org.boxtheta.ui.testkit.BtRenderer
 import org.boxtheta.ui.testkit.setBtContent
 import kotlin.test.Test
@@ -137,6 +139,59 @@ class SearchFieldTest {
         value = "rst"
         waitForIdle()
         input("f").assertTextEquals("rst")
+    }
+
+    @Test fun aSelectedValueIsReplacedByTyping() = runComposeUiTest {
+        var value by mutableStateOf(TextFieldValue("clk", TextRange(0, 3)))
+        setBtContent { SearchField("Find", value, { value = it }, Modifier.testTag("f")) }
+        input("f").performTextInput("r")
+        waitForIdle()
+        input("f").performTextInput("st")
+        waitForIdle()
+        assertEquals(TextFieldValue("rst", TextRange(3)), value)
+        value = value.copy(selection = TextRange(0, 3)) // selected again by the owner
+        waitForIdle()
+        input("f").performTextInput("en")
+        waitForIdle()
+        assertEquals("en", value.text)
+    }
+
+    @Test fun theOwnerOfASelectionGetsEditsAndTheClear() = runComposeUiTest {
+        var value by mutableStateOf(TextFieldValue(""))
+        val texts = mutableListOf<String>()
+        setBtContent { SearchField("Find", value, { value = it; texts += it.text }, Modifier.testTag("f")) }
+        clear("f").assertDoesNotExist()
+        input("f").performTextInput("irq")
+        waitForIdle()
+        clear("f").performClick()
+        waitForIdle()
+        input("f").assertTextEquals("")
+        input("f").assertIsFocused()
+        clear("f").assertDoesNotExist()
+        assertEquals(listOf("irq", ""), texts.distinct())
+    }
+
+    @Test fun enterAndEscapeWithASelectionHeldByTheOwner() = runComposeUiTest {
+        var value by mutableStateOf(TextFieldValue("ifaces", TextRange(0, 6)))
+        val searches = mutableListOf<String>()
+        var parentEscapes = 0
+        setBtContent {
+            Column(Modifier.onKeyEvent { if (it.key == Key.Escape && it.type == KeyEventType.KeyDown) { parentEscapes++; true } else false }) {
+                SearchField("Find", value, { value = it }, Modifier.testTag("f"), onSearch = { searches += it })
+            }
+        }
+        input("f").requestFocus()
+        input("f").performKeyInput { pressKey(Key.Enter) }
+        waitForIdle()
+        assertEquals(listOf("ifaces"), searches)
+        assertEquals("ifaces", value.text)
+        input("f").performKeyInput { pressKey(Key.Escape) } // clears: the field takes it
+        waitForIdle()
+        assertEquals("", value.text)
+        assertEquals(0, parentEscapes)
+        input("f").performKeyInput { pressKey(Key.Escape) } // empty: the parent gets it
+        waitForIdle()
+        assertEquals(1, parentEscapes)
     }
 
     @Test fun errorIsExposed() = runComposeUiTest {

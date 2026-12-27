@@ -117,4 +117,27 @@ class SwitchTest {
             .assertWidthIsEqualTo(34.dp)
             .assertHeightIsEqualTo(20.dp)
     }
+
+    @Test fun anAccessibleNameIsReadInPlaceOfTheLabelThatIsDrawn() = runComposeUiTest {
+        val changes = mutableListOf<String>()
+        setBtContent {
+            Column {
+                for (plugin in listOf("Waveform viewer", "Netlist export")) {
+                    Switch("On", Modifier.testTag(plugin), onChange = { changes += "$plugin $it" }, accessibleName = plugin)
+                }
+                Switch("On", Modifier.testTag("plain"))
+            }
+        }
+        onNode(hasContentDescription("Waveform viewer") and isFocusable()).assertIsOff()
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.ContentDescription, listOf("Waveform viewer")))
+        // "On" is heard of the switch without a name of its own only, and is nowhere a text.
+        onAllNodes(hasContentDescription("On"), useUnmergedTree = true).assertCountEquals(1)
+        onAllNodesWithText("On", useUnmergedTree = true).assertCountEquals(0)
+        // It is drawn as before, and a click on it is one on the switch.
+        assertEquals(onNodeWithTag("plain").getBoundsInRoot().width, onNodeWithTag("Netlist export").getBoundsInRoot().width)
+        onNodeWithTag("Netlist export").performMouseInput { click(Offset((34 + 8 + 5).dp.toPx(), centerY)) }
+        waitForIdle()
+        onNode(hasContentDescription("Netlist export")).assertIsOn()
+        assertEquals(listOf("Netlist export true"), changes)
+    }
 }

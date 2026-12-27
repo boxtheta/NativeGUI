@@ -47,6 +47,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -56,6 +57,7 @@ import org.boxtheta.ui.components.primitives.Disclosure
 import org.boxtheta.ui.components.primitives.btCssTextWidth
 import org.boxtheta.ui.components.primitives.btProbe
 import org.boxtheta.ui.components.primitives.btSelectionMark
+import org.boxtheta.ui.components.primitives.startOffset
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtBreakpoint
 import org.boxtheta.ui.theme.BtRadius
@@ -121,9 +123,9 @@ internal object SidebarSpec {
     val CountPaddingX = 5.dp
 
     /** bundle.js: `nav aria-label={label || 'Sections'}`. */
-    const val DEFAULT_LABEL = "Sections"
+    val DEFAULT_LABEL: String get() = Texts.navigation.sidebar.label
     /** What `aria-current="page"` is announced as. */
-    const val CURRENT = "Current page"
+    val CURRENT: String get() = Texts.navigation.currentPage
 }
 
 /**
@@ -169,7 +171,7 @@ public fun Sidebar(
         .drawBehind {
             val w = hairline.toPx()
             if (narrow) drawRect(line, Offset(0f, size.height - w), Size(size.width, w))
-            else drawRect(line, Offset(size.width - w, 0f), Size(w, size.height))
+            else drawRect(line, startOffset(size.width - w, w), Size(w, size.height)) // border-right: towards the page
         }
         .semantics {
             contentDescription = label
@@ -341,7 +343,9 @@ private fun ProbedCaret(angle: Float) {
                     val px = (bound * density).roundToInt()
                     val p = m.measure(Constraints.fixed(px, px))
                     layout(0, 0) {
-                        p.place(((centreX - bound / 2f) * density).roundToInt(), ((centreY - bound / 2f) * density).roundToInt())
+                        val x = ((centreX - bound / 2f) * density).roundToInt()
+                        // placeRelative needs a width to mirror in, and this layout has none
+                        p.place(if (layoutDirection == LayoutDirection.Rtl) -x - px else x, ((centreY - bound / 2f) * density).roundToInt())
                     }
                 }
                 .btProbe("bt-caret"),

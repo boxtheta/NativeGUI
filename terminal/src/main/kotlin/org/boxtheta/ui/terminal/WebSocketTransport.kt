@@ -86,7 +86,7 @@ internal class WebSocketTransport(
             client.shutdownNow()
             if (live()) {
                 synchronized(lock) { if (current === this) current = null }
-                on.status(TerminalStatus.Error, "Connection failed: $url")
+                on.status(TerminalStatus.Error, Texts.terminal.connectionFailed(url = url))
             }
         }
 
@@ -156,13 +156,17 @@ internal class WebSocketTransport(
             ended(
                 webSocket,
                 TerminalStatus.Closed,
-                if (statusCode == WebSocket.NORMAL_CLOSURE) "" else "Closed with code $statusCode" + (if (reason.isNotEmpty()) ": $reason" else ""),
+                when {
+                    statusCode == WebSocket.NORMAL_CLOSURE -> ""
+                    reason.isEmpty() -> Texts.terminal.closedWithCode(code = statusCode)
+                    else -> Texts.terminal.closedWithReason(code = statusCode, reason = reason)
+                },
             )
             return null
         }
 
         override fun onError(webSocket: WebSocket, error: Throwable) {
-            ended(webSocket, TerminalStatus.Closed, "Closed with code $ABNORMAL_CLOSURE")
+            ended(webSocket, TerminalStatus.Closed, Texts.terminal.closedWithCode(code = ABNORMAL_CLOSURE))
         }
     }
 

@@ -41,7 +41,7 @@ internal object SpinnerSpec {
     }
 
     /** bundle.js: `p.label || 'Loading'`, in a visually hidden `.bt-vh` span. */
-    const val DEFAULT_LABEL = "Loading"
+    val DEFAULT_LABEL: String get() = Texts.controls.spinner.loading
 
     /** `.bt-spinner { gap: 2px }`; the `gap: 3px` of `.bt-spinner-lg .bt-spinner-cell` sits on a non-flex cell and has no effect. */
     val Gap = 2.dp
@@ -84,7 +84,8 @@ internal object SpinnerSpec {
  * Inherits the content colour (CSS `currentColor`) unless [color] is given. [label] is the status text for
  * assistive technology: the spinner is a polite live region (`role="status"`) and reports itself busy (an
  * indeterminate progress indicator). Under reduced motion it steps three times slower, as bundle.css does; in
- * frozen renders it shows the t = 0 frame (first cell lit, the others at 25 %).
+ * frozen renders it shows the t = 0 frame (first cell lit, the others at 25 %). For a panel or a region that is loading
+ * use [MatrixSpinner], for a full screen or a whole view [Loader].
  */
 @Composable
 public fun Spinner(

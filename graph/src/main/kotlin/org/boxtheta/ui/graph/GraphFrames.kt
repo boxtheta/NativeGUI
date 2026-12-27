@@ -52,8 +52,8 @@ import org.boxtheta.ui.theme.btFocusRing
 
 /** Words of comment frames. */
 internal object GraphFrameText {
-    const val UNTITLED = "Untitled"
-    const val TITLE_FIELD = "Frame title"
+    val UNTITLED: String get() = Texts.graph.frame.untitled
+    val TITLE_FIELD: String get() = Texts.graph.frame.titleField
 }
 
 /**
@@ -74,10 +74,11 @@ internal fun GraphFrameView(frame: GraphFrame, ctl: GraphController, modifier: M
     val title = frame.title.ifEmpty { GraphFrameText.UNTITLED }
     val style = Bt.type.code.merge(TextStyle(fontWeight = GraphEditorSpec.TitleWeight))
     val rule = c.line
+    val said = Texts.graph.frame.description(title = title)
     Box(
         modifier
             .semantics {
-                contentDescription = "Frame $title"
+                contentDescription = said
                 this.selected = selected
             }
             .btFocusRing(cursor, radius = BtRadius.radiusMd)
@@ -119,6 +120,7 @@ private fun FrameTitleField(frame: GraphFrame, ctl: GraphController, style: Text
             withFrameNanos { }
         }
     }
+    val fieldLabel = GraphFrameText.TITLE_FIELD
     CompositionLocalProvider(LocalTextSelectionColors provides TextSelectionColors(handleColor = c.signal, backgroundColor = c.signalSoft)) {
         BasicTextField(
             value = value,
@@ -126,7 +128,7 @@ private fun FrameTitleField(frame: GraphFrame, ctl: GraphController, style: Text
             modifier = Modifier
                 .fillMaxWidth()
                 .focusRequester(requester)
-                .semantics { contentDescription = GraphFrameText.TITLE_FIELD }
+                .semantics { contentDescription = fieldLabel }
                 .onFocusChanged { s ->
                     if (s.isFocused) hadFocus = true
                     // Leaving the field keeps what was typed.

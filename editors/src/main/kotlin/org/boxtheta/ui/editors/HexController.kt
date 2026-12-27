@@ -28,6 +28,7 @@ import kotlinx.coroutines.launch
 import org.boxtheta.ui.theme.BtPlatform
 import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.StringSelection
+import java.awt.event.KeyEvent.CHAR_UNDEFINED
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.max
@@ -35,26 +36,26 @@ import kotlin.math.min
 
 /** The words of the hex editor's announcements and messages. */
 internal object HexWords {
-    fun bytes(n: Int) = if (n == 1) "1 byte" else "${"%,d".format(n)} bytes"
+    fun bytes(n: Int) = Texts.hex.bytes(n)
     fun at(o: Int) = "0x${HexText.offset(o.toLong())}"
-    const val MORE = "More"
-    const val STATUS_LABEL = "Hex editor status"
-    const val TOGGLE_MODE = "Toggle overwrite and insert"
-    const val INSERT = "Insert mode"
-    const val OVERWRITE = "Overwrite mode"
-    const val FIXED = "Fixed size: overwrite only"
-    const val NOT_HEX = "Paste refused: the clipboard does not hold hex bytes"
-    const val EMPTY_CLIPBOARD = "Nothing to paste"
-    const val NOT_FOUND = "Not found"
-    const val WRAPPED = "Wrapped to the start"
-    const val WRAPPED_BACK = "Wrapped to the end"
-    const val NO_QUERY = "Type bytes (DE AD) or text"
-    const val NOT_OFFSET = "Not an offset: type 0x1F or 31"
-    const val REFUSED = "Edit refused"
-    const val PAST_END = "Refused: no room past the end (fixed size)"
-    fun tooBig(max: Int) = "Refused: more than the maximum of ${bytes(max)}"
-    fun pastEnd(o: Long, size: Int) = if (size == 0) "0x${java.lang.Long.toHexString(o).uppercase()} is past the end: there are no bytes"
-    else "0x${java.lang.Long.toHexString(o).uppercase()} is past the end (last byte 0x${Integer.toHexString(size - 1).uppercase()})"
+    val MORE: String get() = Texts.hex.toolbar.more
+    val STATUS_LABEL: String get() = Texts.hex.status.label
+    val TOGGLE_MODE: String get() = Texts.hex.status.toggleModeAction
+    val INSERT: String get() = Texts.hex.mode.insertOn
+    val OVERWRITE: String get() = Texts.hex.mode.overwriteOn
+    val FIXED: String get() = Texts.hex.mode.fixedSize
+    val NOT_HEX: String get() = Texts.hex.refused.notHex
+    val EMPTY_CLIPBOARD: String get() = Texts.hex.refused.emptyClipboard
+    val NOT_FOUND: String get() = Texts.hex.search.notFound
+    val WRAPPED: String get() = Texts.hex.search.wrappedToStart
+    val WRAPPED_BACK: String get() = Texts.hex.search.wrappedToEnd
+    val NO_QUERY: String get() = Texts.hex.search.noQuery
+    val NOT_OFFSET: String get() = Texts.hex.search.notOffset
+    val REFUSED: String get() = Texts.hex.refused.edit
+    val PAST_END: String get() = Texts.hex.refused.pastEnd
+    fun tooBig(max: Int) = Texts.hex.refused.tooBig(bytes = bytes(max))
+    fun pastEnd(o: Long, size: Int) = if (size == 0) Texts.hex.search.pastEndEmpty(offset = java.lang.Long.toHexString(o).uppercase())
+    else Texts.hex.search.pastEnd(offset = java.lang.Long.toHexString(o).uppercase(), last = Integer.toHexString(size - 1).uppercase())
 }
 
 /**
@@ -96,6 +97,8 @@ internal class HexController(val view: HexEditorView) {
     val rows: Int get() = max(1, ceil((maxCursor + 1).toDouble() / bpr).toInt())
     val contentPx: Float get() = rows * rowPx + 2 * padPx
     val maxScroll: Float get() = max(0f, contentPx - viewportPx)
+    /** Whether the rows overflow the viewport: the scrollbar then lies over the body's right edge. */
+    val scrolls: Boolean get() = contentPx > viewportPx + 0.5f
     val pageRows: Int get() = max(1, floor((viewportPx - 2 * padPx) / rowPx).toInt() - 1)
 
     // ------------------------------------------------------------------ announcements
@@ -222,12 +225,12 @@ internal class HexController(val view: HexEditorView) {
         view.pendingNibble = -1
         view.column = column
         seal()
-        announce(if (column == HexColumn.Hex) "Hex column" else "Text column")
+        announce(if (column == HexColumn.Hex) Texts.hex.announce.hexColumn else Texts.hex.announce.textColumn)
     }
 
     private fun escape(): Boolean {
         return when {
-            view.pendingNibble >= 0 -> { view.pendingNibble = -1; announce("Half-typed byte abandoned"); true }
+            view.pendingNibble >= 0 -> { view.pendingNibble = -1; announce(Texts.hex.announce.halfByteAbandoned); true }
             view.anchor != null -> { view.anchor = null; true }
             else -> false
         }
@@ -244,8 +247,9 @@ internal class HexController(val view: HexEditorView) {
 
     private fun typed(e: KeyEvent): Boolean {
         val cp = e.utf16CodePoint
-        if (cp < ' '.code || cp == 0x7F) return false
-        if (!editable) return cp != 0
+        // AWT gives a key that types nothing (Shift alone, F1) a character all the same, which Compose passes on.
+        if (cp < ' '.code || cp == 0x7F || cp == CHAR_UNDEFINED.code) return false
+        if (!editable) return true
         if (view.full && mode == HexMode.Overwrite && !canGrow) { refuse(HexWords.PAST_END); return true }
         if (view.column == HexColumn.Hex) {
             val d = Character.digit(cp, 16)
@@ -311,7 +315,7 @@ internal class HexController(val view: HexEditorView) {
         reveal()
         if (!typing) {
             seal()
-            announce("Pasted ${HexWords.bytes(data.size)} at ${HexWords.at(at)}")
+            announce(Texts.hex.announce.pasted(bytes = HexWords.bytes(data.size), offset = HexWords.at(at)))
         }
         return true
     }
@@ -367,7 +371,7 @@ internal class HexController(val view: HexEditorView) {
             seal()
             send(HexEdit.Overwrite(range.first, HexBytes.zeros(range.last - range.first + 1)))
             seal()
-            announce("Zeroed ${HexWords.bytes(range.last - range.first + 1)}")
+            announce(Texts.hex.announce.zeroed(bytes = HexWords.bytes(range.last - range.first + 1)))
             return
         }
         if (sel != null) { removeSelection(sel); return }
@@ -383,17 +387,17 @@ internal class HexController(val view: HexEditorView) {
         seal()
         view.anchor = null
         view.cursor = r.first
-        announce("Removed ${HexWords.bytes(r.last - r.first + 1)}")
+        announce(Texts.hex.announce.removed(bytes = HexWords.bytes(r.last - r.first + 1)))
     }
 
     fun undo() {
         view.pendingNibble = -1
-        if (onUndo?.invoke() == true) announce("Undone")
+        if (onUndo?.invoke() == true) announce(Texts.hex.announce.undone)
     }
 
     fun redo() {
         view.pendingNibble = -1
-        if (onRedo?.invoke() == true) announce("Redone")
+        if (onRedo?.invoke() == true) announce(Texts.hex.announce.redone)
     }
 
     fun selectAll() {
@@ -402,7 +406,7 @@ internal class HexController(val view: HexEditorView) {
         view.cursor = bytes.size - 1
         view.pendingNibble = -1
         seal()
-        announce("Selected all ${HexWords.bytes(bytes.size)}")
+        announce(Texts.hex.announce.selectedAll(bytes = HexWords.bytes(bytes.size)))
     }
 
     /** The selected range, or the cursor byte, within the bytes; null when there is no byte there. */
@@ -424,7 +428,8 @@ internal class HexController(val view: HexEditorView) {
         val cb = clipboard
         scope?.launch { runCatching { cb?.setClipEntry(ClipEntry(StringSelection(text))) } }
         val n = copyRange()!!.let { it.last - it.first + 1 }
-        announce("Copied ${HexWords.bytes(n)} as ${if (view.column == HexColumn.Hex) "hex" else "text"}")
+        val copied = HexWords.bytes(n)
+        announce(if (view.column == HexColumn.Hex) Texts.hex.announce.copiedAsHex(bytes = copied) else Texts.hex.announce.copiedAsText(bytes = copied))
         return true
     }
 
@@ -433,7 +438,7 @@ internal class HexController(val view: HexEditorView) {
         if (mode == HexMode.Insert) view.selection?.let { removeSelection(it) } ?: run {
             val c = view.cursor
             if (c < bytes.size) send(HexEdit.Delete(c, 1))
-        } else announce("Copied; cut removes bytes in insert mode only")
+        } else announce(Texts.hex.announce.cutNeedsInsert)
     }
 
     @OptIn(ExperimentalComposeUiApi::class)
@@ -474,8 +479,9 @@ internal class HexController(val view: HexEditorView) {
             wrapped = i >= 0
         }
         if (i < 0) {
-            view.findMessage = HexWords.NOT_FOUND
-            announce("${HexWords.NOT_FOUND}: ${view.findQuery}")
+            view.notFound = HexWords.NOT_FOUND
+            view.findMessage = view.notFound
+            announce(Texts.hex.search.notFoundQuery(query = view.findQuery))
             return false
         }
         view.anchor = i
@@ -484,7 +490,15 @@ internal class HexController(val view: HexEditorView) {
         seal()
         reveal(i)
         view.findMessage = if (wrapped) (if (forward) HexWords.WRAPPED else HexWords.WRAPPED_BACK) else null
-        announce("Found ${HexWords.bytes(pattern.size)} at ${HexWords.at(i)}" + if (wrapped) "; ${view.findMessage!!.lowercase()}" else "")
+        val found = HexWords.bytes(pattern.size)
+        val at = HexWords.at(i)
+        announce(
+            when {
+                !wrapped -> Texts.hex.search.found(bytes = found, offset = at)
+                forward -> Texts.hex.search.foundWrappedToStart(bytes = found, offset = at)
+                else -> Texts.hex.search.foundWrappedToEnd(bytes = found, offset = at)
+            },
+        )
         return true
     }
 
@@ -504,7 +518,7 @@ internal class HexController(val view: HexEditorView) {
         }
         view.gotoError = null
         move(o.toInt(), false)
-        announce("At ${HexWords.at(o.toInt())}")
+        announce(Texts.hex.search.atOffset(offset = HexWords.at(o.toInt())))
         return true
     }
 
@@ -542,6 +556,6 @@ internal class HexController(val view: HexEditorView) {
         while (s > 0 && word(s - 1)) s--
         while (e < bytes.size - 1 && word(e + 1)) e++
         view.select(s..e)
-        announce("Selected ${HexWords.bytes(e - s + 1)}")
+        announce(Texts.hex.announce.selected(bytes = HexWords.bytes(e - s + 1)))
     }
 }

@@ -1,7 +1,12 @@
 package org.boxtheta.ui.editors
 
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.isFocused
@@ -13,6 +18,7 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -99,6 +105,54 @@ class HexKeyboardTest {
         assertEquals(-1, h.view.pendingNibble)
         assertEquals(8, h.bytes.size)
         assertEquals(1, h.state.changedCount)
+    }
+
+    /**
+     * Presses [key] as AWT reports it, with [char] for its character: U+FFFF (`CHAR_UNDEFINED`) for a key that types
+     * none, which the test's own key input never sends. Returns whether anything consumed the press.
+     */
+    @OptIn(InternalComposeUiApi::class)
+    private fun ComposeUiTest.awtKey(key: Key, char: Int = 0xFFFF, shift: Boolean = false): Boolean {
+        val e = KeyEvent(key, KeyEventType.KeyDown, codePoint = char, isShiftPressed = shift)
+        return runOnUiThread { (this as SkikoComposeUiTest).scene.sendKeyEvent(e) }.also { waitForIdle() }
+    }
+
+    @Test fun aKeyWithoutACharacterTypesNothing() = runComposeUiTest {
+        val h = HexHost(seq(8))
+        showHex(h)
+        focusHex()
+        for (column in HexColumn.entries) {
+            h.view.column = column
+            for (key in listOf(Key.ShiftLeft, Key.CapsLock, Key.F1)) {
+                val consumed = awtKey(key, shift = key == Key.ShiftLeft)
+                assertContentEquals(seq(8), h.bytes, "$key in the $column column")
+                assertFalse(consumed, "$key in the $column column goes on to the parent")
+            }
+        }
+        assertTrue(awtKey(Key.A, 'A'.code, shift = true))
+        assertContentEquals(b('A'.code, 1, 2, 3, 4, 5, 6, 7), h.bytes)
+    }
+
+    @Test fun aReadOnlyEditorLeavesAKeyWithoutACharacterToOthers() = runComposeUiTest {
+        val h = HexHost(seq(8))
+        showHex(h, readOnly = true)
+        focusHex()
+        for (column in HexColumn.entries) {
+            h.view.column = column
+            assertFalse(awtKey(Key.ShiftLeft, shift = true), "$column column")
+        }
+    }
+
+    @Test fun aKeyWithoutACharacterIsNotRefusedPastTheEnd() = runComposeUiTest {
+        val h = HexHost(seq(1))
+        showHex(h, resizable = false)
+        focusHex()
+        h.view.column = HexColumn.Text
+        awtKey(Key.A, 'a'.code)
+        awtKey(Key.ShiftLeft, shift = true)
+        assertNull(h.view.message)
+        awtKey(Key.B, 'b'.code)
+        assertEquals(HexWords.PAST_END, h.view.message)
     }
 
     @Test fun charactersTypedInTheTextColumn() = runComposeUiTest {

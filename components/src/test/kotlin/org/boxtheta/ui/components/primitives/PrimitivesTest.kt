@@ -131,13 +131,13 @@ class PrimitivesTest {
 
     @Test fun fieldFrameShowsUppercaseLabelRequiredMarkAndErrorPrefix() = runComposeUiTest {
         setBtContent {
-            FieldFrame("Supply voltage", Modifier.testTag("f"), hint = "ignored when there is an error", error = "Out of range", required = true) {
+            FieldFrame("Supply voltage", Modifier.testTag("f"), hint = "Stays beside an error", error = "Out of range", required = true) {
                 FieldBox(focused = false, error = true, unit = "V") { BtText("48", Modifier.padding(horizontal = 12.dp)) }
             }
         }
         onNodeWithText("SUPPLY VOLTAGE").assertExists()
         onNodeWithText("■ Out of range").assertExists()
-        onNodeWithText("ignored when there is an error").assertDoesNotExist()
+        onNodeWithText("Stays beside an error").assertExists()
         onNodeWithText(" *").assertDoesNotExist() // the mark is decoration
         onNodeWithText("V").assertExists()
     }

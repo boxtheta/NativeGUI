@@ -1,6 +1,7 @@
 package org.boxtheta.ui.components
 
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.scrollBy
@@ -15,8 +16,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
@@ -62,12 +65,23 @@ private const val BAR_V = "barV"
 private const val BAR_H = "barH"
 private const val RING = "ring"
 
-/** Focus bookkeeping of one ScrollArea, written by its focus and key callbacks (no recomposition needed). */
+/** Focus bookkeeping of one ScrollArea, written by its focus callback (no recomposition needed). */
 private class ScrollAreaFocus {
     /** The area or something inside it had focus after the last change. */
     var had = false
     /** The area itself had focus after the last change. */
     var self = false
+    /** The area is handing its focus on to its content: for now the focus may go inwards but not out. */
+    var handingOn = false
+        private set
+
+    /** Something in the content has the focus. */
+    val inside: Boolean get() = had && !self
+
+    fun handOn(move: () -> Unit) {
+        handingOn = true
+        try { move() } finally { handingOn = false }
+    }
 }
 
 /**
@@ -88,7 +102,10 @@ private class ScrollAreaFocus {
  * `horizontalScroll` do (Shift + wheel scrolls sideways), over the bars too.
  *
  * **Keyboard.** The area never takes a Tab stop from its content: when Tab reaches an area whose content holds
- * something focusable, focus goes straight on to that, and Shift+Tab from it leaves the area. When the content
+ * something focusable, focus goes straight on to the first of it in Tab order (wherever it is laid out, and scrolled
+ * into view if need be), Shift+Tab from the control after the area goes to the last, and Shift+Tab from the first
+ * leaves the area, and any area this one is in. A request for the focus of an area that can scroll is as an arrival by
+ * Tab; one whose content fits is nothing to focus, and Compose picks a control in it by its place. When the content
  * holds nothing focusable, the area is a Tab stop of its own while it can scroll (as Chrome makes such a scroller
  * focusable, and as CodeBlock does), with an inset focus ring (`focus`, 2 px, as the design system draws rings
  * inside scrolling regions), and then: ↑ / ↓ and ← / → scroll by 40 dp; Page Up / Page Down, and Space / Shift+Space,
@@ -169,16 +186,6 @@ public fun ScrollArea(
                             scrollByOffset { o -> Offset(horizontalState.scrollBy(o.x), verticalState.scrollBy(o.y)) }
                         }
                     }
-                    .onKeyEvent { e ->
-                        // Shift+Tab from the content's first focusable element would land on the area (a focus
-                        // parent comes before its children): step over it. Done here, in the key event (after the
-                        // focused element, which may take Shift+Tab itself, has passed it on), because a focus move
-                        // from inside a focus change is undone by the move in progress.
-                        if (e.type != KeyEventType.KeyDown || e.key != Key.Tab || !e.isShiftPressed || focus.self || !focus.had) return@onKeyEvent false
-                        focusManager.moveFocus(FocusDirection.Previous)
-                        if (focus.self) focusManager.moveFocus(FocusDirection.Previous)
-                        true
-                    }
                     .onKeyEvent(::onKey)
                     .onFocusChanged { s ->
                         val arrived = s.isFocused && !focus.had
@@ -186,9 +193,25 @@ public fun ScrollArea(
                         focus.self = s.isFocused
                         // Arrived from outside (Tab, or requestFocus): hand focus on to the content's first focusable
                         // element, if it has one; with none, the area keeps focus and scrolls by the keyboard. After
-                        // the focus move in progress has finished, for the reason above.
-                        if (arrived) scope.launch { if (focus.self) focusManager.moveFocus(FocusDirection.Enter) }
+                        // the focus move in progress has finished, which would undo a move made from inside it. Next
+                        // goes by the order of the content, as Tab does; Enter would go by where things are, and
+                        // pass over controls.
+                        if (arrived) {
+                            var inTheMove = true
+                            scope.launch {
+                                // A window runs this once the move is over. Where coroutines run at once (Compose's older
+                                // test host, a scene without a window) the move is still in progress: a frame later then.
+                                if (inTheMove) withFrameNanos { }
+                                if (focus.self) focus.handOn { focusManager.moveFocus(FocusDirection.Next) }
+                            }
+                            inTheMove = false
+                        }
                     }
+                    // A focus parent comes just before its children, so a move back from the content's first control
+                    // would land here and be handed on to that control again. While the focus is in the content the
+                    // area is therefore none that can have it, whoever makes the move (Shift+Tab, or a control that
+                    // takes the key and moves the focus itself, as Textarea does); so with every area around it.
+                    .focusProperties { if (focus.inside) canFocus = false }
                     .focusable(enabled = canScroll, interactionSource = source)
                     .then(if (vertical) Modifier.verticalScroll(verticalState) else Modifier)
                     .then(if (horizontal) Modifier.horizontalScroll(horizontalState) else Modifier),
@@ -198,7 +221,15 @@ public fun ScrollArea(
             // Drawn last, over the content and the bars.
             if (focused && canScroll) Spacer(Modifier.layoutId(RING).btFocusRing(true, BtRadius.radius0, inset = true))
         },
-        modifier = modifier,
+        // With nothing to focus in the content, handing on (above) would go to what follows the area. A group around the
+        // area says no to that; the area itself is not asked when it has the focus. The group is outside of the caller's
+        // modifier, whose focus modifiers are for the area. Of two that say whether it can have the focus the outer one
+        // counts, so what the area says of that is said here too, for a caller that says it can.
+        modifier = Modifier
+            .focusProperties { onExit = { if (focus.handingOn) cancelFocusChange() } }
+            .focusGroup()
+            .focusProperties { if (focus.inside || focus.handingOn) canFocus = false }
+            .then(modifier),
     ) { measurables, constraints ->
         val bar = ScrollbarSpec.Thickness.roundToPx()
         val gutterV = if (gutter && showV) bar else 0

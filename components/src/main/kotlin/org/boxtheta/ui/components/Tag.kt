@@ -33,6 +33,7 @@ import org.boxtheta.ui.components.primitives.btCssLineBox
 import org.boxtheta.ui.components.primitives.btCssTextWidth
 import org.boxtheta.ui.components.primitives.btFocusRing
 import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.forValue
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtRadius
 import org.boxtheta.ui.theme.BtSpace
@@ -53,8 +54,8 @@ internal object TagSpec {
     /** `.bt-tag-x { opacity: .7 }`, `.bt-tag-x:hover { opacity: 1 }`. */
     const val REMOVE_REST_ALPHA = 0.7f
     /** bundle.js: `aria-label: 'Remove ' + children` when children is a string, else 'Remove tag'. */
-    const val REMOVE_PREFIX = "Remove "
-    const val REMOVE_FALLBACK = "Remove tag"
+    fun removeLabel(text: String): String = Texts.controls.tag.remove(name = text)
+    val REMOVE_FALLBACK: String get() = Texts.controls.tag.removeTag
 }
 
 /**
@@ -70,7 +71,7 @@ public fun Tag(
     onRemove: (() -> Unit)? = null,
     removeInteractionSource: MutableInteractionSource? = null,
 ) {
-    Tag(modifier, selected, onRemove, TagSpec.REMOVE_PREFIX + text, removeInteractionSource) {
+    Tag(modifier, selected, onRemove, TagSpec.removeLabel(text), removeInteractionSource) {
         BtText(text, Modifier.btCssTextWidth(text, LocalBtTextStyle.current!!), maxLines = 1, softWrap = false, overflow = TextOverflow.Visible)
     }
 }
@@ -91,7 +92,7 @@ public fun Tag(
     val c = Bt.colors
     val shape = RoundedCornerShape(BtRadius.radiusSm)
     val fg = if (selected) c.surface else c.ink
-    val style = Bt.type.code.merge(TextStyle(fontSize = TagSpec.FontSize, lineHeight = TagSpec.LineHeight))
+    val style = Bt.type.code.merge(TextStyle(fontSize = TagSpec.FontSize, lineHeight = TagSpec.LineHeight)).forValue()
     Row(
         modifier
             .btProbe("bt-tag")

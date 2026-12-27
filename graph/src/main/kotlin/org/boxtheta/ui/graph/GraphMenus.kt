@@ -73,24 +73,24 @@ import kotlin.math.roundToInt
 
 /** Words of the editor's menus and controls. */
 public object GraphMenuText {
-    public const val ADD_NODE: String = "Add node"
-    public const val ADD_NODE_MENU: String = "Add-node menu"
-    public const val SEARCH_PLACEHOLDER: String = "Search node types"
-    public const val NO_MATCH: String = "No node type matches"
-    public const val OTHER_CATEGORY: String = "Other"
-    public const val COPY: String = "Copy"
-    public const val CUT: String = "Cut"
-    public const val DUPLICATE: String = "Duplicate"
-    public const val DISCONNECT: String = "Disconnect"
-    public const val FRAME_SELECTION: String = "Frame selection"
-    public const val DELETE: String = "Delete"
-    public const val RENAME: String = "Rename"
-    public const val SELECT_CONTENTS: String = "Select contents"
-    public const val DELETE_FRAME: String = "Delete frame"
-    public const val ZOOM_IN: String = "Zoom in (+)"
-    public const val ZOOM_OUT: String = "Zoom out (−)"
-    public const val FIT: String = "Fit to view (F)"
-    public const val MINIMAP: String = "Overview of the graph"
+    public val ADD_NODE: String get() = Texts.menus.addNode
+    public val ADD_NODE_MENU: String get() = Texts.menus.addNodeMenu
+    public val SEARCH_PLACEHOLDER: String get() = Texts.menus.searchPlaceholder
+    public val NO_MATCH: String get() = Texts.menus.noMatch
+    public val OTHER_CATEGORY: String get() = Texts.menus.otherCategory
+    public val COPY: String get() = Texts.menus.copy
+    public val CUT: String get() = Texts.menus.cut
+    public val DUPLICATE: String get() = Texts.menus.duplicate
+    public val DISCONNECT: String get() = Texts.menus.disconnect
+    public val FRAME_SELECTION: String get() = Texts.menus.frameSelection
+    public val DELETE: String get() = Texts.menus.delete
+    public val RENAME: String get() = Texts.menus.rename
+    public val SELECT_CONTENTS: String get() = Texts.menus.selectContents
+    public val DELETE_FRAME: String get() = Texts.menus.deleteFrame
+    public val ZOOM_IN: String get() = Texts.menus.zoomIn
+    public val ZOOM_OUT: String get() = Texts.menus.zoomOut
+    public val FIT: String get() = Texts.menus.fit
+    public val MINIMAP: String get() = Texts.menus.minimap
 }
 
 /** Places a floating layer's top-left corner [offset] px from its anchor's (the editor's) top-left, inside the window. */
@@ -128,9 +128,11 @@ internal fun GraphAddNodeMenu(ctl: GraphController, menu: AddMenu) {
         val q = query.trim()
         types.filter { q.isEmpty() || it.title.contains(q, true) || it.id.contains(q, true) || (it.category?.contains(q, true) == true) }
     }
-    val rows = remember(shown) {
+    val other = GraphMenuText.OTHER_CATEGORY
+    val menuLabel = GraphMenuText.ADD_NODE_MENU
+    val rows = remember(shown, other) {
         val order = LinkedHashMap<String, MutableList<NodeType>>()
-        for (t in shown) order.getOrPut(t.category ?: GraphMenuText.OTHER_CATEGORY) { ArrayList() } += t
+        for (t in shown) order.getOrPut(t.category ?: other) { ArrayList() } += t
         var i = 0
         buildList {
             for ((cat, list) in order) {
@@ -188,7 +190,7 @@ internal fun GraphAddNodeMenu(ctl: GraphController, menu: AddMenu) {
                 .btOverlayEnter()
                 .btOverlaySurface()
                 .semantics {
-                    contentDescription = GraphMenuText.ADD_NODE_MENU
+                    contentDescription = menuLabel
                     items.getOrNull(current)?.let { stateDescription = it.type.title }
                 }
                 .onPreviewKeyEvent { e ->
@@ -322,9 +324,9 @@ internal fun GraphContextMenu(ctl: GraphController, target: ContextTarget) {
             }
         },
         label = when (target) {
-            is ContextTarget.Nodes -> "Node actions"
-            is ContextTarget.Wire -> "Connection actions"
-            is ContextTarget.Frame -> "Frame actions"
+            is ContextTarget.Nodes -> Texts.menus.nodeActions
+            is ContextTarget.Wire -> Texts.menus.connectionActions
+            is ContextTarget.Frame -> Texts.menus.frameActions
         },
     )
 }

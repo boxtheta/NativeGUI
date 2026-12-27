@@ -67,6 +67,16 @@ fun SwitchStates() {
                 Switch("Send a summary of every nightly regression run to the whole team", Modifier.width(240.dp))
             }
         }
+        StatesSection("accessibleName (library extension): each says On, and is read out by the name of its plugin") {
+            Column(verticalArrangement = Arrangement.spacedBy(BtSpace.space3)) {
+                listOf("Waveform viewer" to true, "Netlist export" to false).forEach { (plugin, on) ->
+                    Row(Modifier.width(320.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        BtText(plugin, style = Bt.type.bodySm)
+                        Switch("On", defaultChecked = on, showState = false, accessibleName = plugin)
+                    }
+                }
+            }
+        }
         StatesSection("Controlled by the owner") {
             var v by remember { mutableStateOf(true) }
             Row(horizontalArrangement = Arrangement.spacedBy(BtSpace.space4), verticalAlignment = Alignment.CenterVertically) {

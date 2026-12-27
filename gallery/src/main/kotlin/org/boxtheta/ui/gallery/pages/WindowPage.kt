@@ -15,6 +15,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.painter.ColorPainter
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.unit.dp
 import org.boxtheta.ui.components.MenuBar
@@ -128,8 +130,8 @@ private fun PreviewWindow(controls: WindowControls, state: MenuBarState, active:
 
 /**
  * The bar's states: active and inactive, maximised (restore glyph), hover on close and maximise, pressed minimise,
- * a menu opened by the pointer, the bar in keyboard mode with mnemonics, a submenu opened by the keyboard, and a
- * dialog's bar (close only). Menus are held open in headless renders and closed live in the window.
+ * with an icon, a menu opened by the pointer, the bar in keyboard mode with mnemonics, a submenu opened by the
+ * keyboard, and a dialog's bar (close only). Menus are held open in headless renders and closed live in the window.
  */
 @Composable
 fun WindowStates() {
@@ -155,6 +157,13 @@ fun WindowStates() {
                         WindowButton.Minimize to rememberForcedInteraction(ForcedState.Pressed),
                     ),
                 )
+            }
+        }
+        StatesSection("With an icon · a floating dock window with one of its floatingIcons") {
+            val icon = ColorPainter(Bt.colors.signal)
+            Column(verticalArrangement = Arrangement.spacedBy(BtSpace.space3)) {
+                Bar(menus, icon = icon)
+                Bar(emptyList(), title = "Log", controls = remember { PreviewControls(canMinimize = false, canMaximize = false) }, icon = icon)
             }
         }
         StatesSection("Dialog window: close button only") {
@@ -212,11 +221,13 @@ private fun Bar(
     controls: WindowControls = remember { PreviewControls() },
     state: MenuBarState = rememberMenuBarState(),
     forced: Map<WindowButton, androidx.compose.foundation.interaction.MutableInteractionSource> = emptyMap(),
+    icon: Painter? = null,
 ) {
     Box(Modifier.fillMaxWidth().border(BtStroke.strokeHairline, Bt.colors.lineStrong).padding(BtStroke.strokeHairline).menuBarKeys(state)) {
         WindowTitleBar(
             title,
             controls,
+            icon = icon,
             active = active,
             menuBar = if (menus.isEmpty()) null else ({ MenuBar(menus, state, active = active) }),
             buttonInteractions = forced,

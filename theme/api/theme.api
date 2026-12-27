@@ -131,6 +131,17 @@ public final class org/boxtheta/ui/theme/BtFonts {
 	public final fun getTypography ()Lorg/boxtheta/ui/theme/BtTypography;
 }
 
+public final class org/boxtheta/ui/theme/BtLanguage {
+	public static final field $stable I
+	public static final field ENGLISH Ljava/lang/String;
+	public static final field INSTANCE Lorg/boxtheta/ui/theme/BtLanguage;
+	public static final field PSEUDO Ljava/lang/String;
+	public final fun getCurrent ()Ljava/lang/String;
+	public final fun getLocale ()Ljava/util/Locale;
+	public final fun number (J)Ljava/lang/String;
+	public final fun setCurrent (Ljava/lang/String;)V
+}
+
 public final class org/boxtheta/ui/theme/BtModalRegistry {
 	public static final field $stable I
 	public fun <init> ()V
@@ -235,6 +246,14 @@ public final class org/boxtheta/ui/theme/BtStroke {
 	public final fun getEntries ()Ljava/util/List;
 	public final fun getStrokeBracket-D9Ej5fM ()F
 	public final fun getStrokeHairline-D9Ej5fM ()F
+}
+
+public final class org/boxtheta/ui/theme/BtTexts {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/Class;Ljava/lang/String;)V
+	public final fun count (Ljava/lang/String;J[Lkotlin/Pair;)Ljava/lang/String;
+	public final fun get (Ljava/lang/String;)Ljava/lang/String;
+	public final fun with (Ljava/lang/String;[Lkotlin/Pair;)Ljava/lang/String;
 }
 
 public final class org/boxtheta/ui/theme/BtThemeValues {

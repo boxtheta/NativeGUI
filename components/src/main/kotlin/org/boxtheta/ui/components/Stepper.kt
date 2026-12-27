@@ -40,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.startOffset
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtRadius
 import org.boxtheta.ui.theme.BtSpace
@@ -68,11 +69,11 @@ internal object StepperSpec {
     val DescFontSize = 13.sp
     val DescLineHeight = 18.sp
     /** bundle.js: `aria-label` defaults to "Progress". */
-    const val DEFAULT_LABEL = "Progress"
+    val DEFAULT_LABEL: String get() = Texts.navigation.stepper.label
     /** bundle.js: the visually hidden `.bt-vh` text after a done step's label. */
-    const val DONE_SUFFIX = " (done)"
+    fun doneLabel(label: String): String = Texts.navigation.stepper.done(step = label)
     /** What `aria-current="step"` is announced as. */
-    const val CURRENT = "Current step"
+    val CURRENT: String get() = Texts.navigation.stepper.currentStep
 
     /** bundle.js: the index of [current] (a step id) in [steps], or -1. */
     fun indexOf(steps: List<StepperStep>, current: String): Int = steps.indexOfLast { it.id == current }
@@ -160,8 +161,8 @@ private fun Step(step: StepperStep, index: Int, state: StepState, vertical: Bool
             .then(if (vertical) Modifier else Modifier.fillMaxHeight())
             .drawBehind {
                 val w = stroke.toPx()
-                // border-top (horizontal) or border-left (vertical), `stroke-bracket` wide.
-                if (vertical) drawRect(rule, size = Size(w, size.height)) else drawRect(rule, size = Size(size.width, w))
+                // border-top (horizontal) or border-left (vertical, at the start), `stroke-bracket` wide.
+                if (vertical) drawRect(rule, startOffset(0f, w), Size(w, size.height)) else drawRect(rule, size = Size(size.width, w))
             }
             .semantics(mergeDescendants = true) {
                 collectionItemInfo = CollectionItemInfo(
@@ -191,7 +192,7 @@ private fun Step(step: StepperStep, index: Int, state: StepState, vertical: Bool
                     .btProbe("bt-step-label")
                     .fillMaxWidth()
                     // The label, then the visually hidden " (done)" of a done step.
-                    .clearAndSetSemantics { text = AnnotatedString(step.label + if (state == StepState.Done) StepperSpec.DONE_SUFFIX else "") },
+                    .clearAndSetSemantics { text = AnnotatedString(if (state == StepState.Done) StepperSpec.doneLabel(step.label) else step.label) },
                 style = labelStyle,
                 color = ink,
             )

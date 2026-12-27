@@ -58,12 +58,12 @@ internal object PaginationSpec {
     val GapWidth: Dp = 24.dp // .bt-pager-gap { width: 24px }
     val FontSize: TextUnit = 13.sp // .bt-pager { font-size: 13px }
     val CurrentWeight = FontWeight(600) // [aria-current=page] { font-weight: 600 }
-    const val NAV_LABEL = "Pagination"
-    const val PREVIOUS = "← Previous"
-    const val NEXT = "Next →"
+    val NAV_LABEL: String get() = Texts.navigation.pagination.label
+    val PREVIOUS: String get() = Texts.navigation.pagination.previousButton
+    val NEXT: String get() = Texts.navigation.pagination.nextButton
     const val GAP = "…"
-    const val CURRENT = "Current page"
-    fun pageLabel(n: Int) = "Page $n"
+    val CURRENT: String get() = Texts.navigation.currentPage
+    fun pageLabel(n: Int) = Texts.navigation.pagination.page(number = n)
 }
 
 /** One entry of [paginationItems]: a page number or a gap (…). */

@@ -3,6 +3,9 @@ package org.boxtheta.ui.components
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.unit.LayoutDirection
+import org.boxtheta.ui.theme.BtLanguage
+import java.util.concurrent.ConcurrentHashMap
 
 // On-screen keyboards, part 1 of 4: what a key does (KeyboardAction), layouts as data (KeyboardLayout,
 // KeyboardLayouts) and the edit a key makes to a text value (applyKeyboardAction). The keys themselves are in
@@ -20,7 +23,7 @@ public sealed interface KeyboardAction {
     /** Enter: submit, or a line break in multi-line text. */
     public data object Enter : KeyboardAction
 
-    /** Move the caret [delta] characters (negative: left). */
+    /** Move the caret [delta] characters (negative: left, which in a text that runs from right to left is on). */
     public data class MoveCaret(val delta: Int) : KeyboardAction
 
     /** Empty the value. */
@@ -58,7 +61,10 @@ public sealed interface KeyboardKeyKind {
      * [KeyboardKey.label] and [KeyboardKey.name] ("Show", "Show password"); while it is shown, [unmaskedLabel]
      * and [unmaskedName].
      */
-    public data class ToggleMask(val unmaskedLabel: String = "Hide", val unmaskedName: String = "Hide password") : KeyboardKeyKind
+    public data class ToggleMask(
+        val unmaskedLabel: String = Texts.keyboard.hideKey,
+        val unmaskedName: String = Texts.keyboard.hidePasswordName,
+    ) : KeyboardKeyKind
 
     /** Shift for the next character; a double tap or a long press locks it (Caps Lock). Reports no action. */
     public data object Shift : KeyboardKeyKind
@@ -108,17 +114,26 @@ public data class KeyboardLayout(val name: String, val layers: List<KeyboardLaye
     public fun layer(name: String): KeyboardLayer = layers.firstOrNull { it.name == name } ?: layers.first()
 }
 
-/** The layouts the library ships. */
+/**
+ * The layouts the library ships. Their keys' words ("Backspace", "Decimal point") are those of [BtLanguage.current] when
+ * a layout is asked for, so ask for it where it is shown: one that is kept keeps its words.
+ */
 public object KeyboardLayouts {
     private fun chars(s: String) = s.map { KeyboardKey(it.toString()) }
-    private val backspace = KeyboardKey("Backspace", KeyboardKeyKind.Backspace)
-    private val clear = KeyboardKey("Clear", KeyboardKeyKind.Clear)
-    private val left = KeyboardKey("←", KeyboardKeyKind.CaretLeft, name = "Caret left")
-    private val right = KeyboardKey("→", KeyboardKeyKind.CaretRight, name = "Caret right")
-    private val space = KeyboardKey("", KeyboardKeyKind.Text(" ", " "), weight = 4f, name = "Space")
-    private val enter = KeyboardKey("Enter", KeyboardKeyKind.Enter, weight = 1.5f)
-    private val toggleMask = KeyboardKey("Show", KeyboardKeyKind.ToggleMask(), weight = 1.25f, name = "Show password")
-    private val shift = KeyboardKey("Shift", KeyboardKeyKind.Shift, weight = 1.5f)
+    private val backspace get() = KeyboardKey(Texts.keyboard.backspaceKey, KeyboardKeyKind.Backspace)
+    private val clear get() = KeyboardKey(Texts.keyboard.clearKey, KeyboardKeyKind.Clear)
+    private val left get() = KeyboardKey("←", KeyboardKeyKind.CaretLeft, name = Texts.keyboard.caretLeftName)
+    private val right get() = KeyboardKey("→", KeyboardKeyKind.CaretRight, name = Texts.keyboard.caretRightName)
+    private val space get() = KeyboardKey("", KeyboardKeyKind.Text(" ", " "), weight = 4f, name = Texts.keyboard.spaceName)
+    private val enter get() = KeyboardKey(Texts.keyboard.enterKey, KeyboardKeyKind.Enter, weight = 1.5f)
+    private val toggleMask
+        get() = KeyboardKey(Texts.keyboard.showKey, KeyboardKeyKind.ToggleMask(), weight = 1.25f, name = Texts.keyboard.showPasswordName)
+    private val shift get() = KeyboardKey(Texts.keyboard.shiftKey, KeyboardKeyKind.Shift, weight = 1.5f)
+
+    /** Each layout made once for a language, so that it is the same object as long as the language stays. */
+    private val kept = ConcurrentHashMap<String, KeyboardLayout>()
+
+    private fun made(layout: String, make: () -> KeyboardLayout): KeyboardLayout = kept.getOrPut("${BtLanguage.current} $layout", make)
 
     /** The name of the letters layer of the text layouts. */
     public const val LETTERS: String = "letters"
@@ -128,8 +143,8 @@ public object KeyboardLayouts {
 
     private fun text(name: String, letterRows: List<String>): KeyboardLayout {
         val (r1, r2, r3) = letterRows
-        val toSymbols = KeyboardKey("123", KeyboardKeyKind.Layer(SYMBOLS), weight = 1.5f, name = "Numbers and symbols")
-        val toLetters = KeyboardKey("ABC", KeyboardKeyKind.Layer(LETTERS), weight = 1.5f, name = "Letters")
+        val toSymbols = KeyboardKey("123", KeyboardKeyKind.Layer(SYMBOLS), weight = 1.5f, name = Texts.keyboard.numbersName)
+        val toLetters = KeyboardKey("ABC", KeyboardKeyKind.Layer(LETTERS), weight = 1.5f, name = Texts.keyboard.lettersName)
         val bottom = { layerKey: KeyboardKey -> listOf(layerKey, left, space, right, enter, toggleMask) }
         return KeyboardLayout(
             name,
@@ -149,10 +164,10 @@ public object KeyboardLayouts {
     }
 
     /** English QWERTY letters, with a numbers-and-symbols layer. */
-    public val Qwerty: KeyboardLayout = text("QWERTY", listOf("qwertyuiop", "asdfghjkl", "zxcvbnm"))
+    public val Qwerty: KeyboardLayout get() = made("QWERTY") { text("QWERTY", listOf("qwertyuiop", "asdfghjkl", "zxcvbnm")) }
 
     /** German QWERTZ letters (with ü, ö, ä), with the same numbers-and-symbols layer. */
-    public val Qwertz: KeyboardLayout = text("QWERTZ", listOf("qwertzuiopü", "asdfghjklöä", "yxcvbnm"))
+    public val Qwertz: KeyboardLayout get() = made("QWERTZ") { text("QWERTZ", listOf("qwertzuiopü", "asdfghjklöä", "yxcvbnm")) }
 
     /**
      * The default numeric pad, after the user's reference pad: calculator order, Backspace and Clear on the
@@ -162,41 +177,47 @@ public object KeyboardLayouts {
     /** The right-hand column of the numeric pads is wider, so "Backspace" has room around it. */
     private const val PAD_ACTION_WEIGHT = 1.5f
 
-    public val Numeric: KeyboardLayout = KeyboardLayout(
-        "Numeric",
-        listOf(
-            KeyboardLayer(
-                "numeric",
+    public val Numeric: KeyboardLayout
+        get() = made("Numeric") {
+            KeyboardLayout(
+                "Numeric",
                 listOf(
-                    chars("789") + backspace.copy(weight = PAD_ACTION_WEIGHT),
-                    chars("456") + clear.copy(weight = PAD_ACTION_WEIGHT),
-                    chars("123") + KeyboardKey("e", weight = PAD_ACTION_WEIGHT, name = "Exponent e"),
-                    listOf(
-                        KeyboardKey("-", name = "Minus"),
-                        KeyboardKey("0"),
-                        KeyboardKey(".", name = "Decimal point"),
-                        KeyboardKey("+", weight = PAD_ACTION_WEIGHT, name = "Plus"),
+                    KeyboardLayer(
+                        "numeric",
+                        listOf(
+                            chars("789") + backspace.copy(weight = PAD_ACTION_WEIGHT),
+                            chars("456") + clear.copy(weight = PAD_ACTION_WEIGHT),
+                            chars("123") + KeyboardKey("e", weight = PAD_ACTION_WEIGHT, name = Texts.keyboard.exponentName),
+                            listOf(
+                                KeyboardKey("-", name = Texts.keyboard.minusName),
+                                KeyboardKey("0"),
+                                KeyboardKey(".", name = Texts.keyboard.decimalPointName),
+                                KeyboardKey("+", weight = PAD_ACTION_WEIGHT, name = Texts.keyboard.plusName),
+                            ),
+                        ),
                     ),
                 ),
-            ),
-        ),
-    )
+            )
+        }
 
     /** A pad for whole numbers: no decimal point, no exponent. */
-    public val Integer: KeyboardLayout = KeyboardLayout(
-        "Integer",
-        listOf(
-            KeyboardLayer(
-                "integer",
+    public val Integer: KeyboardLayout
+        get() = made("Integer") {
+            KeyboardLayout(
+                "Integer",
                 listOf(
-                    chars("789") + backspace.copy(weight = PAD_ACTION_WEIGHT),
-                    chars("456") + clear.copy(weight = PAD_ACTION_WEIGHT),
-                    chars("123") + KeyboardKey("-", weight = PAD_ACTION_WEIGHT, name = "Minus"),
-                    listOf(KeyboardKey("0", weight = 3f + PAD_ACTION_WEIGHT)),
+                    KeyboardLayer(
+                        "integer",
+                        listOf(
+                            chars("789") + backspace.copy(weight = PAD_ACTION_WEIGHT),
+                            chars("456") + clear.copy(weight = PAD_ACTION_WEIGHT),
+                            chars("123") + KeyboardKey("-", weight = PAD_ACTION_WEIGHT, name = Texts.keyboard.minusName),
+                            listOf(KeyboardKey("0", weight = 3f + PAD_ACTION_WEIGHT)),
+                        ),
+                    ),
                 ),
-            ),
-        ),
-    )
+            )
+        }
 }
 
 /**
@@ -226,12 +247,13 @@ public fun TextFieldValue.applyKeyboardAction(action: KeyboardAction, maxLength:
             }
         }
         is KeyboardAction.MoveCaret -> {
+            val delta = action.delta
             val at = when {
-                start != end -> if (action.delta < 0) start else end
+                start != end -> if (delta < 0) start else end
                 else -> {
                     var i = start
-                    repeat(kotlin.math.abs(action.delta)) {
-                        i = if (action.delta < 0) {
+                    repeat(kotlin.math.abs(delta)) {
+                        i = if (delta < 0) {
                             if (i >= 2 && text[i - 1].isLowSurrogate() && text[i - 2].isHighSurrogate()) i - 2 else (i - 1).coerceAtLeast(0)
                         } else {
                             if (i + 1 < text.length && text[i].isHighSurrogate() && text[i + 1].isLowSurrogate()) i + 2 else (i + 1).coerceAtMost(text.length)

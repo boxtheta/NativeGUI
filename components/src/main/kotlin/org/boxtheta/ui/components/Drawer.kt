@@ -69,7 +69,7 @@ internal object DrawerSpec {
     val BodyLineHeight = 24.sp
 
     /** bundle.js: the × button's `aria-label`. */
-    const val CLOSE_LABEL = "Close"
+    val CLOSE_LABEL: String get() = Texts.window.drawerClose
 }
 
 /**

@@ -1,0 +1,22 @@
+{
+  "terminal": {
+    "status": {
+      "notConnected": "Brak połączenia",
+      "connecting": "Łączenie",
+      "connected": "Połączono",
+      "disconnected": "Rozłączono",
+      "error": "Błąd"
+    },
+    "defaultTitle": "Terminal",
+    "connectButton": "Połącz",
+    "reconnectButton": "Połącz ponownie",
+    "hint": "{enter} – pisanie, {leave} – wyjście",
+    "enterKey": "Enter",
+    "leaveKeys": "Shift+Esc",
+    "connectionFailed": "Nie udało się połączyć z adresem {url}",
+    "closedWithCode": "Połączenie zamknięte, kod {code}",
+    "closedWithReason": "Połączenie zamknięte, kod {code}: {reason}",
+    "commands": "Polecenia: {names}",
+    "commandNotFound": "{name}: nie znaleziono polecenia"
+  }
+}

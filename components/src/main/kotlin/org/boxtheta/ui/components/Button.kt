@@ -68,10 +68,10 @@ internal object ButtonSpec {
     val Weight = FontWeight(500)
 
     /** Busy state text; bundle.js sets `aria-busy="true"`, which Compose semantics has no property for. */
-    const val BUSY = "Busy"
+    val BUSY: String get() = Texts.controls.button.busy
 
     /** bundle.js: the loading Spinner is `size: 'sm', label: 'Working'`. */
-    const val SPINNER_LABEL = "Working"
+    val SPINNER_LABEL: String get() = Texts.controls.button.working
 }
 
 /** The control height of [size] (`.bt-btn-*` height = the `control-*` tokens; border-box, border included). */

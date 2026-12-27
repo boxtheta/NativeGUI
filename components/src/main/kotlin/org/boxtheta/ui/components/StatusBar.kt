@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.boxtheta.ui.components.primitives.btCssTextWidth
 import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.forValue
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtSpace
 import org.boxtheta.ui.theme.BtStroke
@@ -72,7 +73,7 @@ internal object StatusBarSpec {
     val FontSize = 12.sp
 
     /** bundle.js: `aria-label={label || 'Status'}`. */
-    const val DEFAULT_LABEL = "Status"
+    val DEFAULT_LABEL: String get() = Texts.controls.statusBar.label
 }
 
 private fun statusBarTextSlot(text: String): @Composable () -> Unit = { StatusBarText(text) }
@@ -146,7 +147,8 @@ private fun StatusBarCell(item: StatusBarItem) {
             }
         }
         Row(Modifier.btProbe("bt-statusbar-value"), verticalAlignment = Alignment.CenterVertically) {
-            CompositionLocalProvider(LocalBtContentColor provides c.ink) { item.value() }
+            val style = LocalBtTextStyle.current ?: Bt.type.data
+            CompositionLocalProvider(LocalBtTextStyle provides style.forValue(), LocalBtContentColor provides c.ink) { item.value() }
         }
     }
 }

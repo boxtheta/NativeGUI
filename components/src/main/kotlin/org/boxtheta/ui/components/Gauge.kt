@@ -46,6 +46,7 @@ import kotlinx.coroutines.delay
 import org.boxtheta.ui.components.primitives.BtGlyphs
 import org.boxtheta.ui.components.primitives.btCssLineBox
 import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.forValue
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtLabel
 import org.boxtheta.ui.theme.BtMotion
@@ -127,7 +128,7 @@ internal object GaugeSpec {
     fun alarmOn(elapsedMillis: Long): Boolean = elapsedMillis % ALARM_PERIOD_MILLIS < ALARM_ON_MILLIS
 
     const val DASH_FIGURE = "—"
-    const val NO_SIGNAL = "No signal"
+    val NO_SIGNAL: String get() = Texts.gauge.noSignal
 }
 
 /** The figure the gauge currently shows ("61.4", "—", "!"); a test hook, not read by assistive technology. */
@@ -228,11 +229,11 @@ public fun Gauge(
     val dialH = (if (half) s / 2 + GaugeSpec.FOOT else s).dp
     val valueText11y = when {
         value != null -> shown + (unit?.let { " $it" } ?: "") + (shownState?.let { ", ${it.word}" } ?: "")
-        lost -> "No signal, critical sensor" + if (acknowledged) ", acknowledged" else ""
-        else -> "No reading"
+        lost -> if (acknowledged) Texts.gauge.noSignalCriticalAcknowledged else Texts.gauge.noSignalCritical
+        else -> Texts.gauge.noReading
     }
     val measurer = rememberTextMeasurer()
-    val rangeStyle = Bt.type.data.merge(TextStyle(fontSize = GaugeSpec.RangeFontSize, color = c.inkFaint))
+    val rangeStyle = Bt.type.data.merge(TextStyle(fontSize = GaugeSpec.RangeFontSize, color = c.inkFaint)).forValue()
     val track = if (lost) c.fault else c.lineStrong
     val zoneColors = mapOf(Status.Nominal to Status.Nominal.colors().mark, Status.Caution to Status.Caution.colors().mark, Status.Fault to Status.Fault.colors().mark)
     val rangeMin = minText ?: jsNumber(min)
@@ -322,7 +323,7 @@ public fun Gauge(
             BtText(
                 detail,
                 Modifier.btProbe("bt-gauge-detail"),
-                style = Bt.type.code.merge(TextStyle(fontSize = GaugeSpec.DetailFontSize, lineHeight = GaugeSpec.DetailLineHeight)),
+                style = Bt.type.code.merge(TextStyle(fontSize = GaugeSpec.DetailFontSize, lineHeight = GaugeSpec.DetailLineHeight)).forValue(),
                 color = c.inkFaint,
                 textAlign = TextAlign.Center,
             )
@@ -350,7 +351,7 @@ private fun GaugeReadout(
             fontWeight = if (lost) GaugeSpec.LostWeight else null,
             letterSpacing = if (lost) 0.em else TextUnit.Unspecified,
         ),
-    )
+    ).forValue()
     val (uSize, uLine) = GaugeSpec.unitSize(size)
     Column(
         modifier.clearAndSetSemantics { },
@@ -378,7 +379,7 @@ private fun GaugeReadout(
             BtText(
                 unit,
                 Modifier.btProbe("bt-gauge-unit").btCssLineBox(uLine),
-                style = Bt.type.code.merge(TextStyle(fontSize = uSize, lineHeight = uLine)),
+                style = Bt.type.code.merge(TextStyle(fontSize = uSize, lineHeight = uLine)).forValue(),
                 color = Bt.colors.inkFaint,
                 maxLines = 1,
                 softWrap = false,

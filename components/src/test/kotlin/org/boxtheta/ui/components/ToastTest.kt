@@ -1,8 +1,12 @@
 package org.boxtheta.ui.components
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -24,18 +28,21 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocusable
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.boxtheta.ui.testkit.BtRenderer
 import org.boxtheta.ui.testkit.setBtContent
 import org.boxtheta.ui.theme.BtText
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 @OptIn(ExperimentalTestApi::class)
 class ToastTest {
@@ -174,6 +181,78 @@ class ToastTest {
         onNodeWithTag("behind").performClick()
         waitForIdle()
         assertEquals(1, behind)
+    }
+
+    private val long = "The file was read, but 3 of its 14 sections are not where its own headers say, so they are left out here."
+
+    @Test fun anActionBelowTheTextLeavesItTheWidthOfAToastWithoutOne() {
+        for (scale in listOf(1, 2)) {
+            val r = BtRenderer.render(500, dark = false, scale = scale) {
+                Box(Modifier.padding(16.dp)) {
+                    ToastRegion(inline = true) {
+                        Toast("Read in part", long, tone = Tone.Caution, onDismiss = {})
+                        Toast("Read in part", long, tone = Tone.Caution, onDismiss = {}, actionPlacement = ToastActionPlacement.Below) {
+                            Button("Show them", {}, size = ButtonSize.Sm)
+                        }
+                        Toast("Read in part", long, tone = Tone.Caution, onDismiss = {}) { Button("Show them", {}, size = ButtonSize.Sm) }
+                    }
+                }
+            }
+            fun box(cls: String, i: Int) = r.boxes.filter { it.cls == cls }[i]
+            val (without, below) = listOf(box("bt-toast-text", 0), box("bt-toast-text", 1))
+            assertEquals(without.w, below.w, "@${scale}x: the width of the text")
+            assertEquals(without.h, below.h, "@${scale}x: its lines")
+            assertTrue(box("bt-toast-text", 2).w < below.w - 80, "@${scale}x: beside the text the action takes of its width")
+            val button = box("bt-btn", 0)
+            assertEquals(below.x, button.x, "@${scale}x: the action begins where the text does")
+            assertEquals(below.y + below.h + 8, button.y, "@${scale}x: space-2 under it")
+            val toast = box("bt-toast", 1)
+            assertEquals(button.y + button.h + 12, toast.y + toast.h, "@${scale}x: space-3 of padding under the action")
+            assertEquals(box("bt-toast-x", 0).x, box("bt-toast-x", 1).x, "@${scale}x: the × stays")
+        }
+    }
+
+    @Test fun anActionBelowStaysWholeWhereTheTextHasToGiveWay() = runComposeUiTest {
+        setBtContent {
+            ToastRegion(inline = true) {
+                Toast(
+                    "Read in part", Modifier.testTag("toast").heightIn(max = 110.dp), tone = Tone.Caution, onDismiss = {},
+                    action = { Button("Show them", {}, Modifier.testTag("show"), size = ButtonSize.Sm) }, actionPlacement = ToastActionPlacement.Below,
+                ) { BtText(long, Modifier.testTag("text"), overflow = TextOverflow.Ellipsis) }
+                Toast("Free", tone = Tone.Caution, action = { Button("Show it", {}, Modifier.testTag("free"), size = ButtonSize.Sm) })
+            }
+        }
+        val toast = onNodeWithTag("toast").getBoundsInRoot()
+        val show = onNodeWithTag("show").getBoundsInRoot()
+        val text = onNodeWithTag("text", useUnmergedTree = true).getBoundsInRoot()
+        assertTrue(toast.bottom - toast.top <= 110.dp, "the toast keeps to its limit: $toast")
+        assertEquals(onNodeWithTag("free").getBoundsInRoot().let { it.bottom - it.top }, show.bottom - show.top, "the button's height")
+        assertEquals((toast.bottom - 12.dp).value, show.bottom.value, 0.5f)
+        assertTrue(text.bottom <= show.top, "the text ends above the button: $text, $show")
+        assertTrue(text.bottom - text.top >= 18.dp, "some of the text is there: $text")
+    }
+
+    @Test fun tabReachesAnActionBelowTheTextThenTheCloseButton() = runComposeUiTest {
+        val log = mutableListOf<String>()
+        setBtContent {
+            Column(Modifier.verticalScroll(rememberScrollState())) { // no limit to the height
+                Button("Before", {}, Modifier.testTag("before"))
+                ToastRegion(inline = true) {
+                    Toast("Read in part", long, tone = Tone.Caution, onDismiss = { log += "dismiss" }, actionPlacement = ToastActionPlacement.Below) {
+                        Button("Show them", { log += "show" }, Modifier.testTag("show"), size = ButtonSize.Sm)
+                    }
+                }
+            }
+        }
+        onNodeWithTag("before").requestFocus()
+        onNodeWithTag("before").performKeyInput { pressKey(Key.Tab) }
+        onNodeWithTag("show").assertIsFocused().performKeyInput { pressKey(Key.Enter) }
+        onNodeWithTag("show").performKeyInput { pressKey(Key.Tab) }
+        dismiss().assertIsFocused().performKeyInput { pressKey(Key.Enter) }
+        waitForIdle()
+        assertEquals(listOf("show", "dismiss"), log)
+        val text = onNodeWithText(long, useUnmergedTree = true).getBoundsInRoot()
+        assertTrue(text.bottom - text.top >= 60.dp, "all lines of the text, without a limit: $text")
     }
 
     @Test fun geometryFollowsTheReference() {

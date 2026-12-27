@@ -54,11 +54,12 @@ internal fun GraphMinimap(ctl: GraphController, geometryState: State<GraphGeomet
     val c = Bt.colors
     val shape = RoundedCornerShape(BtRadius.radiusMd)
     val mapping = androidx.compose.runtime.remember { arrayOfNulls<MinimapMapping>(1) }
+    val label = GraphMenuText.MINIMAP
     Box(
         modifier
             .size(GraphEditorSpec.MinimapWidth, GraphEditorSpec.MinimapHeight)
             .clearAndSetSemantics {
-                contentDescription = GraphMenuText.MINIMAP
+                contentDescription = label
                 role = Role.Image
             }
             .background(c.surfaceRaised, shape)

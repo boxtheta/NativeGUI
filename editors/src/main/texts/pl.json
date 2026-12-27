@@ -1,0 +1,314 @@
+{
+  "hex": {
+    "label": "Edytor szesnastkowy",
+    "bytes": {
+      "one": "{n} bajt",
+      "few": "{n} bajty",
+      "many": "{n} bajtów",
+      "other": "{n} bajtów"
+    },
+    "status": {
+      "label": "Stan edytora szesnastkowego",
+      "offset": "Offset",
+      "selection": "Zaznaczenie",
+      "noSelection": "brak",
+      "region": "Obszar",
+      "size": "Rozmiar",
+      "bigEndian": "big-endian",
+      "littleEndian": "little-endian",
+      "bytesChanged": {
+        "one": "zmieniono {n} bajt",
+        "few": "zmieniono {n} bajty",
+        "many": "zmieniono {n} bajtów",
+        "other": "zmieniono {n} bajtów"
+      },
+      "insertToggle": "wstawianie",
+      "overwriteToggle": "nadpisywanie",
+      "toggleModeAction": "Przełącz między nadpisywaniem a wstawianiem"
+    },
+    "mode": {
+      "label": "Tryb",
+      "overwrite": "Nadpisywanie",
+      "insert": "Wstawianie",
+      "insertOn": "Tryb wstawiania",
+      "overwriteOn": "Tryb nadpisywania",
+      "fixedSize": "Stały rozmiar: tylko nadpisywanie"
+    },
+    "toolbar": {
+      "toolsLabel": "{label}: narzędzia",
+      "findBarLabel": "{label}: wyszukiwanie",
+      "goToBarLabel": "{label}: przejście do offsetu",
+      "undo": "Cofnij",
+      "redo": "Ponów",
+      "rowWidthLabel": "Bajty w wierszu",
+      "rowWidthAuto": "Auto",
+      "rowWidthOption": "{count} / wiersz",
+      "byteOrderLabel": "Kolejność bajtów",
+      "more": "Więcej",
+      "goToItem": "Przejdź do offsetu…",
+      "findItem": "Znajdź…",
+      "findNext": "Znajdź następny",
+      "findPrevious": "Znajdź poprzedni",
+      "closeButton": "Zamknij"
+    },
+    "search": {
+      "goToLabel": "Przejdź do offsetu",
+      "goToPlaceholder": "Przejdź do 0x…",
+      "findLabel": "Znajdź bajty lub tekst",
+      "findPlaceholder": "Znajdź bajty lub tekst",
+      "previousMatch": "Poprzedni wynik (Shift+F3)",
+      "nextMatch": "Następny wynik (F3)",
+      "noQuery": "Wpisz bajty (DE AD) lub tekst",
+      "notFound": "Nie znaleziono",
+      "notFoundQuery": "Nie znaleziono: {query}",
+      "wrappedToStart": "Wznowiono od początku",
+      "wrappedToEnd": "Wznowiono od końca",
+      "found": "Znaleziono {bytes} pod offsetem {offset}",
+      "foundWrappedToStart": "Znaleziono {bytes} pod offsetem {offset}; wznowiono od początku",
+      "foundWrappedToEnd": "Znaleziono {bytes} pod offsetem {offset}; wznowiono od końca",
+      "notOffset": "To nie jest offset: wpisz 0x1F lub 31",
+      "pastEndEmpty": "Offset 0x{offset} leży za końcem: nie ma żadnych bajtów",
+      "pastEnd": "Offset 0x{offset} leży za końcem (ostatni bajt: 0x{last})",
+      "atOffset": "Offset {offset}"
+    },
+    "announce": {
+      "bigEndian": "Big-endian",
+      "littleEndian": "Little-endian",
+      "hexColumn": "Kolumna hex",
+      "textColumn": "Kolumna tekstu",
+      "halfByteAbandoned": "Odrzucono bajt wpisany do połowy",
+      "pasted": "Wklejono {bytes} pod offsetem {offset}",
+      "zeroed": "Wyzerowano {bytes}",
+      "removed": "Usunięto {bytes}",
+      "undone": "Cofnięto",
+      "redone": "Ponowiono",
+      "selectedAll": "Zaznaczono wszystko: {bytes}",
+      "selected": "Zaznaczono {bytes}",
+      "copiedAsHex": "Skopiowano {bytes} jako hex",
+      "copiedAsText": "Skopiowano {bytes} jako tekst",
+      "cutNeedsInsert": "Skopiowano; wycinanie usuwa bajty tylko w trybie wstawiania"
+    },
+    "refused": {
+      "notHex": "Nie wklejono: schowek nie zawiera bajtów w zapisie szesnastkowym",
+      "emptyClipboard": "Nie ma czego wkleić",
+      "edit": "Odrzucono zmianę",
+      "pastEnd": "Odrzucono: za końcem nie ma miejsca (stały rozmiar)",
+      "tooBig": "Odrzucono: maksymalny rozmiar to {bytes}"
+    },
+    "summary": {
+      "offsetHex": "offset {offset}, {byte}, kolumna hex",
+      "offsetText": "offset {offset}, {byte}, kolumna tekstu",
+      "endHex": "offset {offset}, koniec, kolumna hex",
+      "endText": "offset {offset}, koniec, kolumna tekstu",
+      "selected": "zaznaczono {bytes} od offsetu {offset}",
+      "region": "w obszarze {region}",
+      "regionDescribed": "w obszarze {region}: {description}",
+      "insertMode": "tryb wstawiania",
+      "overwriteMode": "tryb nadpisywania",
+      "regions": "obszary: {list}",
+      "regionRange": "{region} od {first} do {last}"
+    },
+    "row": "Wiersz {offset}: {bytes}; tekst {text}"
+  },
+  "table": {
+    "label": "Edytor tabeli",
+    "readOnly": "Tylko do odczytu",
+    "columnName": "Kolumna {number}",
+    "choiceListLabel": "Opcje kolumny {column}",
+    "counts": {
+      "rows": {
+        "one": "{n} wiersz",
+        "few": "{n} wiersze",
+        "many": "{n} wierszy",
+        "other": "{n} wierszy"
+      },
+      "columns": {
+        "one": "{n} kolumna",
+        "few": "{n} kolumny",
+        "many": "{n} kolumn",
+        "other": "{n} kolumn"
+      },
+      "oneCell": "1 komórka"
+    },
+    "type": {
+      "text": "tekst",
+      "number": "liczba",
+      "choice": "lista",
+      "checkbox": "pole wyboru"
+    },
+    "problem": {
+      "required": "wartość wymagana",
+      "notNumber": "to nie jest liczba",
+      "belowMinimum": "poniżej minimum {minimum}",
+      "aboveMaximum": "powyżej maksimum {maximum}",
+      "notWholeNumber": "to nie jest liczba całkowita",
+      "tooManyDecimals": {
+        "one": "więcej niż {n} miejsce po przecinku",
+        "few": "więcej niż {n} miejsca po przecinku",
+        "many": "więcej niż {n} miejsc po przecinku",
+        "other": "więcej niż {n} miejsc po przecinku"
+      },
+      "notOption": "wartość spoza listy opcji",
+      "notBoolean": "wartość inna niż true i false"
+    },
+    "csv": {
+      "failure": "linia {line}, kolumna {column}: {message}",
+      "quoteNotClosed": "brak cudzysłowu zamykającego pole",
+      "textAfterQuote": "tekst po cudzysłowie zamykającym"
+    },
+    "empty": {
+      "title": "Brak kolumn",
+      "addHint": "Zacznij od dodania kolumny.",
+      "lockedHint": "Ta tabela nie ma kolumn.",
+      "noRows": "Brak wierszy"
+    },
+    "summary": {
+      "newRowLine": "nowy wiersz, {column}",
+      "emptyCell": "{cell}, {column}: puste",
+      "invalid": "błąd: {problem}",
+      "editing": "edycja",
+      "selected": "zaznaczenie: {cells}"
+    },
+    "cell": {
+      "newRow": "Nowy wiersz",
+      "newRowNamed": "Nowy wiersz, {column}",
+      "empty": "{name}: puste"
+    },
+    "header": {
+      "required": "wymagana",
+      "readOnly": "tylko do odczytu",
+      "nameFieldLabel": "Nazwa kolumny"
+    },
+    "menu": {
+      "label": "Akcje tabeli",
+      "insertRowAbove": "Wstaw wiersz powyżej",
+      "insertRowBelow": "Wstaw wiersz poniżej",
+      "insertColumnLeft": "Wstaw kolumnę z lewej",
+      "insertColumnRight": "Wstaw kolumnę z prawej",
+      "moveRowsUp": "Przesuń wiersze w górę",
+      "moveRowsDown": "Przesuń wiersze w dół",
+      "copy": "Kopiuj",
+      "paste": "Wklej",
+      "clearCells": "Wyczyść komórki",
+      "renameColumn": "Zmień nazwę kolumny…",
+      "typeText": "Typ: tekst",
+      "typeNumber": "Typ: liczba",
+      "typeChoice": "Typ: lista",
+      "typeCheckbox": "Typ: pole wyboru",
+      "deleteRows": "Usuń wiersze",
+      "deleteColumns": "Usuń kolumny"
+    },
+    "toolbar": {
+      "toolsLabel": "{label}: narzędzia",
+      "undo": "Cofnij",
+      "redo": "Ponów",
+      "addRow": "Dodaj wiersz",
+      "addColumn": "Dodaj kolumnę",
+      "delete": "Usuń",
+      "moveRowsUp": "Przesuń wiersze w górę (Alt+↑)",
+      "moveRowsDown": "Przesuń wiersze w dół (Alt+↓)",
+      "importCsv": "Importuj CSV",
+      "export": "Eksportuj"
+    },
+    "status": {
+      "label": "Stan edytora tabeli",
+      "cell": "Komórka",
+      "newRow": "nowy wiersz",
+      "editing": "{cell} · edycja",
+      "selection": "Zaznaczenie",
+      "invalid": "Błąd"
+    },
+    "announce": {
+      "rowsSelected": {
+        "one": "Zaznaczono {n} wiersz",
+        "few": "Zaznaczono {n} wiersze",
+        "many": "Zaznaczono {n} wierszy",
+        "other": "Zaznaczono {n} wierszy"
+      },
+      "columnsSelected": {
+        "one": "Zaznaczono {n} kolumnę",
+        "few": "Zaznaczono {n} kolumny",
+        "many": "Zaznaczono {n} kolumn",
+        "other": "Zaznaczono {n} kolumn"
+      },
+      "allOneCellSelected": "Zaznaczono wszystko: 1 komórka",
+      "allSelected": "Zaznaczono wszystko: {cells}",
+      "editing": "Edycja komórki {cell}",
+      "editCancelled": "Anulowano edycję",
+      "rowAdded": "Dodano wiersz {row}",
+      "rowInserted": "Wstawiono wiersz {row}",
+      "options": {
+        "one": "{n} opcja",
+        "few": "{n} opcje",
+        "many": "{n} opcji",
+        "other": "{n} opcji"
+      },
+      "checked": "Pole zaznaczone",
+      "unchecked": "Pole odznaczone",
+      "cleared": "Wyczyszczono: {cells}",
+      "copied": "Skopiowano: {cells}",
+      "pasted": "Wklejono: {cells}",
+      "columnsDidNotFit": {
+        "one": "nie zmieściła się {n} kolumna",
+        "few": "nie zmieściły się {n} kolumny",
+        "many": "nie zmieściło się {n} kolumn",
+        "other": "nie zmieściło się {n} kolumn"
+      },
+      "rowsDidNotFit": {
+        "one": "nie zmieścił się {n} wiersz",
+        "few": "nie zmieściły się {n} wiersze",
+        "many": "nie zmieściło się {n} wierszy",
+        "other": "nie zmieściło się {n} wierszy"
+      },
+      "rowsPastMaximum": {
+        "one": "{n} wiersz ponad maksimum ({max})",
+        "few": "{n} wiersze ponad maksimum ({max})",
+        "many": "{n} wierszy ponad maksimum ({max})",
+        "other": "{n} wierszy ponad maksimum ({max})"
+      },
+      "rowsDeleted": {
+        "one": "Usunięto {n} wiersz",
+        "few": "Usunięto {n} wiersze",
+        "many": "Usunięto {n} wierszy",
+        "other": "Usunięto {n} wierszy"
+      },
+      "columnsDeleted": {
+        "one": "Usunięto {n} kolumnę",
+        "few": "Usunięto {n} kolumny",
+        "many": "Usunięto {n} kolumn",
+        "other": "Usunięto {n} kolumn"
+      },
+      "rowsMoved": {
+        "one": "Przesunięto wiersz na pozycję {row}",
+        "few": "Przesunięto {n} wiersze na pozycję {row}",
+        "many": "Przesunięto {n} wierszy na pozycję {row}",
+        "other": "Przesunięto {n} wierszy na pozycję {row}"
+      },
+      "columnInserted": "Wstawiono kolumnę {column}",
+      "renaming": "Zmiana nazwy kolumny {name}",
+      "nowText": "Nowy typ kolumny {name}: tekst",
+      "nowNumber": "Nowy typ kolumny {name}: liczba",
+      "nowChoice": "Nowy typ kolumny {name}: lista",
+      "nowCheckbox": "Nowy typ kolumny {name}: pole wyboru",
+      "misfits": {
+        "one": "{n} komórka nie pasuje do typu",
+        "few": "{n} komórki nie pasują do typu",
+        "many": "{n} komórek nie pasuje do typu",
+        "other": "{n} komórek nie pasuje do typu"
+      },
+      "undone": "Cofnięto",
+      "redone": "Ponowiono",
+      "nothingToUndo": "Nie ma czego cofnąć",
+      "nothingToRedo": "Nie ma czego ponowić"
+    },
+    "refused": {
+      "edit": "Odrzucono zmianę",
+      "nothingToPaste": "Nie ma czego wkleić",
+      "rowsLocked": "Tutaj nie można dodawać, usuwać ani przesuwać wierszy",
+      "columnsLocked": "Tutaj nie można zmieniać kolumn",
+      "noColumns": "Tabela nie ma kolumn",
+      "notEditable": "Kolumny {name} nie można edytować",
+      "maxRows": "Odrzucono: maksymalnie {rows}"
+    }
+  }
+}

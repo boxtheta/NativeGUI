@@ -41,10 +41,10 @@ internal object BreadcrumbsSpec {
     const val SEPARATOR = "/"
 
     /** bundle.js: `nav aria-label="Breadcrumb"`. */
-    const val NAV_LABEL = "Breadcrumb"
+    val NAV_LABEL: String get() = Texts.navigation.breadcrumbs.label
 
     /** What `aria-current="page"` is announced as. */
-    const val CURRENT = "Current page"
+    val CURRENT: String get() = Texts.navigation.currentPage
 }
 
 /**

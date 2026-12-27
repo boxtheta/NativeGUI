@@ -14,11 +14,11 @@ import org.boxtheta.ui.components.SpinnerSize
 import org.boxtheta.ui.gallery.BtRowLayout
 import org.boxtheta.ui.gallery.BtStackLayout
 import org.boxtheta.ui.gallery.GalleryPage
+import org.boxtheta.ui.gallery.ReducedMotion
 import org.boxtheta.ui.gallery.StatesSection
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtSpace
 import org.boxtheta.ui.theme.BtText
-import org.boxtheta.ui.theme.BtTheme
 import org.boxtheta.ui.theme.LocalBtContentColor
 
 val SpinnerPage = GalleryPage(
@@ -72,7 +72,7 @@ fun SpinnerStates() {
             }
         }
         StatesSection("Reduced motion: the same steps over 2.7 s instead of 0.9 s (headless renders hold t = 0)") {
-            BtTheme(dark = Bt.isDark, reducedMotion = true) {
+            ReducedMotion {
                 SpinnerRow("reduced motion") { SpinnerSize.entries.forEach { Spinner(size = it) } }
             }
         }

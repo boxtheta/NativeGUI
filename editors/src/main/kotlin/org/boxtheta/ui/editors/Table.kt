@@ -31,7 +31,7 @@ public sealed interface TableColumnType {
 
     /** Any text. */
     public data object Text : TableColumnType {
-        override val typeName: String get() = "text"
+        override val typeName: String get() = Texts.table.type.text
         override fun check(text: String): String? = null
     }
 
@@ -44,29 +44,31 @@ public sealed interface TableColumnType {
         /** Bounds as text: `Number("0", "18446744073709551615")`. */
         public constructor(min: String?, max: String?, decimals: Int? = null) : this(min?.let(::BigDecimal), max?.let(::BigDecimal), decimals)
 
-        override val typeName: String get() = "number"
+        override val typeName: String get() = Texts.table.type.number
         override val align: TableAlign get() = TableAlign.End
         override val monospace: kotlin.Boolean get() = true
 
         override fun check(text: String): String? {
-            val v = parseDecimal(text) ?: return "not a number"
-            if (min != null && v < min) return "below the minimum ${min.toPlainString()}"
-            if (max != null && v > max) return "above the maximum ${max.toPlainString()}"
-            if (decimals != null && v.scale() > decimals) return if (decimals == 0) "not a whole number" else "more than $decimals decimals"
+            val v = parseDecimal(text) ?: return Texts.table.problem.notNumber
+            if (min != null && v < min) return Texts.table.problem.belowMinimum(minimum = min.toPlainString())
+            if (max != null && v > max) return Texts.table.problem.aboveMaximum(maximum = max.toPlainString())
+            if (decimals != null && v.scale() > decimals) {
+                return if (decimals == 0) Texts.table.problem.notWholeNumber else Texts.table.problem.tooManyDecimals(decimals)
+            }
             return null
         }
     }
 
     /** One of [options], exactly as written. */
     public data class Choice(val options: List<String>) : TableColumnType {
-        override val typeName: String get() = "choice"
-        override fun check(text: String): String? = if (text in options) null else "not one of the options"
+        override val typeName: String get() = Texts.table.type.choice
+        override fun check(text: String): String? = if (text in options) null else Texts.table.problem.notOption
     }
 
     /** A checkbox: `true` or `false` (either case). */
     public data object Boolean : TableColumnType {
-        override val typeName: String get() = "checkbox"
-        override fun check(text: String): String? = if (text.equals("true", true) || text.equals("false", true)) null else "not true or false"
+        override val typeName: String get() = Texts.table.type.checkbox
+        override fun check(text: String): String? = if (text.equals("true", true) || text.equals("false", true)) null else Texts.table.problem.notBoolean
 
         /** Whether [text] reads as checked. */
         public fun isChecked(text: String): kotlin.Boolean = text.equals("true", ignoreCase = true)
@@ -133,7 +135,7 @@ public data class TableColumn(
     val required: Boolean = false,
 ) {
     /** Why [text] does not fit this column, or null. */
-    public fun check(text: String): String? = if (text.isEmpty()) (if (required) "required" else null) else type.check(text)
+    public fun check(text: String): String? = if (text.isEmpty()) (if (required) Texts.table.problem.required else null) else type.check(text)
 }
 
 /**
@@ -170,9 +172,11 @@ public class Table(public val columns: List<TableColumn>, public val rows: List<
     /** Why the cell at [row], [column] does not fit its column, or null. */
     public fun problemAt(row: Int, column: Int): String? = columns[column].check(rows[row][column])
 
-    /** The first cell (row by row) that does not fit, or null when every cell fits. Computed once. */
-    public val firstProblem: TableProblem? by lazy {
-        for (r in rows.indices) for (c in columns.indices) problemAt(r, c)?.let { return@lazy TableProblem(r, c, it) }
+    /** The first cell (row by row) that does not fit, or null when every cell fits. Found once; said when asked for. */
+    public val firstProblem: TableProblem? get() = firstBadCell?.let { (r, c) -> problemAt(r, c)?.let { TableProblem(r, c, it) } }
+
+    private val firstBadCell: Pair<Int, Int>? by lazy {
+        for (r in rows.indices) for (c in columns.indices) if (problemAt(r, c) != null) return@lazy r to c
         null
     }
 

@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.sp
 import org.boxtheta.ui.components.primitives.btCssLineBox
 import org.boxtheta.ui.components.primitives.btCssTextWidth
 import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.forValue
 import org.boxtheta.ui.components.primitives.rememberBtCssStrut
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtMotion
@@ -151,7 +152,7 @@ private fun ProgressHead(label: String?, valueText: String?) {
     val labelStyle = Bt.type.code.merge(
         TextStyle(fontSize = ProgressSpec.LabelFontSize, letterSpacing = ProgressSpec.LABEL_TRACKING_EM.em),
     ).copy(lineHeight = TextUnit.Unspecified)
-    val valueStyle = Bt.type.data.merge(TextStyle(fontSize = ProgressSpec.HeadFontSize)).copy(lineHeight = TextUnit.Unspecified)
+    val valueStyle = Bt.type.data.merge(TextStyle(fontSize = ProgressSpec.HeadFontSize)).copy(lineHeight = TextUnit.Unspecified).forValue()
     // Each span is a flex item whose height is its font's `line-height: normal` (11 px → 14, 12 px → 16); the
     // shorter one is stretched to the taller (align-items: stretch), its text at the top.
     val labelLine = rememberBtCssStrut(labelStyle).lineHeight
@@ -214,7 +215,7 @@ private fun IndeterminateFill(color: Color) {
                 layout(p.width, p.height) {
                     // translateX(n%) moves by the fill's own width; read in placement so each frame only re-places.
                     val dx = if (reduced) 0 else (ProgressSpec.slide(clock.value) * p.width).roundToInt()
-                    p.place(dx, 0)
+                    p.placeRelative(dx, 0)
                 }
             }
             .btProbe("bt-progress-fill") // after the shift: the browser's box includes the transform

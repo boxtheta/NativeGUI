@@ -18,11 +18,11 @@ import org.boxtheta.ui.components.ProgressBar
 import org.boxtheta.ui.components.ProgressTone
 import org.boxtheta.ui.gallery.BtStackLayout
 import org.boxtheta.ui.gallery.GalleryPage
+import org.boxtheta.ui.gallery.ReducedMotion
 import org.boxtheta.ui.gallery.StatesSection
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtSpace
 import org.boxtheta.ui.theme.BtText
-import org.boxtheta.ui.theme.BtTheme
 
 val ProgressBarPage = GalleryPage(
     name = "ProgressBar",
@@ -37,7 +37,7 @@ val ProgressBarPage = GalleryPage(
  */
 @Composable
 fun ProgressBarReference() {
-    BtTheme(dark = Bt.isDark, reducedMotion = true) {
+    ReducedMotion {
         BtStackLayout {
             Column(Modifier.widthIn(max = 420.dp), verticalArrangement = Arrangement.spacedBy(BtSpace.space4)) {
                 ProgressBar(142f, label = "Simulation", max = 212f, valueText = "142 / 212 tests")
@@ -82,7 +82,7 @@ fun ProgressBarStates() {
             Sample("indeterminate, fault") { ProgressBar(label = "Retrying", tone = ProgressTone.Fault) }
         }
         StatesSection("Reduced motion: indeterminate fills the track at 40 %") {
-            BtTheme(dark = Bt.isDark, reducedMotion = true) {
+            ReducedMotion {
                 Column(verticalArrangement = Arrangement.spacedBy(BtSpace.space4)) {
                     Sample("indeterminate") { ProgressBar(label = "Implementing") }
                     Sample("indeterminate, caution") { ProgressBar(label = "Waiting for licence", tone = ProgressTone.Caution) }

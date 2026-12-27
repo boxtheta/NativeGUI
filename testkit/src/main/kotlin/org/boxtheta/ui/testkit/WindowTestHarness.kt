@@ -28,6 +28,7 @@ import java.awt.Point
 import java.awt.Rectangle
 import java.awt.Toolkit
 import java.awt.Window
+import java.awt.event.FocusEvent
 import java.awt.event.InputEvent
 import java.awt.event.KeyEvent
 import java.awt.event.MouseEvent
@@ -163,6 +164,13 @@ public class WindowTestHarness : AutoCloseable {
         activeWindow = w
         settle(250)
         onEdt { setPeerFocus(w, canvasOf(w)) }
+        // AWT waits for the OS to answer each request for the focus, in order. One that was made by a window that has
+        // closed since (a modal dialog) is never answered here, and would keep the focus from every window after it.
+        repeat(5) {
+            if (focusOwner() != null) return
+            onEdt { Toolkit.getDefaultToolkit().systemEventQueue.postEvent(FocusEvent(canvasOf(w), FocusEvent.FOCUS_GAINED, false, null, FocusEvent.Cause.ACTIVATION)) }
+            settle(100)
+        }
     }
 
     /** As the OS reports when the focused window goes away. */

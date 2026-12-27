@@ -14,7 +14,8 @@ private val scales = listOf(1, 2)
  * Renders every gallery page headless: the reference section to `<out>/<Name>-<theme>@<n>x.png`, each variant
  * to `<out>/<Variant>-<theme>@<n>x.png`, the states section to `<out>/states/<Name>-<theme>@<n>x.png`, and the
  * probe boxes of the reference and variant renders to `<out>/geometry.json` (except pages listed in
- * [GalleryPages.withoutBrowserReference]). Writes only those files (overwriting them); deletes nothing.
+ * [GalleryPages.withoutBrowserReference] and variants without a browser reference). Writes only those files
+ * (overwriting them); deletes nothing.
  */
 fun main(args: Array<String>) {
     val out = File(args.firstOrNull() ?: "screenshots")
@@ -33,9 +34,9 @@ fun main(args: Array<String>) {
         println("screenshots: states/$file ${states.widthDp}x${states.heightDp} dp")
         for (variant in page.variants) {
             val vFile = "${variant.name}-$theme@${scale}x.png"
-            val v = BtRenderer.render(REFERENCE_WIDTH_DP, dark = theme == "dark", scale = scale, heightDp = variant.heightDp) { variant.content() }
+            val v = BtRenderer.render(variant.widthDp, dark = theme == "dark", scale = scale, heightDp = variant.heightDp) { variant.content() }
             File(out, vFile).writeBytes(v.png)
-            if (GalleryPages.hasBrowserReference(page)) results += resultJson(variant.name, theme, scale, vFile, v)
+            if (GalleryPages.hasBrowserReference(page) && variant.browserReference) results += resultJson(variant.name, theme, scale, vFile, v)
             println("screenshots: $vFile ${v.widthDp}x${v.heightDp} dp, ${v.boxes.size} probe boxes")
         }
     }

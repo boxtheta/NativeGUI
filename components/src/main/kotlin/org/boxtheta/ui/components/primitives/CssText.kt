@@ -22,9 +22,12 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.ResolvedTextDirection
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
@@ -44,14 +47,34 @@ public fun Modifier.btCssLineBox(lineHeight: TextUnit): Modifier = layout { meas
     layout(p.width, h) { p.place(0, (h - p.height) / 2) }
 }
 
+/** Where a text layout starts a new line whatever its width (CR LF is one break; a CR alone is none). */
+internal val hardBreak: Regex = Regex("\r\n|[\n\u000B\u000C\u2028\u2029]")
+
 /**
- * The unrounded advance width of one line of [text] in [style], in px at [density]: the caret position after the
- * last character, trailing spaces and the last letter's tracking included (CSS counts both). Compose's text
- * intrinsic widths are this value rounded up to a whole pixel.
+ * The unrounded advance width of [text] in [style], in px at [density], trailing spaces and the last letter's
+ * tracking included (CSS counts both), the same in either direction of the paragraph. Compose's text intrinsic widths
+ * are this value rounded up to a whole pixel. A line break in [text] starts a new line, as the text layout does; the
+ * widest line counts.
  */
 public fun btCssTextAdvance(measurer: TextMeasurer, text: String, style: TextStyle, density: Density): Float =
-    measurer.measure(text, style, softWrap = false, maxLines = 1, density = density)
-        .multiParagraph.getHorizontalPosition(text.length, true)
+    if (hardBreak.containsMatchIn(text)) text.split(hardBreak).maxOf { lineAdvance(measurer, it, style, density) }
+    else lineAdvance(measurer, text, style, density)
+
+private fun lineAdvance(measurer: TextMeasurer, line: String, style: TextStyle, density: Density): Float {
+    // From the start of its box, where the caret and the edges below are counted from, wherever the style aligns it.
+    val p = measurer.measure(line, style.copy(textAlign = TextAlign.Start), softWrap = false, maxLines = 1, density = density).multiParagraph
+    val caret = p.getHorizontalPosition(line.length, true)
+    // A right-to-left line starts at the right edge of its paragraph and is measured to its left end: the caret after
+    // the last character, or the line's left edge where the text ends left to right.
+    if (p.getParagraphDirection(0) == ResolvedTextDirection.Rtl) {
+        val left = p.getLineLeft(0)
+        return p.width - if (left < caret - 0.5f) left else caret
+    }
+    // Right-to-left words at the end of a left-to-right line: the caret stands before them, the line's right edge
+    // after them. Else the caret: that edge leaves trailing spaces out, and can be a rounding error off.
+    val right = p.getLineRight(0)
+    return if (right > caret + 0.5f) right else caret
+}
 
 /**
  * The CSS min-content width of [text] in [style], in px at [density], unrounded: its widest space-separated word
@@ -61,9 +84,9 @@ public fun btCssTextMinContent(measurer: TextMeasurer, text: String, style: Text
     text.split(' ', '\n', '\t').maxOfOrNull { if (it.isEmpty()) 0f else btCssTextAdvance(measurer, it, style, density) } ?: 0f
 
 /**
- * The width the browser gives one line of [text] in [style]: the fractional advance sum snapped to the nearest
- * device pixel. Compose rounds every text box up to a whole pixel, which makes labels with several text runs
- * (pill, tag, key caps) up to 1–2 px wider than the reference at 1x.
+ * The width the browser gives one line of [text] in [style] (the widest one, when it has line breaks): the fractional
+ * advance sum ([btCssTextAdvance]) snapped to the nearest device pixel. Compose rounds every text box up to a whole
+ * pixel, which makes labels with several text runs (pill, tag, key caps) up to 1–2 px wider than the reference at 1x.
  */
 @Composable
 public fun rememberBtTextWidth(text: String, style: TextStyle): Dp {
@@ -212,11 +235,11 @@ public class BtCssLineMetrics {
 }
 
 /**
- * One CSS line: the strut of [strut] (its font and `lineHeight`) and the inline [content] on it, left to right,
- * each child aligned on the line's baseline (`vertical-align: baseline`). A child that declares its CSS baseline
- * ([btCssBaseline]: a pill, a badge, a tag) sits on it and can make the line taller than the strut, by a
- * fraction of a pixel when the two baselines do not share a half pixel, as in the browser. A child that declares
- * none is taken as text set on the strut: centred on it, and the line is max(line height, child height).
+ * One CSS line: the strut of [strut] (its font and `lineHeight`) and the inline [content] on it, from the layout's
+ * start, each child aligned on the line's baseline (`vertical-align: baseline`). A child that declares its CSS baseline
+ * ([btCssBaseline]: a pill, a badge, a tag) sits on it and can make the line taller than the strut, by a fraction of a
+ * pixel when the two baselines do not share a half pixel, as in the browser. A child that declares none is taken as
+ * text set on the strut: centred on it, and the line is max(line height, child height).
  *
  * The line is as wide as its content (or the minimum width, the content placed by [horizontalAlignment]), and its
  * height is the exact line box rounded to whole pixels; [metrics] receives the exact values. No value here is
@@ -285,9 +308,11 @@ private class BtCssInlinePolicy(
         val width = contentWidth.coerceIn(constraints.minWidth, constraints.maxWidth)
         val height = line.height.roundToInt().coerceIn(constraints.minHeight, constraints.maxHeight)
         return layout(width, height) {
-            var x = align.align(contentWidth, width, layoutDirection)
+            val left = align.align(contentWidth, width, layoutDirection)
+            // from the layout's start: x counts from the right in a right-to-left one, as placeRelative does
+            var x = if (layoutDirection == LayoutDirection.Ltr) left else width - left - contentWidth
             placeables.forEachIndexed { i, p ->
-                p.place(x, tops[i].roundToInt())
+                p.placeRelative(x, tops[i].roundToInt())
                 x += p.width
             }
         }

@@ -39,11 +39,14 @@ while `line-strong` meets 3:1 on every surface. Hover and drag look the same, as
 while held (Compose's behaviour). The wheel and trackpad scroll over the content and over the bar (Shift + wheel
 sideways). A `Scrollbar` for an adapter leaves the wheel to the content.
 
-**Keyboard:** the area never takes a Tab stop from its content. When Tab reaches an area whose content holds a
-focusable element, focus goes on to it; Shift+Tab from the content's first element leaves the area. When the content
-holds nothing focusable, the area is a Tab stop while it can scroll (as Chrome makes such a scroller focusable, and
-as CodeBlock does), with an inset 2 px `focus` ring (as the design system draws rings inside scrolling regions, see
-Sidebar), and:
+**Keyboard:** the area never takes a Tab stop from its content. When Tab, or a request for the focus of an area that can
+scroll, reaches an area whose content holds focusable elements, focus goes on to the first of them in Tab order,
+wherever it is laid out; Shift+Tab from the element after the area goes to the last. Shift+Tab from the first leaves the
+area, and any area this one is in. Nothing outside the area gets the focus on the way. (An area whose content fits is no
+focus target: Compose answers a request for it with one of its controls, chosen by place and not by order.) When the
+content holds nothing focusable (or only disabled controls), the area is a Tab stop while it can scroll (as Chrome makes
+such a scroller focusable, and as CodeBlock does), with an inset 2 px `focus` ring (as the design system draws rings
+inside scrolling regions, see Sidebar), and:
 
 | Key | Action |
 |---|---|

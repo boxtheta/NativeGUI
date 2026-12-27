@@ -104,7 +104,7 @@ public val LocalFieldMaxWidth: ProvidableCompositionLocal<Dp> = staticCompositio
  */
 internal val FieldBoxTop: HorizontalAlignmentLine = HorizontalAlignmentLine(::min)
 
-/** The bottom of a field's box ([FieldBox]) in the field: above its hint or error. Provided with [FieldBoxTop]. */
+/** The bottom of a field's box ([FieldBox]) in the field: above its hint and error. Provided with [FieldBoxTop]. */
 internal val FieldBoxBottom: HorizontalAlignmentLine = HorizontalAlignmentLine(::max)
 
 /** Provides [FieldBoxTop] at this element's top and [FieldBoxBottom] at its bottom (layout and drawing unchanged). */
@@ -154,7 +154,7 @@ internal fun Placeable.fieldBoxTop(hasBox: Boolean): Int =
     if (!hasBox) 0 else this[FieldBoxTop].takeIf { it != AlignmentLine.Unspecified }?.coerceIn(0, height) ?: 0
 
 /**
- * A control's box in its placeable, in px from its top: a field's [FieldBox] (between its label and its hint or
+ * A control's box in its placeable, in px from its top: a field's [FieldBox] (between its label and its hint and
  * error), or the whole control for anything else. What a Toolbar's control band and a FieldRow line controls up by.
  */
 internal class ControlBox(val top: Int, val bottom: Int) {
@@ -174,9 +174,8 @@ public fun fieldDescriptionStyle(): TextStyle = Bt.type.bodySm.merge(TextStyle(f
 
 private const val ERROR_MARK_ID = "bt-error-mark"
 
-/** The description of a field: [error] as `■ ` + text (the ■ inline, see [FieldSpec.ErrorMarkSize]), else [hint]. */
-private fun fieldDescription(hint: String?, error: String?): AnnotatedString? {
-    if (error == null) return hint?.let { AnnotatedString(it) }
+/** What a field says of its [error]: `■ ` + text (the ■ inline, see [FieldSpec.ErrorMarkSize]). */
+private fun errorDescription(error: String): AnnotatedString {
     val mark = FieldSpec.ERROR_PREFIX.trimEnd()
     return buildAnnotatedString {
         appendInlineContent(ERROR_MARK_ID, mark)
@@ -199,10 +198,11 @@ private fun errorMark(color: Color): Map<String, InlineTextContent> {
 
 /**
  * The frame every form field shares (`.bt-field`): an UPPERCASE label with an optional required mark, the
- * field box from [content], and a hint or an error (`■ ` + text in `fault`) under it; 40 % opacity when
- * disabled. Like the CSS grid in a flex row it is as wide as its widest part (the box's intrinsic width, a
- * label or an unwrapped description) and at most 320 px; pass a width or `fillMaxWidth()` in [modifier] to
- * stretch it (still capped at 320 px). [maxWidth] is that cap ([LocalFieldMaxWidth] by default; `Dp.Unspecified`
+ * field box from [content], and the [hint] and the [error] (`■ ` + text in `fault`) under it; 40 % opacity when
+ * disabled. With both, the hint stays where it is and the error comes under it, so that what is allowed can still be
+ * read when a value is not (in bundle.js the error takes the hint's place). Like the CSS grid in a flex row it is
+ * as wide as its widest part (the box's intrinsic width, a label or an unwrapped description) and at most 320 px;
+ * pass a width or `fillMaxWidth()` in [modifier] to stretch it (still capped at 320 px). [maxWidth] is that cap ([LocalFieldMaxWidth] by default; `Dp.Unspecified`
  * or `Dp.Infinity`: none). With [hideLabel] the label is not drawn; the control must then carry it as its content
  * description (it should anyway, since the frame adds no semantics).
  */
@@ -238,17 +238,22 @@ public fun FieldFrame(
             }
         }
         CompositionLocalProvider(LocalFieldBoxPresence provides presence) { content() }
-        val desc = fieldDescription(hint, error)
-        if (desc != null) {
-            val color = if (error != null) c.fault else c.inkMuted
-            BasicText(
-                desc,
-                Modifier.fillMaxWidth().btProbe("bt-field-desc"),
-                style = fieldDescriptionStyle().merge(TextStyle(color = color)),
-                inlineContent = if (error != null) errorMark(color) else emptyMap(),
-            )
-        }
+        if (hint != null) FieldDescription(AnnotatedString(hint), c.inkMuted)
+        if (error != null) FieldDescription(errorDescription(error), c.fault, errorMark(c.fault))
     }
+}
+
+/** One of the texts under a field's box (`.bt-field-desc`). */
+@Composable
+private fun FieldDescription(text: AnnotatedString, color: Color, inlineContent: Map<String, InlineTextContent> = emptyMap()) {
+    val style = fieldDescriptionStyle().merge(TextStyle(color = color))
+    BasicText(
+        text,
+        Modifier.fillMaxWidth().btProbe("bt-field-desc"),
+        // An error is words after its mark. A hint can be a value: "12 / 200", "-40…85 °C".
+        style = if (inlineContent.isNotEmpty()) style else style.forWords(text.text),
+        inlineContent = inlineContent,
+    )
 }
 
 /**
@@ -301,14 +306,17 @@ public fun FieldBox(
                     .btProbe("bt-field-unit")
                     // line-height: 34px; not fillMaxHeight, which would take all of a bounded parent's height
                     .heightIn(min = FieldSpec.UnitLineHeight)
-                    // border-left: 1px solid line, as a whole-pixel rect inside the box (a centred line would
-                    // straddle a pixel edge and blur into two faint columns at 1x)
-                    .drawBehind { drawRect(line, size = Size(BtStroke.strokeHairline.toPx(), size.height)) }
+                    // border-left: 1px solid line (at the start), as a whole-pixel rect inside the box (a centred line
+                    // would straddle a pixel edge and blur into two faint columns at 1x)
+                    .drawBehind {
+                        val w = BtStroke.strokeHairline.toPx()
+                        drawRect(line, startOffset(0f, w), Size(w, size.height))
+                    }
                     .padding(start = BtStroke.strokeHairline)
                     .padding(horizontal = BtSpace.space3),
                 contentAlignment = Alignment.Center,
             ) {
-                BtText(unit, style = Bt.type.code.merge(TextStyle(fontSize = FieldSpec.UnitFontSize)), color = c.inkFaint, maxLines = 1)
+                BtText(unit, style = Bt.type.code.merge(TextStyle(fontSize = FieldSpec.UnitFontSize)).forValue(), color = c.inkFaint, maxLines = 1)
             }
         }
         trailing?.invoke(this)

@@ -79,8 +79,8 @@ private object SwitchSpec {
     const val STATE_MIN_CH = "000" // 3ch: three advances of "0"
 
     /** The readout's text, upper case as bundle.js writes it. */
-    const val ON = "ON"
-    const val OFF = "OFF"
+    val ON: String get() = Texts.controls.switch.on
+    val OFF: String get() = Texts.controls.switch.off
 }
 
 /**
@@ -92,6 +92,9 @@ private object SwitchSpec {
  * [defaultChecked] when [checked] is null ([onChange] still reports every change). Disabled, the track is at
  * 40 % (as bundle.css dims only the button) and skipped by Tab; inside a disabled [Fieldset] it is disabled
  * too. [interactionSource] receives the track's hover, press and focus.
+ *
+ * Assistive technology is told the [label], or [accessibleName] in its place: in a list whose switches all say "On",
+ * give each the name of what it switches. The label that is drawn is then not read at all.
  */
 @Composable
 public fun Switch(
@@ -103,6 +106,7 @@ public fun Switch(
     enabled: Boolean = true,
     showState: Boolean = true,
     interactionSource: MutableInteractionSource? = null,
+    accessibleName: String? = null,
 ) {
     val c = Bt.colors
     var inner by remember { mutableStateOf(defaultChecked) }
@@ -144,7 +148,7 @@ public fun Switch(
                     role = Role.Switch,
                     onValueChange = { toggle(it) },
                 )
-                .semantics { contentDescription = label },
+                .semantics { contentDescription = accessibleName ?: label },
         ) {
             Box(
                 Modifier
@@ -165,7 +169,7 @@ public fun Switch(
                 .oneLineBox(rememberCssNormalLineHeight(labelStyle))
                 .btCssOneLineWidth(label, labelStyle)
                 .pointerHoverIcon(PointerIcon.Hand) // `.bt-switch-label { cursor: pointer }`
-                // <label for>: a click on the label clicks the switch. The switch carries the label for assistive technology.
+                // <label for>: a click on the label clicks the switch. The switch carries the name for assistive technology.
                 .pointerInput(active, on) { if (active) detectTapGestures(onTap = { toggle(!on) }) }
                 .clearAndSetSemantics { },
             style = labelStyle,

@@ -6,14 +6,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -102,5 +105,68 @@ class CssTextTest {
         assertEquals(132.6f, advance, 0.01f)
         assertEquals(15.6f, min, 0.01f)
         assertTrue(advance % 1f != 0f)
+    }
+
+    /** A right-to-left layout sets a Latin label just as wide: a button does not grow with the direction. */
+    @Test fun textAdvanceIsTheSameInEitherDirection() = runComposeUiTest {
+        val hebrew = "\u05E9\u05DC\u05D5\u05DD"
+        val advances = mutableMapOf<String, List<Float>>()
+        setBtContent {
+            val m = rememberTextMeasurer()
+            for (t in listOf("Standby", "name ", "name_", "Name (x)", "-12.1", hebrew, "$hebrew ", "$hebrew.bin", "a $hebrew b ")) {
+                advances[t] = listOf(TextDirection.Ltr, TextDirection.Rtl).map { btCssTextAdvance(m, t, Bt.type.label.copy(textDirection = it), Density(1f)) }
+            }
+        }
+        waitForIdle()
+        for ((t, w) in advances) assertEquals(w[0], w[1], 0.01f, "\"$t\"")
+    }
+
+    @Test fun textAdvanceOfSeveralLinesIsTheWidestLines() = runComposeUiTest {
+        val advances = mutableMapOf<String, Float>()
+        setBtContent {
+            val m = rememberTextMeasurer()
+            for (t in listOf("0123456789", "0123456789\nabc", "abc\n0123456789", "abc\r\n0123456789\r\nab", "0123456789\n", "\n", "")) {
+                advances[t] = btCssTextAdvance(m, t, Bt.type.code, Density(1f))
+            }
+        }
+        waitForIdle()
+        // 10 JetBrains Mono 13 px cells of 0.6 em, wherever the longest line stands.
+        for ((t, w) in advances) assertEquals(if ("0123456789" in t) 78f else 0f, w, 0.01f, "\"$t\"")
+    }
+
+    @Test fun everyCharacterThatStartsANewLineCounts() = runComposeUiTest {
+        val lines = mutableMapOf<String, Int>()
+        val advances = mutableMapOf<String, Float>()
+        setBtContent {
+            val m = rememberTextMeasurer()
+            for (c in listOf("\n", "\r\n", "\u000B", "\u000C", "\u2028", "\u2029", "\r", "\u0085")) {
+                val name = c.map { "%04X".format(it.code) }.joinToString(" ")
+                lines[name] = m.measure("abc${c}0123456789", Bt.type.code, density = Density(1f)).lineCount
+                advances[name] = btCssTextAdvance(m, "abc${c}0123456789", Bt.type.code, Density(1f))
+            }
+        }
+        waitForIdle()
+        // Where the text layout makes two lines the longer one counts, else (CR alone, NEL) all 14 cells of the one line.
+        assertEquals(listOf(2, 2, 2, 2, 2, 2, 1, 1), lines.values.toList())
+        for ((c, w) in advances) assertEquals(if (lines[c] == 2) 78f else 109.2f, w, 0.01f, "U+$c")
+    }
+
+    @Test fun textAdvanceOfRightToLeftTextIsItsWidth() = runComposeUiTest {
+        val arabic = "\u0645\u0644\u0641 \u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A"
+        val hebrew = "\u05E9\u05DC\u05D5\u05DD \u05E2\u05D5\u05DC\u05DD"
+        val texts = listOf(arabic, hebrew, "$arabic ", "$arabic.bin", "${arabic}_", "file $arabic", "12 $arabic 34", "a $hebrew b", "name_", "name ", "Name (x)")
+        val widths = mutableListOf<Triple<String, Float, Float>>()
+        setBtContent {
+            for (direction in LayoutDirection.entries) CompositionLocalProvider(LocalLayoutDirection provides direction) {
+                val m = rememberTextMeasurer()
+                for (t in texts) {
+                    val whole = m.measure(t, Bt.type.code, softWrap = false, density = Density(1f)).multiParagraph.maxIntrinsicWidth
+                    widths += Triple("$direction \"$t\"", whole, btCssTextAdvance(m, t, Bt.type.code, Density(1f)))
+                }
+            }
+        }
+        waitForIdle()
+        // The intrinsic width is the advance rounded up to a whole pixel.
+        for ((t, whole, w) in widths) assertTrue(w > whole - 1f && w <= whole, "$t: $w of $whole px")
     }
 }

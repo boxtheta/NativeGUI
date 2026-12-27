@@ -87,10 +87,8 @@ internal object TerminalSpec {
     val KeyContentHeight = 14.sp
     val KeyPaddingX = 5.dp
     val KeyBottomBorder = 2.dp
-    const val HINT_ENTER = "Enter"
-    const val HINT_TYPE = " to type, "
-    const val HINT_LEAVE_KEY = "Shift+Esc"
-    const val HINT_LEAVE = " to leave"
+    val HINT_ENTER: String get() = Texts.terminal.enterKey
+    val HINT_LEAVE_KEY: String get() = Texts.terminal.leaveKeys
 }
 
 /**
@@ -172,7 +170,7 @@ internal val LocalTerminalScreenMode = staticCompositionLocalOf { TerminalScreen
 public fun Terminal(
     transport: TerminalTransport?,
     modifier: Modifier = Modifier,
-    title: String = "Terminal",
+    title: String = Texts.terminal.defaultTitle,
     height: Dp = 360.dp,
     fontSize: Int = 13,
     scrollback: Int = 5000,
@@ -298,7 +296,10 @@ private fun Header(title: String, status: TerminalStatus, canConnect: Boolean, o
         )
         if (wide) Hint(head)
         StatusPill(status.pill, text = status.word)
-        if (canConnect) Button(if (status == TerminalStatus.Idle) "Connect" else "Reconnect", onConnect, size = ButtonSize.Sm)
+        if (canConnect) {
+            val said = if (status == TerminalStatus.Idle) Texts.terminal.connectButton else Texts.terminal.reconnectButton
+            Button(said, onConnect, size = ButtonSize.Sm)
+        }
     }
 }
 
@@ -306,11 +307,14 @@ private fun Header(title: String, status: TerminalStatus, canConnect: Boolean, o
 @Composable
 private fun Hint(style: TextStyle) {
     val faint = Bt.colors.inkFaint
+    // One sentence for its translator, cut here at the places of the two keys: a NUL and a letter stand for each.
+    val pieces = Texts.terminal.hint(enter = "\u0000e", leave = "\u0000l").split('\u0000')
     Row(Modifier.btProbe("bt-term-hint"), verticalAlignment = Alignment.Top) {
-        InlineKey(TerminalSpec.HINT_ENTER)
-        HintText(TerminalSpec.HINT_TYPE, style, faint)
-        InlineKey(TerminalSpec.HINT_LEAVE_KEY)
-        HintText(TerminalSpec.HINT_LEAVE, style, faint)
+        pieces.forEachIndexed { i, piece ->
+            if (i > 0) InlineKey(if (piece.startsWith('e')) TerminalSpec.HINT_ENTER else TerminalSpec.HINT_LEAVE_KEY)
+            val words = if (i > 0) piece.drop(1) else piece
+            if (words.isNotEmpty()) HintText(words, style, faint)
+        }
     }
 }
 

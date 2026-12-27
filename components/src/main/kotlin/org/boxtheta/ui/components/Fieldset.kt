@@ -164,7 +164,7 @@ private fun StretchColumn(modifier: Modifier, gap: Dp, content: @Composable () -
         layout(width, height) {
             var y = 0
             placeables.forEach { p ->
-                p.place(0, y)
+                p.placeRelative(0, y)
                 y += p.height + gapPx
             }
         }

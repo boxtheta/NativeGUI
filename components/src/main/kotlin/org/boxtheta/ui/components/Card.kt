@@ -25,6 +25,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.text
@@ -35,12 +36,14 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import org.boxtheta.ui.components.primitives.BtGlyphs
 import org.boxtheta.ui.components.primitives.btFocusRing
 import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.hasRightToLeftLetter
 import org.boxtheta.ui.components.primitives.rememberBtCssStrut
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtRadius
@@ -58,8 +61,11 @@ internal object CardSpec {
     val EyebrowSize = 11.sp
     const val EYEBROW_TRACKING_EM = 0.08f
 
-    /** bundle.js: the title of a linked card ends in `' →'` (`.bt-card-arrow`, aria-hidden). */
-    const val ARROW = " " + BtGlyphs.ARROW_RIGHT
+    /**
+     * bundle.js: the title of a linked card ends in `' →'` (`.bt-card-arrow`, aria-hidden); it points to the end of the
+     * layout.
+     */
+    fun arrow(layout: LayoutDirection): String = " " + if (layout == LayoutDirection.Rtl) "←" else BtGlyphs.ARROW_RIGHT
 }
 
 /**
@@ -159,12 +165,15 @@ private fun CardEyebrow(eyebrow: String) {
 @Composable
 private fun CardTitle(title: String, arrowColor: Color?) {
     val style = Bt.type.h3
+    val direction = LocalLayoutDirection.current
+    // An English title in a right-to-left layout is one piece that reads from the left; the arrow follows it to the left.
+    val words = if (direction == LayoutDirection.Rtl && !hasRightToLeftLetter(title)) "\u2066$title\u2069" else title
     val text = if (arrowColor == null) {
-        AnnotatedString(title)
+        AnnotatedString(words)
     } else {
         buildAnnotatedString {
-            append(title)
-            withStyle(SpanStyle(color = arrowColor)) { append(CardSpec.ARROW) }
+            append(words)
+            withStyle(SpanStyle(color = arrowColor)) { append(CardSpec.arrow(direction)) }
         }
     }
     val area = rememberBtCssStrut(style.copy(lineHeight = TextUnit.Unspecified))
@@ -189,11 +198,13 @@ private fun CardTitle(title: String, arrowColor: Color?) {
         val t = measurables[0].measure(Constraints(minWidth = w, maxWidth = if (constraints.hasBoundedWidth) w else Constraints.Infinity))
         val l = layoutHolder[0]
         val arrow = if (arrowColor != null && l != null) {
-            val start = title.length
+            val start = words.length
             val end = text.length
             val line = l.getLineForOffset(end - 1)
-            val x0 = if (l.getLineForOffset(start) == line) l.getHorizontalPosition(start, true) else l.getLineLeft(line)
-            val x1 = l.getHorizontalPosition(end, true)
+            // Its characters on its line, on whichever side of the title's last letter they are.
+            val boxes = (start until end).filter { l.getLineForOffset(it) == line }.map(l::getBoundingBox)
+            val x0 = boxes.minOf { it.left }
+            val x1 = boxes.maxOf { it.right }
             val top = l.getLineBaseline(line) - area.above * density
             val p = measurables[1].measure(Constraints.fixed((x1 - x0).roundToInt().coerceAtLeast(0), (area.lineHeight * density).roundToInt()))
             Triple(p, x0.roundToInt(), top.roundToInt())

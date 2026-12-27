@@ -41,6 +41,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -49,6 +50,8 @@ import org.boxtheta.ui.components.primitives.btCssBaseline
 import org.boxtheta.ui.components.primitives.btCssLineBox
 import org.boxtheta.ui.components.primitives.btFocusRing
 import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.forWords
+import org.boxtheta.ui.components.primitives.mirroredInRtl
 import org.boxtheta.ui.components.primitives.rememberBtCssStrut
 import org.boxtheta.ui.components.primitives.rememberBtTextWidth
 import org.boxtheta.ui.theme.Bt
@@ -165,6 +168,7 @@ private fun LinkFrame(
                         Modifier
                             .btProbe("bt-link-ext")
                             .btUnderlineAtBaseline(underline)
+                            .mirroredInRtl()
                             .btCssLineBox(glyphStyle.lineHeight) // Skia's line is taller than the CSS content area
                             .btCssOneLineWidth(BtGlyphs.ARROW_UP_RIGHT, glyphStyle)
                             .clearAndSetSemantics { }, // aria-hidden
@@ -195,11 +199,11 @@ private fun LinkFrame(
         val width = (p.width + extW).coerceIn(constraints.minWidth, max(constraints.minWidth, constraints.maxWidth))
         val height = (bottom - top).coerceIn(constraints.minHeight, max(constraints.minHeight, constraints.maxHeight))
         layout(width, height, mapOf(FirstBaseline to (first - top).roundToInt(), LastBaseline to (last - top).roundToInt())) {
-            p.place(0, -top)
+            p.placeRelative(0, -top)
             if (ext != null) {
                 val extBase = ext[FirstBaseline].takeIf { it != AlignmentLine.Unspecified } ?: ext.height
                 // `vertical-align: baseline`: the glyph sits on the link's (last) baseline.
-                ext.place(p.width + LinkSpec.ExtMargin.roundToPx(), (last - top).roundToInt() - extBase)
+                ext.placeRelative(p.width + LinkSpec.ExtMargin.roundToPx(), (last - top).roundToInt() - extBase)
             }
         }
     }
@@ -273,14 +277,17 @@ internal fun BtUnderlinedText(text: String, style: TextStyle, underline: BtUnder
                 if (underline == null || underline.color == Color.Unspecified) return@drawBehind
                 val off = LinkSpec.UnderlineOffset.toPx()
                 val t = underline.thickness.toPx()
+                // Where the text begins: its last fraction of a pixel sticks out at the layout's end
+                // (btCssOneLineWidth).
+                val x = if (layoutDirection == LayoutDirection.Rtl) size.width - l.size.width else 0f
                 for (i in 0 until l.lineCount) {
-                    val left = l.getLineLeft(i)
-                    val right = l.getLineRight(i)
+                    val left = x + l.getLineLeft(i)
+                    val right = x + l.getLineRight(i)
                     if (right > left) drawRect(underline.color, Offset(left, l.getLineBaseline(i) + off), Size(right - left, t))
                 }
             }
             .btCssOneLineWidth(text, style),
-        style = style.merge(TextStyle(color = btContentColor())),
+        style = style.merge(TextStyle(color = btContentColor())).forWords(text),
         onTextLayout = { layoutResult.value = it },
     )
 }
@@ -297,7 +304,7 @@ internal fun Modifier.btCssOneLineWidth(text: String, style: TextStyle): Modifie
         val p = m.measure(c)
         val single = p[FirstBaseline] == p[LastBaseline]
         val w = if (single) min(p.width, css.roundToPx()).coerceAtLeast(c.minWidth) else p.width
-        layout(w, p.height) { p.place(0, 0) }
+        layout(w, p.height) { p.placeRelative(0, 0) }
     }
 }
 

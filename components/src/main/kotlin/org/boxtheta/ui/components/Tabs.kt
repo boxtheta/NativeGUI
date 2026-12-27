@@ -39,6 +39,7 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsPropertyKey
 import androidx.compose.ui.semantics.SemanticsPropertyReceiver
@@ -48,6 +49,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -105,8 +107,9 @@ public var SemanticsPropertyReceiver.tabPanelOf: String by TabPanelOf
  * [onChange]; uncontrolled from [defaultValue] (else the first tab) when [value] is null. [label] is the tab
  * list's accessible name.
  *
- * The tab list is one Tab stop (the chosen tab); ←/→ move and choose at once (automatic activation), wrapping,
- * Home/End choose the first/last tab; disabled tabs are skipped. The panel is the next Tab stop (`tabIndex 0`).
+ * The tab list is one Tab stop (the chosen tab); ←/→ move and choose at once (automatic activation), the way they point
+ * in a right-to-left layout too, wrapping, Home/End choose the first/last tab; disabled tabs are skipped. The panel is
+ * the next Tab stop (`tabIndex 0`).
  *
  * When the tabs are wider than the list, it scrolls sideways (`overflow-x: auto`), and the list scrolls the chosen
  * tab into view whenever it would be out of it: when it is chosen, from outside too, and when the list narrows.
@@ -141,14 +144,17 @@ public fun Tabs(
     val scroll = rememberScrollState()
     // Each tab's left and right edge in the list's content, for scrolling the chosen one into view.
     val edges = remember { mutableStateMapOf<Int, Pair<Int, Int>>() }
-    LaunchedEffect(scroll, selectedIndex) {
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    LaunchedEffect(scroll, selectedIndex, rtl) {
         // Only the list's own scroll: bringIntoView would also scroll every scrolling ancestor to the tab.
         snapshotFlow { edges[selectedIndex] to scroll.viewportSize }.collect { (edge, viewport) ->
             if (edge == null || viewport <= 0) return@collect
-            val (left, right) = edge
+            // The scroll counts from the start of the content, which is its right edge in a right-to-left layout.
+            val content = viewport + scroll.maxValue
+            val (start, end) = if (rtl) content - edge.second to content - edge.first else edge
             when {
-                right - left > viewport || left < scroll.value -> scroll.scrollTo(left)
-                right > scroll.value + viewport -> scroll.scrollTo(right - viewport)
+                end - start > viewport || start < scroll.value -> scroll.scrollTo(start)
+                end > scroll.value + viewport -> scroll.scrollTo(end - viewport)
             }
         }
     }

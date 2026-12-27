@@ -1,7 +1,7 @@
 import java.time.Duration
 
 plugins {
-    id("boxtheta.module")
+    id("boxtheta.texts")
     id("boxtheta.publish")
 }
 

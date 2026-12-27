@@ -20,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -37,6 +38,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.awtRole
@@ -55,16 +57,21 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.boxtheta.ui.components.primitives.BtGlyphs
 import org.boxtheta.ui.components.primitives.FieldBox
 import org.boxtheta.ui.components.primitives.FieldFrame
+import org.boxtheta.ui.components.primitives.InDirection
 import org.boxtheta.ui.components.primitives.LocalFieldMaxWidth
 import org.boxtheta.ui.components.primitives.Glyph
 import org.boxtheta.ui.components.primitives.btCssTextAdvance
 import org.boxtheta.ui.components.primitives.btIntrinsicWidth
 import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.forValue
+import org.boxtheta.ui.components.primitives.startOffset
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtSpace
 import org.boxtheta.ui.theme.BtStroke
@@ -95,8 +102,8 @@ private object NumberFieldSpec {
     val StepHeight = 34.dp
 
     /** bundle.js: the step buttons' `aria-label`s. */
-    const val DECREASE_LABEL = "Decrease"
-    const val INCREASE_LABEL = "Increase"
+    val DECREASE_LABEL: String get() = Texts.controls.numberField.decreaseButton
+    val INCREASE_LABEL: String get() = Texts.controls.numberField.increaseButton
 
     /** What a native number input lets the reader type: digits, sign, decimal point and exponent. */
     fun isAllowed(ch: Char): Boolean = ch in '0'..'9' || ch == '.' || ch == '-' || ch == '+' || ch == 'e' || ch == 'E'
@@ -104,7 +111,7 @@ private object NumberFieldSpec {
 
 /**
  * A field for one number, with its [unit] and step buttons: mono, tabular figures, right-aligned so digits line
- * up down a form, the unit after the value in `ink-faint`.
+ * up down a form (in a right-to-left layout too), the unit after the value in `ink-faint`.
  *
  * The value is controlled with [value] and [onChange]; uncontrolled from [defaultValue] when [value] is null.
  * [onChange] reports a number, or null when the field is empty or its text is not a number. − and + (and ↑ and
@@ -177,7 +184,9 @@ public fun NumberField(
         if (!focused && text.text.isNotEmpty() && parseNumber(text.text) == null) text = TextFieldValue("")
     }
     val focusRequester = remember { FocusRequester() }
-    val textStyle = Bt.type.data.merge(TextStyle(color = c.ink, textAlign = TextAlign.End))
+    val layout = LocalLayoutDirection.current
+    // A number runs from left to right in any layout, and its last digit is at the right.
+    val textStyle = Bt.type.data.merge(TextStyle(color = c.ink, textAlign = TextAlign.Right, textDirection = TextDirection.Ltr))
     val inputWidth = rememberNumberInputWidth(min, max, step, Bt.type.data)
 
     FieldFrame(label, modifier, hint = hint, error = error, required = required, enabled = enabled, maxWidth = maxWidth) {
@@ -191,79 +200,81 @@ public fun NumberField(
             },
         ) {
             CompositionLocalProvider(LocalTextSelectionColors provides btTextSelectionColors()) {
-                BasicTextField(
-                    value = text,
-                    onValueChange = { next ->
-                        val clean = if (next.text.all(NumberFieldSpec::isAllowed)) next else next.filtered()
-                        text = clean
-                        commit(parseNumber(clean.text))
-                    },
-                    modifier = Modifier
-                        .weight(1f)
-                        .defaultMinSize(minWidth = inputWidth)
-                        .btIntrinsicWidth(inputWidth)
-                        .height(NumberFieldSpec.InputHeight)
-                        .btProbe("bt-field-input")
-                        .focusRequester(focusRequester)
-                        .pointerHoverIcon(PointerIcon.Text)
-                        .onScreenKeyboardTap(enabled && !readOnly) {
-                            OnScreenKeyboardRequest.Numeric(label, parseNumber(text.text), NumericEntryOptions(min = min, max = max, unit = unit, required = required)) { n ->
-                                val s = formatNumber(n)
-                                text = TextFieldValue(s, TextRange(s.length))
-                                commit(n)
-                            }
-                        }
-                        .onPreviewKeyEvent { e ->
-                            if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-                            when (e.key) {
-                                Key.DirectionUp -> { stepBy(1); true }
-                                Key.DirectionDown -> { stepBy(-1); true }
-                                else -> false
-                            }
-                        }
-                        .semantics {
-                            contentDescription = if (unit != null) "$label, $unit" else label
-                            awtRole = AccessibleRole.SPIN_BOX
-                            val lo = min?.toFloat() ?: -Float.MAX_VALUE
-                            val hi = max?.toFloat() ?: Float.MAX_VALUE
-                            progressBarRangeInfo = ProgressBarRangeInfo((current?.toFloat() ?: lo.coerceAtLeast(0f).coerceAtMost(hi)), lo..hi)
-                            if (enabled && !readOnly) {
-                                setProgress { target ->
-                                    val n = target.toDouble()
+                InDirection(LayoutDirection.Ltr) {
+                    BasicTextField(
+                        value = text,
+                        onValueChange = { next ->
+                            val clean = if (next.text.all(NumberFieldSpec::isAllowed)) next else next.filtered()
+                            text = clean
+                            commit(parseNumber(clean.text))
+                        },
+                        modifier = Modifier
+                            .weight(1f)
+                            .defaultMinSize(minWidth = inputWidth)
+                            .btIntrinsicWidth(inputWidth)
+                            .height(NumberFieldSpec.InputHeight)
+                            .btProbe("bt-field-input")
+                            .focusRequester(focusRequester)
+                            .pointerHoverIcon(PointerIcon.Text)
+                            .onScreenKeyboardTap(enabled && !readOnly) {
+                                OnScreenKeyboardRequest.Numeric(label, parseNumber(text.text), NumericEntryOptions(min = min, max = max, unit = unit, required = required)) { n ->
                                     val s = formatNumber(n)
                                     text = TextFieldValue(s, TextRange(s.length))
                                     commit(n)
-                                    true
                                 }
                             }
-                            if (error != null) error(error)
-                        },
-                    enabled = enabled,
-                    readOnly = readOnly,
-                    textStyle = textStyle,
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    interactionSource = source,
-                    cursorBrush = SolidColor(c.ink),
-                    decorationBox = { field ->
-                        Box(
-                            Modifier.padding(horizontal = BtSpace.space3),
-                            contentAlignment = Alignment.CenterEnd,
-                        ) {
-                            if (text.text.isEmpty() && placeholder != null) {
-                                BtText(placeholder, Modifier.align(Alignment.CenterEnd), style = textStyle, color = c.inkFaint, maxLines = 1)
+                            .onPreviewKeyEvent { e ->
+                                if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                                when (e.key) {
+                                    Key.DirectionUp -> { stepBy(1); true }
+                                    Key.DirectionDown -> { stepBy(-1); true }
+                                    else -> false
+                                }
                             }
-                            field()
-                        }
-                    },
-                )
+                            .semantics {
+                                contentDescription = if (unit != null) "$label, $unit" else label
+                                awtRole = AccessibleRole.SPIN_BOX
+                                val lo = min?.toFloat() ?: -Float.MAX_VALUE
+                                val hi = max?.toFloat() ?: Float.MAX_VALUE
+                                progressBarRangeInfo = ProgressBarRangeInfo((current?.toFloat() ?: lo.coerceAtLeast(0f).coerceAtMost(hi)), lo..hi)
+                                if (enabled && !readOnly) {
+                                    setProgress { target ->
+                                        val n = target.toDouble()
+                                        val s = formatNumber(n)
+                                        text = TextFieldValue(s, TextRange(s.length))
+                                        commit(n)
+                                        true
+                                    }
+                                }
+                                if (error != null) error(error)
+                            },
+                        enabled = enabled,
+                        readOnly = readOnly,
+                        textStyle = textStyle,
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        interactionSource = source,
+                        cursorBrush = SolidColor(c.ink),
+                        decorationBox = { field ->
+                            Box(
+                                Modifier.padding(horizontal = BtSpace.space3),
+                                contentAlignment = AbsoluteAlignment.CenterRight,
+                            ) {
+                                if (text.text.isEmpty() && placeholder != null) {
+                                    BtText(placeholder, style = textStyle.forValue(placeholder, layout), color = c.inkFaint, maxLines = 1)
+                                }
+                                field()
+                            }
+                        },
+                    )
+                }
             }
         }
     }
 }
 
 /**
- * `.bt-numfield-step`: 28 × 34, a 1px `line` rule on the left, [glyph] in 14px mono `ink-muted`; on hover
+ * `.bt-numfield-step`: 28 × 34, a 1px `line` rule at the start, [glyph] in 14px mono `ink-muted`; on hover
  * `surface-raised` and `ink` (80 ms). Not focusable (`tabIndex: -1`); a button named [label] for assistive technology.
  */
 @Composable
@@ -282,7 +293,8 @@ private fun RowScope.StepButton(glyph: String, label: String, enabled: Boolean, 
             .height(NumberFieldSpec.StepHeight)
             .drawBehind {
                 drawRect(bg)
-                drawRect(line, size = Size(BtStroke.strokeHairline.toPx(), size.height))
+                val w = BtStroke.strokeHairline.toPx()
+                drawRect(line, startOffset(0f, w), Size(w, size.height))
             }
             .pointerHoverIcon(PointerIcon.Hand)
             // before clickable, so its focus semantics go too: the button is not focusable

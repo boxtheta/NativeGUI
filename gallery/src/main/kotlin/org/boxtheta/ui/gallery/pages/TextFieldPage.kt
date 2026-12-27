@@ -13,6 +13,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.boxtheta.ui.components.Button
@@ -82,16 +84,33 @@ fun TextFieldStates() {
                 )
             }
         }
+        StatesSection("Hint and error together (library extension): the hint stays and the error comes under it") {
+            Row(horizontalArrangement = Arrangement.spacedBy(BtSpace.space4), verticalAlignment = Alignment.Top) {
+                TextField("Target clock", defaultValue = "450", unit = "MHz", hint = "Between 100 and 600 MHz.")
+                TextField("Target clock", defaultValue = "650", unit = "MHz", hint = "Between 100 and 600 MHz.", error = "Above the limit.")
+                TextField(
+                    "Data width", Modifier.width(200.dp), defaultValue = "48", unit = "bit",
+                    hint = "8 to 512, the width of one beat on the bus.", error = "Must be a power of two, or the bridge drops the rest.",
+                )
+            }
+        }
         StatesSection("Controlled: the owner holds the value") {
             var value by remember { mutableStateOf("100") }
             val n = value.toIntOrNull()
             Row(horizontalArrangement = Arrangement.spacedBy(BtSpace.space4), verticalAlignment = Alignment.CenterVertically) {
                 TextField(
                     "Target clock", value = value, onChange = { value = it }, unit = "MHz",
-                    error = if (n == null || n !in 100..600) "Between 100 and 600 MHz." else null,
+                    error = if (n == null) "Not a whole number." else if (n !in 100..600) "Out of range." else null,
                     hint = "Between 100 and 600 MHz.",
                 )
                 BtText("value = \"$value\"", style = Bt.type.code, color = Bt.colors.inkMuted)
+            }
+        }
+        StatesSection("TextFieldValue (library extension): the owner holds the selection too; the old name begins selected, so that typing replaces it") {
+            var name by remember { mutableStateOf(TextFieldValue("Untitled project", TextRange(0, 16))) }
+            Row(horizontalArrangement = Arrangement.spacedBy(BtSpace.space4), verticalAlignment = Alignment.CenterVertically) {
+                TextField("Project name", name, { name = it })
+                BtText("\"${name.text}\", selected ${name.selection.min} to ${name.selection.max}", style = Bt.type.code, color = Bt.colors.inkMuted)
             }
         }
         StatesSection("maxWidth (library extension): the 320 px cap by default · maxWidth = 480 dp · Dp.Unspecified, as wide as the column") {

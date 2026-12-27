@@ -47,6 +47,7 @@ import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.collapse
@@ -65,12 +66,15 @@ import org.boxtheta.ui.components.primitives.AnchoredOverlay
 import org.boxtheta.ui.components.primitives.Caret
 import org.boxtheta.ui.components.primitives.FieldBox
 import org.boxtheta.ui.components.primitives.FieldFrame
+import org.boxtheta.ui.components.primitives.InDirection
 import org.boxtheta.ui.components.primitives.LocalFieldMaxWidth
 import org.boxtheta.ui.components.primitives.ListBoxRow
 import org.boxtheta.ui.components.primitives.OverlayDismissReason
 import org.boxtheta.ui.components.primitives.btOverlayEnter
 import org.boxtheta.ui.components.primitives.btOverlaySurface
 import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.forValue
+import org.boxtheta.ui.components.primitives.valueDirection
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtSpace
 import org.boxtheta.ui.theme.BtStroke
@@ -78,6 +82,7 @@ import org.boxtheta.ui.theme.BtText
 import kotlin.math.floor
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
+import org.boxtheta.ui.theme.LocalBtTextStyle
 
 /** Combobox geometry and text without a token (bundle.css `.bt-combo*`, `.bt-field-input`, `.bt-caret`). */
 private object ComboboxSpec {
@@ -119,7 +124,7 @@ private object ComboboxSpec {
     val EmptyFontSize = 13.sp
 
     /** bundle.js: `emptyText || 'No match'`. */
-    const val DEFAULT_EMPTY_TEXT = "No match"
+    val DEFAULT_EMPTY_TEXT: String get() = Texts.controls.combobox.noMatch
 }
 
 /**
@@ -249,9 +254,11 @@ public fun Combobox(
         }
     }
 
-    val textStyle = Bt.type.data.merge(TextStyle(color = c.ink))
     val density = LocalDensity.current
     val shownText = query ?: chosen?.label.orEmpty()
+    val textStyle = Bt.type.data.merge(TextStyle(color = c.ink)).forValue(shownText)
+    val layout = LocalLayoutDirection.current
+    val direction = valueDirection(shownText, layout)
 
     // bundle.js onClick: a click on the field opens the list (it never closes it).
     val onFieldRelease by rememberUpdatedState { if (enabled && !isOpen) show() }
@@ -278,54 +285,58 @@ public fun Combobox(
                     },
             ) {
                 CompositionLocalProvider(LocalTextSelectionColors provides btTextSelectionColors()) {
-                    BasicTextField(
-                        value = shownText,
-                        onValueChange = { next ->
-                            if (next == shownText) return@BasicTextField
-                            text = next
-                            active = -1
-                            setOpen(true)
-                            // The first enabled match is highlighted (bundle.js `setActive(0)`).
-                            val matches = options.filter { it.label.contains(next, ignoreCase = true) }
-                            active = matches.indexOfFirst { it.enabled }
-                        },
-                        modifier = Modifier
-                            .weight(1f)
-                            .defaultMinSize(minWidth = ComboboxSpec.InputWidth)
-                            .height(ComboboxSpec.InputHeight)
-                            .btProbe("bt-field-input")
-                            .pointerHoverIcon(PointerIcon.Text)
-                            .onFocusChanged { s ->
-                                // Losing focus closes the list and discards typed text (bundle.js onBlur).
-                                if (hadFocus && !s.isFocused) close()
-                                hadFocus = s.isFocused
-                            }
-                            .onPreviewKeyEvent { if (enabled) onKey(it) else false }
-                            .semantics {
-                                contentDescription = label
-                                role = Role.DropdownList
-                                if (error != null) error(error)
-                                val highlighted = if (isOpen) shown.getOrNull(activeIndex) else null
-                                if (highlighted != null) stateDescription = highlighted.label
-                                if (isOpen) collapse { close(); true } else if (enabled) expand { show(); true }
+                    InDirection(direction) {
+                        BasicTextField(
+                            value = shownText,
+                            onValueChange = { next ->
+                                if (next == shownText) return@BasicTextField
+                                text = next
+                                active = -1
+                                setOpen(true)
+                                // The first enabled match is highlighted (bundle.js `setActive(0)`).
+                                val matches = options.filter { it.label.contains(next, ignoreCase = true) }
+                                active = matches.indexOfFirst { it.enabled }
                             },
-                        enabled = enabled,
-                        textStyle = textStyle,
-                        singleLine = true,
-                        interactionSource = source,
-                        cursorBrush = SolidColor(c.ink),
-                        decorationBox = { field ->
-                            Box(
-                                Modifier.padding(start = BtSpace.space3 + ComboboxSpec.TextInset, end = BtSpace.space3),
-                                contentAlignment = Alignment.CenterStart,
-                            ) {
-                                if (shownText.isEmpty() && placeholder != null) {
-                                    BtText(placeholder, style = textStyle, color = c.inkFaint, maxLines = 1)
+                            modifier = Modifier
+                                .weight(1f)
+                                .defaultMinSize(minWidth = ComboboxSpec.InputWidth)
+                                .height(ComboboxSpec.InputHeight)
+                                .btProbe("bt-field-input")
+                                .pointerHoverIcon(PointerIcon.Text)
+                                .onFocusChanged { s ->
+                                    // Losing focus closes the list and discards typed text (bundle.js onBlur).
+                                    if (hadFocus && !s.isFocused) close()
+                                    hadFocus = s.isFocused
                                 }
-                                field()
-                            }
-                        },
-                    )
+                                .onPreviewKeyEvent { if (enabled) onKey(it) else false }
+                                .semantics {
+                                    contentDescription = label
+                                    role = Role.DropdownList
+                                    if (error != null) error(error)
+                                    val highlighted = if (isOpen) shown.getOrNull(activeIndex) else null
+                                    if (highlighted != null) stateDescription = highlighted.label
+                                    if (isOpen) collapse { close(); true } else if (enabled) expand { show(); true }
+                                },
+                            enabled = enabled,
+                            textStyle = textStyle,
+                            singleLine = true,
+                            interactionSource = source,
+                            cursorBrush = SolidColor(c.ink),
+                            decorationBox = { field ->
+                                InDirection(layout) {
+                                    Box(
+                                        Modifier.padding(start = BtSpace.space3 + ComboboxSpec.TextInset, end = BtSpace.space3),
+                                        contentAlignment = Alignment.CenterStart,
+                                    ) {
+                                        if (shownText.isEmpty() && placeholder != null) {
+                                            BtText(placeholder, style = textStyle, color = c.inkFaint, maxLines = 1)
+                                        }
+                                        InDirection(direction, field)
+                                    }
+                                }
+                            },
+                        )
+                    }
                 }
                 ComboCaret()
             }
@@ -390,14 +401,15 @@ public fun Combobox(
                                             Modifier.btProbe("bt-combo-hint"),
                                             style = Bt.type.code.merge(
                                                 TextStyle(fontSize = ComboboxSpec.HintFontSize, lineHeight = ComboboxSpec.HintLineHeight, fontWeight = ComboboxSpec.HintWeight),
-                                            ),
+                                            ).forValue(),
                                             color = c.inkFaint,
                                             maxLines = 1,
                                         )
                                     }
                                 },
                             ) {
-                                BtText(o.label, Modifier.weight(1f), maxLines = 1)
+                                // set as the field will show it
+                                BtText(o.label, Modifier.weight(1f), style = LocalBtTextStyle.current!!.forValue(), maxLines = 1)
                             }
                         }
                     }

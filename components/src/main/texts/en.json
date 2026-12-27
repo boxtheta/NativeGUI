@@ -1,0 +1,305 @@
+{
+  "controls": {
+    "button": {
+      "busy": "Busy",
+      "@busy": "State of a button that is at work.",
+      "working": "Working",
+      "@working": "Name of the spinner in a busy button."
+    },
+    "codeBlock": {
+      "copyButton": "Copy",
+      "copiedButton": "Copied",
+      "@copiedButton": "What the Copy button says just after copying."
+    },
+    "combobox": {
+      "noMatch": "No match"
+    },
+    "contextMenu": {
+      "label": "Context menu"
+    },
+    "descriptionList": {
+      "copy": "Copy",
+      "@copy": "In the menu of a row, and as its action for a screen reader. Copies the value of the row."
+    },
+    "loader": {
+      "loading": "Loading"
+    },
+    "spinner": {
+      "loading": "Loading"
+    },
+    "matrixSpinner": {
+      "loading": "Loading"
+    },
+    "numberField": {
+      "decreaseButton": "Decrease",
+      "increaseButton": "Increase"
+    },
+    "searchField": {
+      "clearButton": "Clear",
+      "@clearButton": "Verb: empty the search field."
+    },
+    "splitPane": {
+      "label": "Resize panes"
+    },
+    "statusBar": {
+      "label": "Status"
+    },
+    "switch": {
+      "on": "ON",
+      "@on": "Shown beside a switch that is on; upper case.",
+      "off": "OFF",
+      "@off": "Shown beside a switch that is off; upper case."
+    },
+    "select": {
+      "list": "{label} options",
+      "@list": "Name of the open list of a choice field; {label} is the field's label. Options: noun."
+    },
+    "tag": {
+      "remove": "Remove {name}",
+      "@remove": "Verb; {name} is the tag's text.",
+      "removeTag": "Remove tag"
+    },
+    "toast": {
+      "dismissButton": "Dismiss"
+    },
+    "tree": {
+      "expanded": "Expanded",
+      "collapsed": "Collapsed",
+      "loading": "Loading",
+      "position": "Level {level}, {position} of {size}",
+      "@position": "Where a tree row is: its depth, and its place among its siblings. All numbers.",
+      "rename": "Rename {name}",
+      "@rename": "Name of the input that renames a row; {name} is the row's label."
+    }
+  },
+  "dock": {
+    "defaultLabel": "Dock",
+    "@defaultLabel": "Noun: the name of the area that holds the panels.",
+    "empty": "No panels open",
+    "close": "Close",
+    "float": "Float",
+    "@float": "Verb: move the panel into its own window.",
+    "dock": "Dock",
+    "@dock": "Verb: put a floating panel back into the layout.",
+    "moveLeft": "Move to Left",
+    "moveRight": "Move to Right",
+    "moveTop": "Move to Top",
+    "moveBottom": "Move to Bottom",
+    "moveNext": "Move to Next Group",
+    "movePrevious": "Move to Previous Group",
+    "menuLabel": "Panel menu",
+    "closePanel": "Close {title}",
+    "@closePanel": "{title} is the panel's title.",
+    "floatPanel": "Float {title}",
+    "@floatPanel": "Verb; {title} is the panel's title.",
+    "dockPanel": "Dock {title}",
+    "@dockPanel": "Verb; {title} is the panel's title.",
+    "tabGroup": "{title} group",
+    "@tabGroup": "Name of a group of tabbed panels; {title} is the shown panel's title."
+  },
+  "gauge": {
+    "noSignal": "No signal",
+    "noSignalCritical": "No signal, critical sensor",
+    "noSignalCriticalAcknowledged": "No signal, critical sensor, acknowledged",
+    "noReading": "No reading",
+    "status": {
+      "nominal": "Nominal",
+      "@nominal": "A system's state: within normal limits.",
+      "caution": "Caution",
+      "fault": "Fault",
+      "standby": "Standby",
+      "info": "Info",
+      "@info": "A state: for information."
+    }
+  },
+  "keyboard": {
+    "backspaceKey": "Backspace",
+    "@backspaceKey": "Printed on a key of the on-screen keyboard; also its spoken name.",
+    "clearKey": "Clear",
+    "@clearKey": "Key of the on-screen keyboard (verb): empties the input box.",
+    "enterKey": "Enter",
+    "@enterKey": "The Enter key of the on-screen keyboard.",
+    "shiftKey": "Shift",
+    "@shiftKey": "The Shift key of the on-screen keyboard.",
+    "showKey": "Show",
+    "@showKey": "Key (verb): shows the password.",
+    "hideKey": "Hide",
+    "@hideKey": "Key (verb): masks the password.",
+    "showPasswordName": "Show password",
+    "hidePasswordName": "Hide password",
+    "caretLeftName": "Caret left",
+    "@caretLeftName": "Spoken name of the ← key, which moves the text cursor.",
+    "caretRightName": "Caret right",
+    "@caretRightName": "Spoken name of the → key, which moves the text cursor.",
+    "spaceName": "Space",
+    "@spaceName": "Spoken name of the space bar.",
+    "numbersName": "Numbers and symbols",
+    "@numbersName": "Spoken name of the 123 key.",
+    "lettersName": "Letters",
+    "@lettersName": "Spoken name of the ABC key.",
+    "exponentName": "Exponent e",
+    "@exponentName": "Spoken name of the e key of the number pad (scientific notation).",
+    "minusName": "Minus",
+    "plusName": "Plus",
+    "decimalPointName": "Decimal point",
+    "shiftOnState": "On",
+    "@shiftOnState": "State of the Shift key: on for the next character.",
+    "shiftLockedState": "Caps lock",
+    "@shiftLockedState": "State of the Shift key: locked.",
+    "numericPrompt": "Enter a number (for example, 1.2e-3):",
+    "textPrompt": "Enter text:",
+    "cancelButton": "Cancel",
+    "useValueButton": "Use value",
+    "useTextButton": "Use text",
+    "error": {
+      "noValue": "Enter a value.",
+      "notANumber": "Not a number.",
+      "atLeast": "At least {min}.",
+      "@atLeast": "{min} is a number, with its unit if it has one.",
+      "atMost": "At most {max}.",
+      "@atMost": "{max} is a number, with its unit if it has one.",
+      "wholeNumbersOnly": "Whole numbers only.",
+      "atMostDecimals": {
+        "one": "At most {n} decimal places.",
+        "other": "At most {n} decimal places."
+      },
+      "steps": "Use steps of {step} from {base}.",
+      "@steps": "{step} and {base} are numbers."
+    },
+    "hint": {
+      "@fromTo": "The range under a number input. {min} is a number; {max} a number with its unit if it has one.",
+      "fromTo": "From {min} to {max}",
+      "@atLeast": "{min} is a number, with its unit if it has one.",
+      "atLeast": "At least {min}",
+      "@atMost": "{max} is a number, with its unit if it has one.",
+      "atMost": "At most {max}",
+      "@step": "Under a number input, after the range: the step size.",
+      "step": "step {step}",
+      "@wholeNumbers": "Under a number input, after the range.",
+      "wholeNumbers": "whole numbers",
+      "@decimals": "Under a number input, after the range: how many decimal places.",
+      "decimals": {
+        "one": "{n} decimals",
+        "other": "{n} decimals"
+      }
+    }
+  },
+  "keys": {
+    "@ctrl": "Short name of the Control key, as printed on keys; shown in menu shortcuts such as Ctrl+Alt+S.",
+    "ctrl": "Ctrl",
+    "@alt": "Short name of the Alt key, as printed on keys; shown in menu shortcuts such as Ctrl+Alt+S.",
+    "alt": "Alt",
+    "@shift": "Short name of the Shift key, as printed on keys; shown in menu shortcuts such as Ctrl+Alt+S.",
+    "shift": "Shift",
+    "@meta": "Short name of the Meta (Windows or Super) key, as printed on keys; shown in menu shortcuts such as Ctrl+Alt+S.",
+    "meta": "Meta",
+    "@left": "Short name of the left arrow key, as printed on keys; shown in menu shortcuts such as Ctrl+Alt+S.",
+    "left": "Left",
+    "@right": "Short name of the right arrow key, as printed on keys; shown in menu shortcuts such as Ctrl+Alt+S.",
+    "right": "Right",
+    "@up": "Short name of the up arrow key, as printed on keys; shown in menu shortcuts such as Ctrl+Alt+S.",
+    "up": "Up",
+    "@down": "Short name of the down arrow key, as printed on keys; shown in menu shortcuts such as Ctrl+Alt+S.",
+    "down": "Down",
+    "@enter": "Short name of the Enter key, as printed on keys; shown in menu shortcuts such as Ctrl+Alt+S.",
+    "enter": "Enter",
+    "@esc": "Short name of the Escape key, as printed on keys; shown in menu shortcuts such as Ctrl+Alt+S.",
+    "esc": "Esc",
+    "@tab": "Short name of the Tab key, as printed on keys; shown in menu shortcuts such as Ctrl+Alt+S.",
+    "tab": "Tab",
+    "@space": "Short name of the space bar, as printed on keys; shown in menu shortcuts such as Ctrl+Alt+S.",
+    "space": "Space",
+    "@del": "Short name of the Delete (forward) key, as printed on keys; shown in menu shortcuts such as Ctrl+Alt+S.",
+    "del": "Del",
+    "@backspace": "Short name of the Backspace key, as printed on keys; shown in menu shortcuts such as Ctrl+Alt+S.",
+    "backspace": "Backspace",
+    "@home": "Short name of the Home key, as printed on keys; shown in menu shortcuts such as Ctrl+Alt+S.",
+    "home": "Home",
+    "@end": "Short name of the End key, as printed on keys; shown in menu shortcuts such as Ctrl+Alt+S.",
+    "end": "End",
+    "@pageUp": "Short name of the Page Up key, as printed on keys; shown in menu shortcuts such as Ctrl+Alt+S.",
+    "pageUp": "PgUp",
+    "@pageDown": "Short name of the Page Down key, as printed on keys; shown in menu shortcuts such as Ctrl+Alt+S.",
+    "pageDown": "PgDn",
+    "@ins": "Short name of the Insert key, as printed on keys; shown in menu shortcuts such as Ctrl+Alt+S.",
+    "ins": "Ins"
+  },
+  "navigation": {
+    "currentPage": "Current page",
+    "breadcrumbs": {
+      "label": "Breadcrumb",
+      "@label": "Name of the navigation that shows where a page sits."
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previousButton": "← Previous",
+      "nextButton": "Next →",
+      "page": "Page {number}"
+    },
+    "sidebar": {
+      "label": "Sections"
+    },
+    "stepper": {
+      "label": "Progress",
+      "done": "{step} (done)",
+      "@done": "{step} is the label of a finished step.",
+      "currentStep": "Current step"
+    },
+    "shell": {
+      "menuButton": "Menu",
+      "drawerTitle": "Navigation"
+    },
+    "menuBar": {
+      "collapsedTitle": "Menu",
+      "@collapsedTitle": "The one title of a menu bar too narrow for its menus."
+    },
+    "toolbar": {
+      "moreButton": "More",
+      "@moreButton": "Button that opens the controls that do not fit."
+    }
+  },
+  "table": {
+    "sortedAscending": "Sorted ascending",
+    "sortedDescending": "Sorted descending",
+    "notSorted": "Not sorted",
+    "@toneSignal": "The state of a highlighted row, told to a screen reader.",
+    "toneSignal": "Signal",
+    "toneOk": "OK",
+    "@toneOk": "The state of a row.",
+    "toneWarning": "Warning",
+    "@toneWarning": "The state of a row.",
+    "toneFault": "Fault",
+    "@toneFault": "The state of a row.",
+    "inkMuted": "Muted",
+    "@inkMuted": "A row drawn greyed (not sound).",
+    "inkFaint": "Faint",
+    "@inkFaint": "A row drawn very pale.",
+    "struckThrough": "Struck through",
+    "columnWidth": "Width {width}",
+    "@columnWidth": "{width} is the column's width, a number.",
+    "sortAndWidth": "{sort}, width {width}",
+    "@sortAndWidth": "{sort} is sortedAscending, sortedDescending or notSorted; {width} a number.",
+    "widenColumn": "Widen column",
+    "narrowColumn": "Narrow column",
+    "@narrowColumn": "Action (verb): make the column narrower.",
+    "fitColumn": "Fit column to content",
+    "multipleSelection": {
+      "one": "Multiple selection, {count} selected",
+      "other": "Multiple selection, {count} selected"
+    },
+    "@multipleSelection": "State of a table in which several rows can be selected. {count} is the number of selected rows."
+  },
+  "window": {
+    "minimize": "Minimise",
+    "maximize": "Maximise",
+    "restore": "Restore",
+    "@restore": "Verb: give a maximised window its former size.",
+    "close": "Close",
+    "@close": "Verb: close the window.",
+    "menu": "Window menu",
+    "dialogClose": "Close",
+    "@dialogClose": "The × button of a dialog (verb).",
+    "drawerClose": "Close",
+    "@drawerClose": "The × button of a drawer, a panel at the edge of the window (verb)."
+  }
+}

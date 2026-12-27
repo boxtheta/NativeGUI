@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import org.boxtheta.ui.components.primitives.PositionedOverlay
 import org.boxtheta.ui.components.primitives.CaretDirection
 import androidx.compose.ui.semantics.contentDescription
@@ -91,8 +93,9 @@ public sealed interface MenuItem {
      * A row that opens the list [items] beside it (library extension; [MenuBar]'s submenu behaviour and look):
      * a right chevron instead of a shortcut; → or Enter or Space opens it on its first enabled item, the pointer
      * opens it on entering the row (no delay, as in the menu bar); ← or Esc closes that level only and puts focus
-     * back on the row. An action chosen in it runs as one of the menu's own: its `onSelect`, then the menu's
-     * `onSelect` with its id, and the whole menu closes. [enabled] false dims it and the keyboard skips it.
+     * back on the row. In a right-to-left layout it opens to the left, and the chevron and the two arrow keys turn
+     * round. An action chosen in it runs as one of the menu's own: its `onSelect`, then the menu's `onSelect` with its
+     * id, and the whole menu closes. [enabled] false dims it and the keyboard skips it.
      */
     @Immutable
     public data class Submenu(
@@ -311,8 +314,11 @@ internal class MenuSubmenus(private val root: List<MenuItem>) {
 
     fun closeAll() = path.clear()
 
-    /** Keys while a submenu is open; [choose] runs an action. Every key is taken but Tab. */
-    fun onKey(e: KeyEvent, choose: (MenuItem.Action) -> Unit): Boolean {
+    /**
+     * Keys while a submenu is open; [choose] runs an action. Every key is taken but Tab. A submenu opens to the right,
+     * and to the left in a right-to-left layout ([rtl]): the arrows follow.
+     */
+    fun onKey(e: KeyEvent, rtl: Boolean, choose: (MenuItem.Action) -> Unit): Boolean {
         val level = path.lastIndex
         val rows = entriesAt(level) ?: run { closeAll(); return true }
         val active = path[level]
@@ -321,8 +327,8 @@ internal class MenuSubmenus(private val root: List<MenuItem>) {
             Key.DirectionUp -> path[level] = step(rows, active, -1)
             Key.MoveHome -> path[level] = step(rows, -1, 1)
             Key.MoveEnd -> path[level] = step(rows, -1, -1)
-            Key.DirectionRight -> if (rows.getOrNull(active) is MenuItem.Submenu) open(level, active, first = true)
-            Key.DirectionLeft, Key.Escape -> back()
+            submenuKey(rtl) -> if (rows.getOrNull(active) is MenuItem.Submenu) open(level, active, first = true)
+            submenuKey(!rtl), Key.Escape -> back()
             Key.Enter, Key.NumPadEnter, Key.Spacebar -> when (val row = rows.getOrNull(active)) {
                 is MenuItem.Action -> if (row.enabled) choose(row)
                 is MenuItem.Submenu -> open(level, active, first = true)
@@ -373,14 +379,15 @@ internal fun MenuList(
     val entries = items.entries
     val keyboardFocus = btFocusVisibility.keyboardModality
     val subs = remember(items) { MenuSubmenus(items) }
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     MenuListFrame(
         modifier
             .onPreviewKeyEvent { e ->
                 if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                 when {
                     e.key == Key.Tab -> { onTab(e.isShiftPressed); true }
-                    subs.path.isNotEmpty() -> subs.onKey(e, onActivate)
-                    e.key == Key.DirectionRight && entries.getOrNull(focusedIndex.intValue) is MenuItem.Submenu -> {
+                    subs.path.isNotEmpty() -> subs.onKey(e, rtl, onActivate)
+                    e.key == submenuKey(rtl) && entries.getOrNull(focusedIndex.intValue) is MenuItem.Submenu -> {
                         subs.open(0, focusedIndex.intValue, first = true)
                         true
                     }
@@ -455,6 +462,9 @@ internal fun MenuList(
         }
     }
 }
+
+/** The arrow key that opens a submenu: → where they open to the right, ← in a right-to-left layout ([rtl]). */
+private fun submenuKey(rtl: Boolean): Key = if (rtl) Key.DirectionLeft else Key.DirectionRight
 
 /** The chevron of a submenu row: [MenuBar]'s right caret in `ink-muted`. */
 @Composable

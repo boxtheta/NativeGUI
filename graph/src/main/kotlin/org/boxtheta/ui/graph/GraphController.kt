@@ -200,8 +200,7 @@ internal class GraphController(
 
     fun nodeName(id: String): String = graph.node(id)?.title ?: id
     fun portName(key: PortKey): String = "${nodeName(key.ref.nodeId)}.${graph.port(key.ref, key.direction)?.label ?: key.ref.portId}"
-    private fun frameName(id: String): String = graph.frame(id)?.title?.ifEmpty { null } ?: "Frame"
-    private fun count(n: Int, one: String, many: String = one + "s") = "$n ${if (n == 1) one else many}"
+    private fun frameName(id: String): String = graph.frame(id)?.title?.ifEmpty { null } ?: Texts.graph.frame.fallbackName
 
     // ------------------------------------------------------------------ ports
 
@@ -241,7 +240,7 @@ internal class GraphController(
     private fun connect(a: PortKey, b: PortKey) {
         val (out, inp) = if (a.direction == PortDirection.Output) a to b else b to a
         val e = connectEdit(a, b) ?: return
-        emit(e, "Connected ${portName(out)} to ${portName(inp)}")
+        emit(e, Texts.graph.announce.connected(from = portName(out), to = portName(inp)))
     }
 
     // ------------------------------------------------------------------ cursor
@@ -283,7 +282,7 @@ internal class GraphController(
         entered = false
         if (select) selection.set(frames = setOf(id))
         viewport.reveal(geometry.frameHeader(f))
-        announcement = "Frame ${frameName(id)}"
+        announcement = Texts.graph.announce.frame(name = frameName(id))
     }
 
     /** A place the arrow keys stop at: a node or a frame (by its title strip). */
@@ -341,11 +340,17 @@ internal class GraphController(
         val n = selection.nodes.count { graph.node(it) != null }
         val w = selection.connections.count { graph.connection(it) != null }
         val f = selection.frames.count { graph.frame(it) != null }
-        emit(e, "Deleted " + listOfNotNull(
-            if (n > 0) count(n, "node") else null,
-            if (w > 0) count(w, "connection") else null,
-            if (f > 0) count(f, "frame") else null,
-        ).joinToString(" and "))
+        val items = listOfNotNull(
+            if (n > 0) Texts.graph.counts.nodes(n) else null,
+            if (w > 0) Texts.graph.counts.connections(w) else null,
+            if (f > 0) Texts.graph.counts.frames(f) else null,
+        )
+        val said = when (items.size) {
+            3 -> Texts.graph.announce.deletedThree(first = items[0], second = items[1], third = items[2])
+            2 -> Texts.graph.announce.deletedTwo(first = items[0], second = items[1])
+            else -> Texts.graph.announce.deleted(items = items.joinToString())
+        }
+        emit(e, said)
     }
 
     fun selectAll() {
@@ -354,7 +359,7 @@ internal class GraphController(
             graph.connections.mapTo(LinkedHashSet()) { it.id },
             graph.frames.mapTo(LinkedHashSet()) { it.id },
         )
-        announcement = "Selected ${graph.nodes.size} nodes"
+        announcement = Texts.graph.announce.selectedNodes(graph.nodes.size)
     }
 
     /** Removes every connection of the selected nodes and the selected connections. */
@@ -364,10 +369,10 @@ internal class GraphController(
         for (id in selection.nodes) graph.connectionsOf(id).forEach { ids += it.id }
         selection.connections.filterTo(ids) { graph.connection(it) != null }
         if (ids.isEmpty()) {
-            announcement = "Nothing to disconnect"
+            announcement = Texts.graph.announce.nothingToDisconnect
             return
         }
-        emit(GraphEdit.RemoveConnections(ids), "Removed ${count(ids.size, "connection")}")
+        emit(GraphEdit.RemoveConnections(ids), Texts.graph.announce.removedConnections(ids.size))
     }
 
     /** Nodes [nodes] plus every node inside frames [frames]: what moves together. */
@@ -399,9 +404,11 @@ internal class GraphController(
     }
 
     private fun moveAnnouncement(ids: Set<String>, frames: Set<String>): String = when {
-        frames.size == 1 -> "Moved ${frameName(frames.first())}" + if (ids.isEmpty()) "" else " with ${count(ids.size, "node")}"
-        frames.isEmpty() && ids.size == 1 -> "Moved ${nodeName(ids.first())}"
-        else -> "Moved ${count(ids.size, "node")}" + if (frames.isEmpty()) "" else " and ${count(frames.size, "frame")}"
+        frames.size == 1 && ids.isEmpty() -> Texts.graph.announce.moved(name = frameName(frames.first()))
+        frames.size == 1 -> Texts.graph.announce.movedWith(name = frameName(frames.first()), nodes = Texts.graph.counts.nodes(ids.size))
+        frames.isEmpty() && ids.size == 1 -> Texts.graph.announce.moved(name = nodeName(ids.first()))
+        frames.isEmpty() -> Texts.graph.announce.moved(name = Texts.graph.counts.nodes(ids.size))
+        else -> Texts.graph.announce.movedBoth(nodes = Texts.graph.counts.nodes(ids.size), frames = Texts.graph.counts.frames(frames.size))
     }
 
     /** [v] on the grid of [size], to the nearest line. */
@@ -432,7 +439,7 @@ internal class GraphController(
     private fun zoomKey(factor: Float?) {
         val anchor = focusNode?.let { graph.node(it) }?.let { viewport.worldToView(geometry.nodeBounds(it).center) } ?: viewport.viewSize.center
         if (factor == null) viewport.zoomTo(1f, anchor) else viewport.zoomBy(factor, anchor)
-        announcement = "Zoom ${zoomPercent()}"
+        announcement = Texts.graph.announce.zoom(percent = zoomPercent())
     }
 
     fun zoomIn() = zoomKey(GraphEditorSpec.ZOOM_KEY_FACTOR)
@@ -449,17 +456,18 @@ internal class GraphController(
         }
         val r = picked ?: geo.bounds() ?: return
         viewport.fit(r)
-        announcement = (if (picked != null) "Fit the selection, zoom " else "Fit the graph, zoom ") + zoomPercent()
+        val zoom = zoomPercent()
+        announcement = if (picked != null) Texts.graph.announce.fitSelection(percent = zoom) else Texts.graph.announce.fitGraph(percent = zoom)
     }
 
     fun undo() {
         val done = onUndo?.invoke() ?: return
-        announcement = if (done) "Undone" else "Nothing to undo"
+        announcement = if (done) Texts.graph.announce.undone else Texts.graph.announce.nothingToUndo
     }
 
     fun redo() {
         val done = onRedo?.invoke() ?: return
-        announcement = if (done) "Redone" else "Nothing to redo"
+        announcement = if (done) Texts.graph.announce.redone else Texts.graph.announce.nothingToRedo
     }
 
     fun enterNode(id: String) {
@@ -470,30 +478,41 @@ internal class GraphController(
         entered = true
         item = 0
         connect = null
-        announcement = if (items(n).isEmpty()) "${n.title}: no ports or fields" else "In ${n.title}: ${describeItem(n, 0)}"
+        announcement = if (items(n).isEmpty()) Texts.graph.announce.nodeEmpty(title = n.title) else describeEntry(n)
     }
 
     fun leaveNode() {
         entered = false
         connect = null
-        focusNode?.let { announcement = "Left ${nodeName(it)}" }
+        focusNode?.let { announcement = Texts.graph.announce.leftNode(name = nodeName(it)) }
     }
 
     private fun describeItem(n: GraphNode, i: Int): String = when (val it = items(n).getOrNull(i)) {
         is NodeItem.Port -> {
-            val p = graph.port(it.key.ref, it.key.direction)
-            val side = if (it.key.direction == PortDirection.Input) "input" else "output"
-            "$side ${p?.label ?: it.key.ref.portId}"
+            val port = itemName(it.key)
+            if (it.key.direction == PortDirection.Input) Texts.graph.announce.input(port = port) else Texts.graph.announce.output(port = port)
         }
-        NodeItem.Fields -> "fields"
+        NodeItem.Fields -> Texts.graph.announce.fields
         null -> ""
     }
+
+    /** What is said on going into a node: the node and its first item. */
+    private fun describeEntry(n: GraphNode): String = when (val it = items(n).first()) {
+        is NodeItem.Port -> {
+            val port = itemName(it.key)
+            if (it.key.direction == PortDirection.Input) Texts.graph.announce.enteredInput(title = n.title, port = port)
+            else Texts.graph.announce.enteredOutput(title = n.title, port = port)
+        }
+        NodeItem.Fields -> Texts.graph.announce.enteredFields(title = n.title)
+    }
+
+    private fun itemName(key: PortKey): String = graph.port(key.ref, key.direction)?.label ?: key.ref.portId
 
     /** Moves real focus into the entered node's fields (the first focusable one). */
     fun enterFields() {
         val fm = focusManager ?: return
         runCatching { canvasRequester.requestFocus() }
-        if (!fm.moveFocus(FocusDirection.Enter)) announcement = "No fields"
+        if (!fm.moveFocus(FocusDirection.Enter)) announcement = Texts.graph.announce.noFields
     }
 
     /** Back from a field to the canvas, the cursor on the node's fields stop. */
@@ -538,11 +557,11 @@ internal class GraphController(
         val origin = geo.portCenter(from) ?: return
         val list = candidatesFor(from).sortedBy { k -> geo.portCenter(k)?.let { (it - origin).getDistance() } ?: Float.MAX_VALUE }
         if (list.isEmpty()) {
-            announcement = "No compatible ports for ${portName(from)}"
+            announcement = Texts.graph.announce.noCompatiblePorts(port = portName(from))
             return
         }
         connect = KeyConnect(from, list, 0)
-        announcement = "Connecting ${portName(from)}: ${portName(list[0])}, 1 of ${list.size}"
+        announcement = Texts.graph.announce.connecting(from = portName(from), to = portName(list[0]), count = list.size)
         reveal(list[0].ref.nodeId)
     }
 
@@ -555,7 +574,7 @@ internal class GraphController(
         val boxes = selection.nodes.mapNotNull { graph.node(it)?.let(geo::nodeBounds) } + selection.frames.mapNotNull { graph.frame(it)?.let(geo::frameBounds) }
         val r = boxes.reduceOrNull { a, b -> a.union(b) }
         if (r == null) {
-            announcement = "Select nodes to frame"
+            announcement = Texts.graph.announce.selectToFrame
             return
         }
         val pad = GraphEditorSpec.FramePadding.value
@@ -572,7 +591,7 @@ internal class GraphController(
         val id = graph.newFrameId()
         val frame = GraphFrame(id, GraphEditorDefaults.FRAME_TITLE, GraphPoint(left, top), right - left, bottom - top)
         // New frames go under the existing ones: a frame drawn around others must not cover them.
-        emit(GraphEdit.AddFrame(frame, 0), "Framed ${count(selection.nodes.size, "node")}; Enter renames the frame")
+        emit(GraphEdit.AddFrame(frame, 0), Texts.graph.announce.framed(selection.nodes.size))
         selection.set(frames = setOf(id))
         focusFrame = id
         focusNode = null
@@ -591,7 +610,7 @@ internal class GraphController(
         if (editingFrame != id) return
         editingFrame = null
         val f = graph.frame(id)
-        if (title != null && f != null && title != f.title) emit(GraphEdit.SetFrameTitle(id, title), "Renamed the frame $title")
+        if (title != null && f != null && title != f.title) emit(GraphEdit.SetFrameTitle(id, title), Texts.graph.announce.renamedFrame(title = title))
         leaveFields()
     }
 
@@ -614,28 +633,28 @@ internal class GraphController(
     fun copy(): Boolean {
         val piece = selectionPiece()
         if (piece == null) {
-            announcement = "Nothing selected to copy"
+            announcement = Texts.graph.announce.nothingToCopy
             return false
         }
         // Values nested deeper than the format allows cannot be written (Graph.toJson): nothing is copied then.
         val text = try {
             piece.toJson(pretty = true)
         } catch (e: IllegalArgumentException) {
-            announcement = "Cannot copy: values nested too deeply"
+            announcement = Texts.graph.announce.tooDeepToCopy
             return false
         }
         val cb = clipboard
         scope?.launch { runCatching { cb?.setClipEntry(ClipEntry(StringSelection(text))) } }
-        announcement = "Copied " + describePiece(piece)
+        announcement = said(Done.Copied, piece)
         return true
     }
 
     fun cut() {
         if (!editable) return
-        if (copy()) {
-            val what = announcement.removePrefix("Copied ")
+        val piece = selectionPiece()
+        if (copy() && piece != null) {
             deleteSelection()
-            announcement = "Cut $what"
+            announcement = said(Done.Cut, piece)
         }
     }
 
@@ -652,32 +671,50 @@ internal class GraphController(
             // Anything that is not a graph document (text from elsewhere, a broken document) is ignored.
             val piece = text?.let { Graph.fromJson(it, schema).graphOrNull() }
             if (piece == null || (piece.nodes.isEmpty() && piece.frames.isEmpty())) {
-                announcement = "Nothing to paste"
+                announcement = Texts.graph.announce.nothingToPaste
                 return@launch
             }
-            insert(piece, at, "Pasted")
+            insert(piece, at, Done.Pasted)
         }
     }
 
     fun duplicate() {
         if (!editable) return
         val piece = selectionPiece() ?: run {
-            announcement = "Nothing selected to duplicate"
+            announcement = Texts.graph.announce.nothingToDuplicate
             return
         }
-        insert(piece, null, "Duplicated")
+        insert(piece, null, Done.Duplicated)
     }
 
-    private fun describePiece(piece: Graph): String = listOfNotNull(
-        if (piece.nodes.isNotEmpty()) count(piece.nodes.size, "node") else null,
-        if (piece.frames.isNotEmpty()) count(piece.frames.size, "frame") else null,
-    ).joinToString(" and ")
+    /** What happened to a piece of the graph, for its announcement. */
+    private enum class Done { Copied, Cut, Pasted, Duplicated }
+
+    private fun said(done: Done, piece: Graph): String {
+        val nodes = if (piece.nodes.isNotEmpty()) Texts.graph.counts.nodes(piece.nodes.size) else null
+        val frames = if (piece.frames.isNotEmpty()) Texts.graph.counts.frames(piece.frames.size) else null
+        if (nodes != null && frames != null) {
+            return when (done) {
+                Done.Copied -> Texts.graph.announce.copiedTwo(nodes = nodes, frames = frames)
+                Done.Cut -> Texts.graph.announce.cutTwo(nodes = nodes, frames = frames)
+                Done.Pasted -> Texts.graph.announce.pastedTwo(nodes = nodes, frames = frames)
+                Done.Duplicated -> Texts.graph.announce.duplicatedTwo(nodes = nodes, frames = frames)
+            }
+        }
+        val items = nodes ?: frames.orEmpty()
+        return when (done) {
+            Done.Copied -> Texts.graph.announce.copied(items = items)
+            Done.Cut -> Texts.graph.announce.cut(items = items)
+            Done.Pasted -> Texts.graph.announce.pasted(items = items)
+            Done.Duplicated -> Texts.graph.announce.duplicated(items = items)
+        }
+    }
 
     /**
      * Adds [piece] to the graph with fresh ids, its top-left corner at [at] (world) or, when null, offset from
      * where it was; then selects it.
      */
-    private fun insert(piece: Graph, at: Offset?, verb: String) {
+    private fun insert(piece: Graph, at: Offset?, done: Done) {
         val usedNodes = graph.nodes.mapTo(HashSet()) { it.id }
         val usedWires = graph.connections.mapTo(HashSet()) { it.id }
         val usedFrames = graph.frames.mapTo(HashSet()) { it.id }
@@ -700,7 +737,7 @@ internal class GraphController(
         renamed.frames.forEachIndexed { i, f -> edits += GraphEdit.AddFrame(f.copy(position = GraphPoint(f.position.x + d.x, f.position.y + d.y)), i) }
         renamed.nodes.forEach { n -> edits += GraphEdit.AddNode(n.copy(position = GraphPoint(n.position.x + d.x, n.position.y + d.y))) }
         renamed.connections.forEach { edits += GraphEdit.AddConnection(it) }
-        emit(if (edits.size == 1) edits[0] else GraphEdit.Batch(edits), "$verb ${describePiece(piece)}")
+        emit(if (edits.size == 1) edits[0] else GraphEdit.Batch(edits), said(done, piece))
         selection.set(nodes = renamed.nodes.mapTo(LinkedHashSet()) { it.id }, frames = renamed.frames.mapTo(LinkedHashSet()) { it.id })
         focusNode = renamed.nodes.firstOrNull()?.id
         focusFrame = if (focusNode == null) renamed.frames.firstOrNull()?.id else null
@@ -720,12 +757,12 @@ internal class GraphController(
     fun openAddMenu(world: Offset, from: PortKey? = null) {
         if (!editable) return
         if (schema.nodeTypes.isEmpty()) {
-            announcement = "The schema has no node types to add"
+            announcement = Texts.graph.announce.noNodeTypes
             return
         }
         contextMenu = null
         addMenu = AddMenu(world, viewport.worldToView(world), from)
-        announcement = if (from == null) "Add node" else "Add a node for ${portName(from)}"
+        announcement = if (from == null) Texts.graph.announce.addNode else Texts.graph.announce.addNodeFor(port = portName(from))
     }
 
     /** Adds a node of [type] where [menu] was opened, connected to its wire if it came from one. */
@@ -748,7 +785,9 @@ internal class GraphController(
         val node = probe.copy(position = GraphPoint(p.x, p.y))
         val add = GraphEdit.AddNode(node)
         val wire = if (from != null && port != null) connectEdit(from, port, graph.apply(add)) else null
-        emit(if (wire == null) add else GraphEdit.Batch(listOf(add, wire)), "Added ${node.title}" + if (wire != null) ", connected to ${portName(from!!)}" else "")
+        val added = if (wire == null) Texts.graph.announce.added(title = node.title)
+        else Texts.graph.announce.addedConnected(title = node.title, port = portName(from!!))
+        emit(if (wire == null) add else GraphEdit.Batch(listOf(add, wire)), added)
         selection.set(nodes = setOf(id))
         focusNode = id
         focusFrame = null
@@ -834,19 +873,22 @@ internal class GraphController(
         else -> null
     }
 
+    private fun selectedOrNot(name: String, on: Boolean): String =
+        if (on) Texts.graph.announce.selected(name = name) else Texts.graph.announce.notSelected(name = name)
+
     private fun toggleFocused() {
         focusFrame?.let { id ->
             if (graph.frame(id) == null) return
             val on = id !in selection.frames
             selection.frames = if (on) selection.frames + id else selection.frames - id
-            announcement = "${frameName(id)} ${if (on) "selected" else "not selected"}"
+            announcement = selectedOrNot(frameName(id), on)
             return
         }
         val id = focusNode ?: return
         if (graph.node(id) == null) return
         val on = id !in selection.nodes
         selection.nodes = if (on) selection.nodes + id else selection.nodes - id
-        announcement = "${nodeName(id)} ${if (on) "selected" else "not selected"}"
+        announcement = selectedOrNot(nodeName(id), on)
     }
 
     /** Commands that work wherever the cursor is (shortcuts with the primary modifier, and a few letters). */
@@ -915,7 +957,7 @@ internal class GraphController(
             e.key == Key.Escape -> {
                 if (selection.isEmpty) return false
                 selection.clear()
-                announcement = "Selection cleared"
+                announcement = Texts.graph.announce.selectionCleared
             }
             e.key == Key.Equals || e.key == Key.Plus || e.key == Key.NumPadAdd -> zoomIn()
             e.key == Key.Minus || e.key == Key.NumPadSubtract -> zoomOut()
@@ -936,7 +978,8 @@ internal class GraphController(
         val w = max(min, newRight - f.position.x)
         val h = max(min, newBottom - f.position.y)
         if (w == f.width && h == f.height) return
-        emit(GraphEdit.SetFrameBounds(f.id, f.position, w, h), "${frameName(f.id)}: ${round(w).toInt()} by ${round(h).toInt()}")
+        val size = Texts.graph.announce.frameSize(name = frameName(f.id), width = round(w).toInt(), height = round(h).toInt())
+        emit(GraphEdit.SetFrameBounds(f.id, f.position, w, h), size)
     }
 
     private fun enteredKey(e: KeyEvent): Boolean {
@@ -977,9 +1020,9 @@ internal class GraphController(
                 if (!editable) return true
                 val wires = if (key.direction == PortDirection.Input) graph.connectionsInto(key.ref) else graph.connectionsFrom(key.ref)
                 if (wires.isEmpty()) {
-                    announcement = "${portName(key)} is not connected"
+                    announcement = Texts.graph.announce.portNotConnected(port = portName(key))
                 } else {
-                    emit(GraphEdit.RemoveConnections(wires.mapTo(LinkedHashSet()) { it.id }), "Disconnected ${portName(key)}")
+                    emit(GraphEdit.RemoveConnections(wires.mapTo(LinkedHashSet()) { it.id }), Texts.graph.announce.disconnected(port = portName(key)))
                 }
             }
             else -> return false
@@ -991,7 +1034,7 @@ internal class GraphController(
         fun go(i: Int) {
             val next = k.copy(index = (i + k.candidates.size) % k.candidates.size)
             connect = next
-            announcement = "${portName(next.target!!)}, ${next.index + 1} of ${next.candidates.size}"
+            announcement = Texts.graph.announce.candidate(port = portName(next.target!!), index = next.index + 1, count = next.candidates.size)
             reveal(next.target!!.ref.nodeId)
         }
         when (e.key) {
@@ -1004,7 +1047,7 @@ internal class GraphController(
             }
             Key.Escape -> {
                 connect = null
-                announcement = "Connection cancelled"
+                announcement = Texts.graph.announce.connectionCancelled
             }
             else -> return false
         }
@@ -1020,7 +1063,7 @@ internal class GraphController(
         if (d is GraphDrag.Marquee) selection.nodes = d.base
         drag = null
         gesture++
-        announcement = "Cancelled"
+        announcement = Texts.graph.announce.cancelled
     }
 
     fun hover(px: Offset?) {
@@ -1246,7 +1289,7 @@ internal class GraphController(
         if (existing == null) return GraphDrag.Wire(port, pointer, null, candidatesFor(port).toSet())
         val base = graph.apply(GraphEdit.RemoveConnections(setOf(existing.id)))
         val from = PortKey(existing.from, PortDirection.Output)
-        announcement = "Moving the connection from ${portName(from)}"
+        announcement = Texts.graph.announce.movingConnection(port = portName(from))
         return GraphDrag.Wire(from, pointer, null, candidatesFor(from, base).toSet(), existing, base)
     }
 
@@ -1314,12 +1357,13 @@ internal class GraphController(
                     regrab != null -> {
                         val back = PortKey(regrab.to, PortDirection.Input)
                         when {
-                            t == back -> announcement = "Connection kept"
+                            t == back -> announcement = Texts.graph.announce.connectionKept
                             t != null -> {
                                 val e = connectEdit(d.from, t, d.base!!, regrab.id) ?: return
-                                emit(GraphEdit.Batch(listOf(GraphEdit.RemoveConnections(setOf(regrab.id)), e)), "Moved the connection to ${portName(t)}")
+                                val moved = Texts.graph.announce.movedConnection(port = portName(t))
+                                emit(GraphEdit.Batch(listOf(GraphEdit.RemoveConnections(setOf(regrab.id)), e)), moved)
                             }
-                            onCanvas(world) -> emit(GraphEdit.RemoveConnections(setOf(regrab.id)), "Disconnected ${portName(back)}")
+                            onCanvas(world) -> emit(GraphEdit.RemoveConnections(setOf(regrab.id)), Texts.graph.announce.disconnected(port = portName(back)))
                         }
                     }
                     t != null -> connect(d.from, t)
@@ -1329,11 +1373,12 @@ internal class GraphController(
                     }
                 }
             }
-            is GraphDrag.Marquee -> announcement = "Selected ${selection.nodes.size} nodes"
+            is GraphDrag.Marquee -> announcement = Texts.graph.announce.selectedNodes(selection.nodes.size)
             is GraphDrag.Resize -> {
                 val r = d.rect
                 if (r != d.start && editable) {
-                    emit(GraphEdit.SetFrameBounds(d.frameId, GraphPoint(r.left, r.top), r.width, r.height), "Resized ${frameName(d.frameId)}")
+                    val resized = Texts.graph.announce.resized(name = frameName(d.frameId))
+                    emit(GraphEdit.SetFrameBounds(d.frameId, GraphPoint(r.left, r.top), r.width, r.height), resized)
                 }
             }
             else -> {}

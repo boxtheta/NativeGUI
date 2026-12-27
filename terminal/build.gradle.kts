@@ -1,7 +1,7 @@
 import org.boxtheta.build.BtVersions
 
 plugins {
-    id("boxtheta.module")
+    id("boxtheta.texts")
     id("boxtheta.publish")
 }
 

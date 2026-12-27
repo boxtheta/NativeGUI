@@ -26,6 +26,7 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -43,28 +44,36 @@ import org.boxtheta.ui.theme.BtSpace
 /** ContextMenu values without a token (bundle.js `ContextMenu`). */
 private object ContextMenuSpec {
     /** The accessible name when none is given. */
-    const val DEFAULT_LABEL = "Context menu"
+    val DEFAULT_LABEL: String get() = Texts.controls.contextMenu.label
 
     /** Frames the menu tries to focus its first item in (a popup's focus owner may attach a frame late). */
     const val FOCUS_ATTEMPTS = 4
 }
 
 /**
- * Places the menu's top-left corner at [position] (window px), moved back inside the window with [marginPx]
- * to spare: bundle.js `Math.max(4, Math.min(x, innerWidth - width - 4))`, and the same for y.
+ * Places the menu's top-left corner at [position] (window px), or in a right-to-left layout its top-right one, moved
+ * back inside the window with [marginPx] to spare: bundle.js `Math.max(4, Math.min(x, innerWidth - width - 4))`, and
+ * the same for y.
  */
 private class ContextMenuPositionProvider(private val position: IntOffset, private val marginPx: Int) : PopupPositionProvider {
     override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize, layoutDirection: LayoutDirection, popupContentSize: IntSize): IntOffset =
         IntOffset(
-            maxOf(marginPx, minOf(position.x, windowSize.width - popupContentSize.width - marginPx)),
+            maxOf(
+                marginPx,
+                minOf(
+                    if (layoutDirection == LayoutDirection.Rtl) position.x - popupContentSize.width else position.x,
+                    windowSize.width - popupContentSize.width - marginPx,
+                ),
+            ),
             maxOf(marginPx, minOf(position.y, windowSize.height - popupContentSize.height - marginPx)),
         )
 }
 
 /**
  * The [Menu] list opened at a point, placed by the app: at [position] (window coordinates; CSS px are dp)
- * while it is non-null, closed while it is null. This is how a row of a [TreeView] or [DataTable] opens it
- * from its own handler (convert their pixel positions with `LocalDensity`). [onClose] asks the owner to set
+ * while it is non-null, closed while it is null. The point is the menu's top-left corner; in a right-to-left layout
+ * its top-right one, and the menu opens to the left of the pointer. This is how a row of a [TreeView] or [DataTable]
+ * opens it from its own handler (convert their pixel positions with `LocalDensity`). [onClose] asks the owner to set
  * [position] to null: after Esc, Tab, a click outside, a window resize or a chosen item.
  *
  * [items] are the same as [Menu]'s; a chosen item runs its own `onSelect`, then [onSelect] with its id. The
@@ -87,8 +96,8 @@ public fun ContextMenu(
 
 /**
  * A region ([content]) that opens the [Menu] list [items] on a secondary-button click, at the pointer, and on
- * the context-menu key or Shift+F10 pressed while focus is inside it, under the region's bottom-left corner
- * (the web version uses the focused element's corner; Compose does not expose which element that is).
+ * the context-menu key or Shift+F10 pressed while focus is inside it, under the region's lower corner at the
+ * start (the web version uses the focused element's corner; Compose does not expose which element that is).
  * Otherwise as the [ContextMenu] placed by the app: it closes on Esc, Tab, a click outside, a window resize
  * or a chosen item, and [onClose] is told. [defaultPosition] opens it at that window point to start with.
  */
@@ -106,6 +115,7 @@ public fun ContextMenu(
     val density = LocalDensity.current
     val coordinates = remember { arrayOfNulls<LayoutCoordinates>(1) }
     val currentOnClose by rememberUpdatedState(onClose)
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     fun openAt(windowPx: Offset) {
         position = with(density) { DpOffset(windowPx.x.toDp(), windowPx.y.toDp()) }
@@ -132,7 +142,7 @@ public fun ContextMenu(
                 if (!opens) return@onKeyEvent false
                 val c = coordinates[0]
                 val bounds = if (c != null && c.isAttached) c.boundsInWindow() else null
-                openAt(if (bounds != null) Offset(bounds.left, bounds.bottom) else Offset.Zero)
+                openAt(if (bounds != null) Offset(if (rtl) bounds.right else bounds.left, bounds.bottom) else Offset.Zero)
                 true
             },
     ) {

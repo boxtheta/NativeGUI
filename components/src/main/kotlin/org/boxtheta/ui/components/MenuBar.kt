@@ -45,6 +45,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.semantics.Role
@@ -65,6 +66,7 @@ import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.window.FrameWindowScope
+import androidx.compose.ui.window.MenuBarScope
 import androidx.compose.ui.window.MenuScope
 import androidx.compose.ui.window.PopupPositionProvider
 import org.boxtheta.ui.components.primitives.AnchoredOverlay
@@ -75,6 +77,8 @@ import org.boxtheta.ui.components.primitives.Glyph
 import org.boxtheta.ui.components.primitives.ListBoxRow
 import org.boxtheta.ui.components.primitives.OverlayDismissReason
 import org.boxtheta.ui.components.primitives.PositionedOverlay
+import org.boxtheta.ui.components.primitives.btProbe
+import org.boxtheta.ui.components.primitives.forWords
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtPlatform
 import org.boxtheta.ui.theme.BtSpace
@@ -83,6 +87,7 @@ import org.boxtheta.ui.theme.btContentColor
 import org.boxtheta.ui.theme.btFocusRing
 import org.boxtheta.ui.theme.btModalRegistry
 import java.awt.event.KeyEvent as AwtKeyEvent
+import javax.swing.plaf.basic.BasicHTML
 import androidx.compose.ui.window.MenuBar as ComposeMenuBar
 
 /**
@@ -225,10 +230,10 @@ public data class MenuShortcut(
             }
         } else {
             buildList {
-                if (ctrlOn(mac)) add("Ctrl")
-                if (alt) add("Alt")
-                if (shift) add("Shift")
-                if (metaOn(mac)) add("Meta")
+                if (ctrlOn(mac)) add(Texts.keys.ctrl)
+                if (alt) add(Texts.keys.alt)
+                if (shift) add(Texts.keys.shift)
+                if (metaOn(mac)) add(Texts.keys.meta)
                 add(name)
             }.joinToString("+")
         }
@@ -247,10 +252,10 @@ public data class MenuShortcut(
         fun keyName(code: Int, mac: Boolean): String = when (code) {
             in AwtKeyEvent.VK_A..AwtKeyEvent.VK_Z, in AwtKeyEvent.VK_0..AwtKeyEvent.VK_9 -> code.toChar().toString()
             in AwtKeyEvent.VK_F1..AwtKeyEvent.VK_F12 -> "F${code - AwtKeyEvent.VK_F1 + 1}"
-            AwtKeyEvent.VK_LEFT -> if (mac) "←" else "Left"
-            AwtKeyEvent.VK_RIGHT -> if (mac) "→" else "Right"
-            AwtKeyEvent.VK_UP -> if (mac) "↑" else "Up"
-            AwtKeyEvent.VK_DOWN -> if (mac) "↓" else "Down"
+            AwtKeyEvent.VK_LEFT -> if (mac) "←" else Texts.keys.left
+            AwtKeyEvent.VK_RIGHT -> if (mac) "→" else Texts.keys.right
+            AwtKeyEvent.VK_UP -> if (mac) "↑" else Texts.keys.up
+            AwtKeyEvent.VK_DOWN -> if (mac) "↓" else Texts.keys.down
             AwtKeyEvent.VK_OPEN_BRACKET -> "["
             AwtKeyEvent.VK_CLOSE_BRACKET -> "]"
             AwtKeyEvent.VK_COMMA -> ","
@@ -263,17 +268,17 @@ public data class MenuShortcut(
             AwtKeyEvent.VK_SEMICOLON -> ";"
             AwtKeyEvent.VK_QUOTE -> "'"
             AwtKeyEvent.VK_BACK_QUOTE -> "`"
-            AwtKeyEvent.VK_ENTER -> if (mac) "↩" else "Enter"
-            AwtKeyEvent.VK_ESCAPE -> "Esc"
-            AwtKeyEvent.VK_TAB -> "Tab"
-            AwtKeyEvent.VK_SPACE -> "Space"
-            AwtKeyEvent.VK_DELETE -> if (mac) "⌦" else "Del"
-            AwtKeyEvent.VK_BACK_SPACE -> if (mac) "⌫" else "Backspace"
-            AwtKeyEvent.VK_HOME -> "Home"
-            AwtKeyEvent.VK_END -> "End"
-            AwtKeyEvent.VK_PAGE_UP -> "PgUp"
-            AwtKeyEvent.VK_PAGE_DOWN -> "PgDn"
-            AwtKeyEvent.VK_INSERT -> "Ins"
+            AwtKeyEvent.VK_ENTER -> if (mac) "↩" else Texts.keys.enter
+            AwtKeyEvent.VK_ESCAPE -> Texts.keys.esc
+            AwtKeyEvent.VK_TAB -> Texts.keys.tab
+            AwtKeyEvent.VK_SPACE -> Texts.keys.space
+            AwtKeyEvent.VK_DELETE -> if (mac) "⌦" else Texts.keys.del
+            AwtKeyEvent.VK_BACK_SPACE -> if (mac) "⌫" else Texts.keys.backspace
+            AwtKeyEvent.VK_HOME -> Texts.keys.home
+            AwtKeyEvent.VK_END -> Texts.keys.end
+            AwtKeyEvent.VK_PAGE_UP -> Texts.keys.pageUp
+            AwtKeyEvent.VK_PAGE_DOWN -> Texts.keys.pageDown
+            AwtKeyEvent.VK_INSERT -> Texts.keys.ins
             else -> AwtKeyEvent.getKeyText(code)
         }
     }
@@ -337,7 +342,8 @@ public class MenuBarState {
 
     private fun collapsedMenus(): List<MenuBarMenu> {
         val g = given
-        collapsedView?.let { (from, view) -> if (from === g) return view }
+        // The title is a word of the library, so the view is made again when the language changes.
+        collapsedView?.let { (from, view) -> if (from === g && view.single().label == MenuBarSpec.COLLAPSED_LABEL) return view }
         val view = listOf(MenuBarMenu(MenuBarSpec.COLLAPSED_LABEL, null, g.map { MenuBarItem.Submenu(it.label, it.items, it.mnemonic, it.enabled) }))
         collapsedView = g to view
         return view
@@ -345,6 +351,9 @@ public class MenuBarState {
 
     /** False while a modal layer is open over the window: the bar then ignores keys, as an owner window does. */
     internal var enabled: Boolean = true
+
+    /** True while the bar is drawn from the right to the left. */
+    internal var rtl: Boolean = false
 
     private var altAlone = false
     internal var pointerOnBar = false
@@ -388,7 +397,8 @@ public class MenuBarState {
      * or leaves keyboard mode; Alt+mnemonic opens a menu; in keyboard mode ←/→ move between menus and ↓, ↑, Enter
      * or Space open; in an open menu ↑/↓ (wrapping, skipping disabled items), Home/End, → (into a submenu, else the
      * next menu), ← (out of a submenu, else the previous menu), Enter or Space choose, a mnemonic letter chooses,
-     * Esc closes one level and then leaves the bar; Tab leaves. Outside keyboard mode, an item's shortcut fires it.
+     * Esc closes one level and then leaves the bar; Tab leaves. Outside keyboard mode, an item's shortcut fires it. In a
+     * right-to-left layout ← and → change places, as the menus do.
      */
     public fun onKeyEvent(event: KeyEvent): Boolean {
         if (menus.isEmpty()) return false
@@ -458,8 +468,15 @@ public class MenuBarState {
         }
     }
 
+    /** The key of [event] as in a left-to-right bar: ← and → change places in a right-to-left one, whose titles run to the left. */
+    private fun keyOf(event: KeyEvent): Key = when (event.key) {
+        Key.DirectionLeft -> if (rtl) Key.DirectionRight else Key.DirectionLeft
+        Key.DirectionRight -> if (rtl) Key.DirectionLeft else Key.DirectionRight
+        else -> event.key
+    }
+
     private fun onBarKey(event: KeyEvent): Boolean {
-        when (event.key) {
+        when (keyOf(event)) {
             Key.DirectionLeft -> highlightedMenu = stepMenu(highlightedMenu, -1)
             Key.DirectionRight -> highlightedMenu = stepMenu(highlightedMenu, 1)
             Key.DirectionDown, Key.Enter, Key.NumPadEnter, Key.Spacebar -> open(highlightedMenu, fromKeyboard = true)
@@ -488,7 +505,7 @@ public class MenuBarState {
             return true
         }
         val active = path[level]
-        when (event.key) {
+        when (keyOf(event)) {
             Key.DirectionDown -> path[level] = step(items, active, 1)
             Key.DirectionUp -> path[level] = step(items, active, -1)
             Key.MoveHome -> path[level] = step(items, -1, 1)
@@ -720,6 +737,7 @@ public fun MenuBar(
 ) {
     state.menus = menus
     state.enabled = btModalRegistry.openCount == 0
+    state.rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val windowFocused = LocalWindowInfo.current.isWindowFocused
     val focusedBefore = remember { booleanArrayOf(windowFocused) }
     LaunchedEffect(windowFocused) {
@@ -744,7 +762,7 @@ public fun MenuBar(
         }.map { it.measure(constraints.copy(minWidth = 0)) }
         val w = (placeables.maxOfOrNull { it.width } ?: 0).coerceIn(constraints.minWidth, constraints.maxWidth)
         val h = (placeables.maxOfOrNull { it.height } ?: 0).coerceIn(constraints.minHeight, constraints.maxHeight)
-        layout(w, h) { placeables.forEach { it.place(0, 0) } }
+        layout(w, h) { placeables.forEach { it.placeRelative(0, 0) } }
     }
 }
 
@@ -779,7 +797,7 @@ public fun MenuBarStrip(
 /** MenuBar words without a design-system source. */
 public object MenuBarSpec {
     /** The one title a collapsed [MenuBar] shows: the word SiteHeader's narrow form uses for its button. */
-    public const val COLLAPSED_LABEL: String = "Menu"
+    public val COLLAPSED_LABEL: String get() = Texts.navigation.menuBar.collapsedTitle
 }
 
 @Composable
@@ -940,21 +958,38 @@ internal fun MnemonicText(
         }
     }
     val c = color.takeOrElse { style.color.takeOrElse { btContentColor() } }
-    BasicText(text, modifier, style.merge(TextStyle(color = c)), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
+    BasicText(text, modifier.btProbe("bt-mnemonic"), style.merge(TextStyle(color = c)).forWords(label), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
 }
 
 /**
  * The [menus] in the macOS system menu bar (Compose's native `MenuBar`), for a window that draws no bar of its own:
  * actions, toggles (check items), radio items, separators and submenus, with their mnemonics, enabled states and
  * shortcuts ([MenuShortcut.primary] becomes ⌘; the system draws the glyphs). `danger` has
- * no native equivalent and is dropped.
+ * no native equivalent and is dropped. A label is only ever text, also one that begins with `<html>`.
+ *
+ * The menus are this window's (and those of the windows it owns): for windows without any, see [ApplicationMenuBar].
  */
 @Composable
 public fun FrameWindowScope.NativeMenuBar(menus: List<MenuBarMenu>) {
-    ComposeMenuBar {
-        menus.forEach { m ->
-            Menu(text = m.label, mnemonic = m.mnemonic, enabled = m.enabled) { NativeItems(m.items) }
-        }
+    ComposeMenuBar { NativeMenus(menus) }
+}
+
+/**
+ * [label] as Swing's menus are given it: as it is, or, where Swing would take it for a page of HTML, with a zero-width
+ * space before it, which nobody sees. A label can be a name the application did not choose (a file, a project), and
+ * Swing lays out one that begins with `<html>` as HTML and loads the images in it, over the network too, when the
+ * menu is built. (The items' `html.disable` property would have to be there before their text, and Compose makes them.)
+ */
+internal fun nativeMenuText(label: String): String = if (BasicHTML.isHTMLString(label)) "\u200B$label" else label
+
+/**
+ * [menus] as Swing's, for a window's menu bar ([NativeMenuBar]) and for the application's ([ApplicationMenuBar]).
+ * Every label goes through [nativeMenuText].
+ */
+@Composable
+internal fun MenuBarScope.NativeMenus(menus: List<MenuBarMenu>) {
+    menus.forEach { m ->
+        Menu(text = nativeMenuText(m.label), mnemonic = m.mnemonic, enabled = m.enabled) { NativeItems(m.items) }
     }
 }
 
@@ -962,16 +997,19 @@ public fun FrameWindowScope.NativeMenuBar(menus: List<MenuBarMenu>) {
 private fun MenuScope.NativeItems(items: List<MenuBarItem>) {
     items.forEach { item ->
         when (item) {
-            is MenuBarItem.Action -> Item(item.label, enabled = item.enabled, mnemonic = item.mnemonic, shortcut = item.shortcut?.toKeyShortcut(), onClick = item.onClick)
+            is MenuBarItem.Action -> Item(
+                nativeMenuText(item.label), enabled = item.enabled, mnemonic = item.mnemonic, shortcut = item.shortcut?.toKeyShortcut(),
+                onClick = item.onClick,
+            )
             is MenuBarItem.Toggle -> CheckboxItem(
-                item.label, item.checked, enabled = item.enabled, mnemonic = item.mnemonic, shortcut = item.shortcut?.toKeyShortcut(),
+                nativeMenuText(item.label), item.checked, enabled = item.enabled, mnemonic = item.mnemonic, shortcut = item.shortcut?.toKeyShortcut(),
                 onCheckedChange = item.onCheckedChange,
             )
             is MenuBarItem.Radio -> RadioButtonItem(
-                item.label, item.selected, enabled = item.enabled, mnemonic = item.mnemonic, shortcut = item.shortcut?.toKeyShortcut(),
+                nativeMenuText(item.label), item.selected, enabled = item.enabled, mnemonic = item.mnemonic, shortcut = item.shortcut?.toKeyShortcut(),
                 onClick = item.onClick,
             )
-            is MenuBarItem.Submenu -> Menu(item.label, enabled = item.enabled, mnemonic = item.mnemonic) { NativeItems(item.items) }
+            is MenuBarItem.Submenu -> Menu(nativeMenuText(item.label), enabled = item.enabled, mnemonic = item.mnemonic) { NativeItems(item.items) }
             MenuBarItem.Separator -> Separator()
         }
     }

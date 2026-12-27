@@ -6,14 +6,17 @@ import org.boxtheta.ui.components.Status
  * The connection state of a [Terminal] (`index.d.ts` TerminalStatus), with the word and StatusPill state the
  * header shows for it (bundle.js `TERM_STATE`).
  */
-public enum class TerminalStatus(public val word: String, public val pill: Status) {
+public enum class TerminalStatus(private val said: () -> String, public val pill: Status) {
     /** No connection was made yet (`idle`). Only the terminal reports it; transports never do. */
-    Idle("Not connected", Status.Standby),
-    Connecting("Connecting", Status.Info),
+    Idle({ Texts.terminal.status.notConnected }, Status.Standby),
+    Connecting({ Texts.terminal.status.connecting }, Status.Info),
     /** Connected (`open`): keystrokes are sent only in this state. */
-    Open("Connected", Status.Nominal),
-    Closed("Disconnected", Status.Standby),
-    Error("Error", Status.Fault),
+    Open({ Texts.terminal.status.connected }, Status.Nominal),
+    Closed({ Texts.terminal.status.disconnected }, Status.Standby),
+    Error({ Texts.terminal.status.error }, Status.Fault);
+
+    /** The word for this state, in the language of the program. */
+    public val word: String get() = said()
 }
 
 /**

@@ -29,6 +29,7 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.isTraversalGroup
@@ -38,6 +39,7 @@ import androidx.compose.ui.node.ParentDataModifierNode
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import org.boxtheta.ui.components.primitives.FieldBoxCarrier
 import org.boxtheta.ui.components.primitives.FieldBoxPresence
 import org.boxtheta.ui.components.primitives.fieldBoxTop
@@ -122,7 +124,7 @@ internal object ToolbarSpec {
     const val SPACER_WEIGHT = 1f
 
     /** The label of the [ToolbarOverflow.Menu] button, as the hex editor's compact toolbar names its menu. */
-    const val MORE_LABEL = "More"
+    val MORE_LABEL: String get() = Texts.navigation.toolbar.moreButton
 }
 
 /** A control's form in the More menu ([ToolbarScope.overflowMenuItem]). */
@@ -230,8 +232,9 @@ private object ToolbarScopeImpl : ToolbarScope {
  * [dense]) when they do not fit, and come back when there is room. Moved controls are not placed, so neither
  * drawn nor reached by the keyboard; the More button is a control like the others for the arrow keys.
  *
- * Every control keeps its own Tab stop (as in bundle.js). ←/→ move focus to the previous/next control, wrapping,
- * and Home/End to the first/last one; text fields and radio groups (SegmentedControl) keep their own arrow keys.
+ * Every control keeps its own Tab stop (as in bundle.js). ←/→ move focus to the previous/next control (the next is to
+ * the left in a right-to-left layout), wrapping, and Home/End to the first/last one; text fields and radio groups
+ * (SegmentedControl) keep their own arrow keys.
  */
 @Composable
 public fun Toolbar(
@@ -244,6 +247,7 @@ public fun Toolbar(
 ) {
     val c = Bt.colors
     val focusManager = LocalFocusManager.current
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val mover = remember { ToolbarFocusMover() }
     mover.focusManager = focusManager
     val padH = if (dense) BtSpace.space2 else BtSpace.space4
@@ -286,8 +290,8 @@ public fun Toolbar(
                     return@onKeyEvent false
                 }
                 when (e.key) {
-                    Key.DirectionRight -> { mover.next(); true }
-                    Key.DirectionLeft -> { mover.previous(); true }
+                    Key.DirectionRight -> { if (rtl) mover.previous() else mover.next(); true }
+                    Key.DirectionLeft -> { if (rtl) mover.next() else mover.previous(); true }
                     Key.MoveHome -> { mover.first(); true }
                     Key.MoveEnd -> { mover.last(); true }
                     else -> false
@@ -461,9 +465,9 @@ public fun Toolbar(
                 r.indices.forEach { i ->
                     val p = r.placeables[i]!!
                     when (kinds[i]) {
-                        ToolbarSeparatorId -> p.place(x + sepMarginPx, y + sepMarginPx)
-                        ToolbarSpacerId -> p.place(x, y + r.height / 2)
-                        else -> p.place(x, y + itemY(i, p, data[i]?.align, r.height, r.band))
+                        ToolbarSeparatorId -> p.placeRelative(x + sepMarginPx, y + sepMarginPx)
+                        ToolbarSpacerId -> p.placeRelative(x, y + r.height / 2)
+                        else -> p.placeRelative(x, y + itemY(i, p, data[i]?.align, r.height, r.band))
                     }
                     x += r.widths[i]!! + gapPx
                 }

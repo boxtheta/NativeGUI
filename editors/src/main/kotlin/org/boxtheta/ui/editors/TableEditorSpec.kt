@@ -11,7 +11,7 @@ import org.boxtheta.ui.theme.BtStroke
 /** Defaults of [TableEditor]'s parameters. */
 public object TableEditorDefaults {
     /** The accessible name of the grid when none is given. */
-    public const val LABEL: String = "Table editor"
+    public val LABEL: String get() = Texts.table.label
 
     /** Rows shown before the grid scrolls, when its height is left to it. */
     public const val MAX_VISIBLE_ROWS: Int = 12

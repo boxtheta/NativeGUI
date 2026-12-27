@@ -1,0 +1,168 @@
+{
+  "graph": {
+    "label": "Graph",
+    "@label": "The accessible name of the canvas.",
+    "newFrameTitle": "Comment",
+    "@newFrameTitle": "The title a new comment frame is given. It becomes part of the graph.",
+    "emptyTitle": "No nodes",
+    "emptyText": "This graph is empty. Nodes added to it appear here.",
+    "counts": {
+      "nodes": {
+        "one": "{n} node",
+        "other": "{n} nodes"
+      },
+      "connections": {
+        "one": "{n} connection",
+        "other": "{n} connections"
+      },
+      "frames": {
+        "one": "{n} frame",
+        "other": "{n} frames"
+      },
+      "selected": {
+        "one": "{n} selected",
+        "other": "{n} selected"
+      }
+    },
+    "frame": {
+      "untitled": "Untitled",
+      "@untitled": "Shown as the title of a frame that has none.",
+      "fallbackName": "Frame",
+      "@fallbackName": "Noun. What a frame without a title is called in announcements.",
+      "titleField": "Frame title",
+      "description": "Frame {title}",
+      "@description": "Read by a screen reader: the frame called {title}."
+    },
+    "node": {
+      "description": "{title} node",
+      "@description": "Read by a screen reader. {title} is the node's name, which is also the name of its type.",
+      "typedDescription": "{title}, {type} node",
+      "@typedDescription": "{title} is the node's name, {type} the name of its type.",
+      "inputPort": "Input {label}, {type}",
+      "@inputPort": "{label} is the port's name, {type} the name of its data type.",
+      "outputPort": "Output {label}, {type}"
+    },
+    "links": {
+      "notConnected": "not connected",
+      "connectedTo": "connected to {ports}",
+      "outputTo": "output {port} to {ports}",
+      "@outputTo": "The output {port} is connected to {ports}.",
+      "inputsConnected": {
+        "one": "{connected} of {n} input connected",
+        "other": "{connected} of {n} inputs connected"
+      },
+      "outputsNotConnected": {
+        "one": "output not connected",
+        "other": "outputs not connected"
+      }
+    },
+    "announce": {
+      "connected": "Connected {from} to {to}",
+      "frame": "Frame {name}",
+      "@frame": "The cursor is on the frame called {name}.",
+      "deleted": "Deleted {items}",
+      "@deleted": "{items} is a count of nodes, connections or frames.",
+      "deletedTwo": "Deleted {first} and {second}",
+      "@deletedTwo": "Both are counts, such as \"2 nodes\" and \"1 connection\".",
+      "deletedThree": "Deleted {first} and {second} and {third}",
+      "selectedNodes": {
+        "one": "Selected {n} nodes",
+        "other": "Selected {n} nodes"
+      },
+      "nothingToDisconnect": "Nothing to disconnect",
+      "removedConnections": {
+        "one": "Removed {n} connection",
+        "other": "Removed {n} connections"
+      },
+      "moved": "Moved {name}",
+      "movedWith": "Moved {name} with {nodes}",
+      "@movedWith": "{name} is a frame, {nodes} a count of nodes.",
+      "movedBoth": "Moved {nodes} and {frames}",
+      "zoom": "Zoom {percent}",
+      "fitSelection": "Fit the selection, zoom {percent}",
+      "fitGraph": "Fit the graph, zoom {percent}",
+      "undone": "Undone",
+      "redone": "Redone",
+      "nothingToUndo": "Nothing to undo",
+      "nothingToRedo": "Nothing to redo",
+      "nodeEmpty": "{title}: no ports or fields",
+      "enteredInput": "In {title}: input {port}",
+      "@enteredInput": "The cursor went into the node {title} and is on its input {port}.",
+      "enteredOutput": "In {title}: output {port}",
+      "enteredFields": "In {title}: fields",
+      "input": "input {port}",
+      "output": "output {port}",
+      "fields": "fields",
+      "@fields": "Noun: the controls of a node.",
+      "leftNode": "Left {name}",
+      "@leftNode": "Verb, past: the cursor left the node {name}.",
+      "noFields": "No fields",
+      "noCompatiblePorts": "No compatible ports for {port}",
+      "connecting": "Connecting {from}: {to}, 1 of {count}",
+      "candidate": "{port}, {index} of {count}",
+      "selectToFrame": "Select nodes to frame",
+      "framed": {
+        "one": "Framed {n} node; Enter renames the frame",
+        "other": "Framed {n} nodes; Enter renames the frame"
+      },
+      "@framed": "Enter is the key.",
+      "renamedFrame": "Renamed the frame {title}",
+      "nothingToCopy": "Nothing selected to copy",
+      "tooDeepToCopy": "Cannot copy: values nested too deeply",
+      "nothingToPaste": "Nothing to paste",
+      "nothingToDuplicate": "Nothing selected to duplicate",
+      "copied": "Copied {items}",
+      "copiedTwo": "Copied {nodes} and {frames}",
+      "cut": "Cut {items}",
+      "cutTwo": "Cut {nodes} and {frames}",
+      "pasted": "Pasted {items}",
+      "pastedTwo": "Pasted {nodes} and {frames}",
+      "duplicated": "Duplicated {items}",
+      "duplicatedTwo": "Duplicated {nodes} and {frames}",
+      "noNodeTypes": "The schema has no node types to add",
+      "addNode": "Add node",
+      "addNodeFor": "Add a node for {port}",
+      "added": "Added {title}",
+      "addedConnected": "Added {title}, connected to {port}",
+      "selected": "{name} selected",
+      "notSelected": "{name} not selected",
+      "selectionCleared": "Selection cleared",
+      "frameSize": "{name}: {width} by {height}",
+      "@frameSize": "The new size of the frame {name}.",
+      "portNotConnected": "{port} is not connected",
+      "disconnected": "Disconnected {port}",
+      "connectionCancelled": "Connection cancelled",
+      "cancelled": "Cancelled",
+      "movingConnection": "Moving the connection from {port}",
+      "connectionKept": "Connection kept",
+      "movedConnection": "Moved the connection to {port}",
+      "resized": "Resized {name}"
+    }
+  },
+  "menus": {
+    "addNode": "Add node",
+    "@addNode": "The name of the search field of the add-node menu.",
+    "addNodeMenu": "Add-node menu",
+    "searchPlaceholder": "Search node types",
+    "noMatch": "No node type matches",
+    "otherCategory": "Other",
+    "@otherCategory": "Heading for node types that have no category.",
+    "copy": "Copy",
+    "cut": "Cut",
+    "duplicate": "Duplicate",
+    "disconnect": "Disconnect",
+    "frameSelection": "Frame selection",
+    "@frameSelection": "Verb: put a frame around the selected nodes.",
+    "delete": "Delete",
+    "rename": "Rename",
+    "selectContents": "Select contents",
+    "deleteFrame": "Delete frame",
+    "zoomIn": "Zoom in (+)",
+    "zoomOut": "Zoom out (−)",
+    "fit": "Fit to view (F)",
+    "minimap": "Overview of the graph",
+    "nodeActions": "Node actions",
+    "connectionActions": "Connection actions",
+    "frameActions": "Frame actions"
+  }
+}

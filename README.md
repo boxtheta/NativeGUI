@@ -58,16 +58,21 @@ The `graph` module is a node graph editor for visual scripting (spec: `graph/REA
 The `editors` module has a hex editor for bytes held in memory and a spreadsheet-like table editor of typed text
 cells with CSV import and export (spec: `editors/README.md`). On-screen numeric and text keyboards for touch panels
 are in `components` (spec: `components/OnScreenKeyboard.md`). Windows with a BoxTheta title bar and
-menu bar (`BtWindow`, `BtDialogWindow`; native frame and system menu bar on macOS) are in `components` (spec:
+menu bar (`BtWindow`, `BtDialogWindow`; native frame and system menu bar on macOS, where `ApplicationMenuBar` keeps the
+application's menus there for windows that have none) are in `components` (spec:
 `components/Window.md`). `ScrollArea` scrolls its content vertically, horizontally or both with a visible scrollbar
 per overflowing axis (for example a long text such as `BtAcknowledgements.text(includeLicenseTexts = true)` in a
 fixed-height block), and `Scrollbar` puts the same bar beside a `LazyColumn` or other scrolling content (spec:
-`components/ScrollArea.md`).
+`components/ScrollArea.md`). `ListView` is a list of any length, a million rows too, with one row selected, whose rows the
+application draws (spec: `components/ListView.md`). `DockLayout` docks panels as an IDE does: tabbed groups in splits, rearranged by
+dragging tabs or from a panel menu, and floating windows that are real windows owned by the main one; the layout is
+an immutable model an application can store as text (spec: `components/Dock.md`). Floating needs real windows, so
+docking does not suit a single-window kiosk.
 
 ## Using the library
 
 Each module is its own artifact, `org.boxtheta:ui-<module>`, so an application takes only what it uses. Releases
-are published to Maven Central, from 0.1.0 on. Compose's own dependencies also need Google's Maven repository. To use
+are published to Maven Central, from 0.1.0 on; `CHANGELOG.md` says what is in each. Compose's own dependencies also need Google's Maven repository. To use
 a build of your own instead, `./gradlew publishToMavenLocal` installs every module in the local Maven repository
 (`~/.m2/repository`), and `./gradlew publishAllPublicationsToCheckRepository` writes the same files to
 `build/publish-check`, a Maven repository directory that a build can also point at.
@@ -81,14 +86,14 @@ repositories {
 }
 
 dependencies {
-    implementation("org.boxtheta:ui-components:0.1.1") // brings ui-theme
-    implementation("org.boxtheta:ui-terminal:0.1.1")   // optional
-    implementation("org.boxtheta:ui-editors:0.1.1")    // optional: HexEditor, TableEditor
-    implementation("org.boxtheta:ui-graph:0.1.1")      // optional: GraphEditor
+    implementation("org.boxtheta:ui-components:0.5.1") // brings ui-theme
+    implementation("org.boxtheta:ui-terminal:0.5.1")   // optional
+    implementation("org.boxtheta:ui-editors:0.5.1")    // optional: HexEditor, TableEditor
+    implementation("org.boxtheta:ui-graph:0.5.1")      // optional: GraphEditor
 }
 ```
 
-`ui-graph` (the `graph` module) is on Maven Central from 0.1.1 on: 0.1.0 was released without it. It brings
+`ui-graph` (the `graph` module) is on Maven Central from 0.5.1 on: 0.1.0 was released without it. It brings
 asnkit's JVM runtime, `org.boxtheta:asnkitrt`, which is on Maven Central too.
 
 The jars are built for JDK 25 and Compose Multiplatform 1.13.0. Each module is published with a sources jar and a
@@ -154,6 +159,43 @@ is there. It does not cover the third-party libraries inside Skia's native build
 the text says where to find their list), other transitive dependencies (such as the androidx libraries Compose
 brings, JediTerm's own, or Jackson and Woodstox, which asnkitrt brings) nor the application's own dependencies, which
 the application adds itself.
+
+## Languages
+
+The library has words of its own: what a screen reader is told ("Sorted ascending"), the buttons of the on-screen keyboards, the menus of the
+editors, "No panels open". They are in English, and an application that is translated says which language it speaks:
+
+```kotlin
+BtLanguage.current = "de"   // a BCP 47 tag; at the start or at any time after, since what is on screen follows
+```
+
+The library does not go by the system's language by itself: an application without a translation would come out in two languages. What a
+translation lacks is shown in English. The library comes with English and Polish.
+
+**To translate it,** put a file for the language beside `en.json` in `src/main/texts/` of `components`, `editors`, `graph` and `terminal`: `de.json`,
+with the same keys. Values in braces (`{title}`) stay as they are; a text that goes by a number has a form for each case the language tells apart
+(`one`, `few`, `many`, `other`, … as Unicode's CLDR names them); a key with `@` before it is a note for whoever translates. The build fails when a
+translation has a key or a value in braces that English does not have, and says how much is missing. An application can also bring a language
+the library lacks: `boxtheta/texts/ui-components/de.properties` on its class path, with the lines that the build makes of such a file
+(`dock.close=Schließen`).
+
+**To see what is not translated,** set `BtLanguage.PSEUDO`: every text of the library comes out as `[Çļöšé·]`, longer than it is, so that what has no
+accents is somebody else's, and what is cut off has no room for a longer language.
+
+**From right to left:** the library does not turn round by itself with the language. An application in Hebrew or Arabic provides the direction, around
+its windows and at the start of their content:
+
+```kotlin
+CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) { … }
+```
+
+The components are mirrored then, and values keep their direction: numbers, units, paths and code read from left to right. A value inside a sentence is
+the application's to mark, with U+2066 before it and U+2069 after it, or `40 °C` in a Hebrew sentence is shown as `C° 40`. The editors and the graph
+are not mirrored.
+
+**In the library's own code** a word on screen comes from `Texts`, which the build makes of `en.json` (`boxtheta.texts` in `build-logic`):
+`Texts.dock.closePanel(title = …)`. Ask for it when it is shown, and keep none in a `val` or in `remember`, or it stays in the old language. Errors for
+whoever calls the library wrongly or writes a document by hand (`require`, the graph format's messages) are in English and not translated.
 
 ## License
 

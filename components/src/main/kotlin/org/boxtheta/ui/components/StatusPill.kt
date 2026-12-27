@@ -34,12 +34,15 @@ import org.boxtheta.ui.theme.BtStroke
 import org.boxtheta.ui.theme.BtText
 
 /** A system or document state (`index.d.ts` Status): each has a glyph and a default word (bundle.js `GLYPH`, `WORD`). */
-public enum class Status(public val glyph: String, public val word: String) {
-    Nominal(BtGlyphs.NOMINAL, "Nominal"),
-    Caution(BtGlyphs.CAUTION, "Caution"),
-    Fault(BtGlyphs.FAULT, "Fault"),
-    Standby(BtGlyphs.STANDBY, "Standby"),
-    Info(BtGlyphs.NOMINAL, "Info"),
+public enum class Status(public val glyph: String, private val said: () -> String) {
+    Nominal(BtGlyphs.NOMINAL, { Texts.gauge.status.nominal }),
+    Caution(BtGlyphs.CAUTION, { Texts.gauge.status.caution }),
+    Fault(BtGlyphs.FAULT, { Texts.gauge.status.fault }),
+    Standby(BtGlyphs.STANDBY, { Texts.gauge.status.standby }),
+    Info(BtGlyphs.NOMINAL, { Texts.gauge.status.info });
+
+    /** The default word of this state, in the language of the program. */
+    public val word: String get() = said()
 }
 
 /**

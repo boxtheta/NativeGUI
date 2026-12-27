@@ -10,6 +10,7 @@ import androidx.compose.ui.awt.ComposeWindow
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
@@ -65,7 +66,7 @@ class CustomFrameWindowTest {
         return r!!.getOrThrow()
     }
 
-    private fun start(): ComposeWindow {
+    private fun start(placement: WindowPlacement = WindowPlacement.Floating): ComposeWindow {
         open = true
         app = thread(name = "bt-window-test") {
             application(exitProcessOnExit = false) {
@@ -73,7 +74,7 @@ class CustomFrameWindowTest {
                     var shown by remember { mutableStateOf(false) }
                     BtWindow(
                         onCloseRequest = { closeRequests.incrementAndGet() },
-                        state = rememberWindowState(position = WindowPosition(80.dp, 80.dp), size = DpSize(720.dp, 480.dp)),
+                        state = rememberWindowState(placement, position = WindowPosition(80.dp, 80.dp), size = DpSize(720.dp, 480.dp)),
                         title = "Frame test",
                         menuBar = listOf(MenuBarMenu("File", 'F', listOf(MenuBarItem.Action("Quit", {}, MenuShortcut(Key.Q))))),
                         dark = false,
@@ -191,6 +192,23 @@ class CustomFrameWindowTest {
         assumeFalse("needs a display", GraphicsEnvironment.isHeadless())
         val w = start()
         val before = onEdt { w.location }
+        drag(w, before)
+        assertTrue(eventually { abs(w.x - (before.x + 60)) <= 2 && abs(w.y - (before.y + 30)) <= 2 }, "moved by (60, 30): from $before to ${onEdt { w.location }}")
+    }
+
+    /** Nobody has seen it smaller, so the size it gets is the one the application opened it with. */
+    @Test fun aWindowThatOpensMaximisedIsRestoredByADragInItsOwnSize() {
+        assumeFalse("needs a display", GraphicsEnvironment.isHeadless())
+        val w = start(WindowPlacement.Maximized)
+        assertTrue(eventually { w.width > 720 + 100 }, "maximised: ${onEdt { w.bounds }}")
+        awaitNamed(w, WindowText.RESTORE)
+        drag(w, onEdt { w.location })
+        assertTrue(eventually { w.width == 720 && w.height == 480 }, "restored: ${onEdt { w.bounds }}")
+        awaitNamed(w, WindowText.MAXIMIZE)
+    }
+
+    /** Drags the title bar of [w], which is at [before], by (60, 30). */
+    private fun drag(w: ComposeWindow, before: Point) {
         val p = barPoint(w)
         val now = System.currentTimeMillis()
         post(
@@ -206,7 +224,6 @@ class CustomFrameWindowTest {
         }
         val origin = onEdt { (firstHeavyweight(w) ?: w).locationOnScreen }
         post(w, { MouseEvent(it, MouseEvent.MOUSE_RELEASED, now + 10, 0, before.x + p.x + 60 - origin.x, before.y + p.y + 30 - origin.y, 1, false, MouseEvent.BUTTON1) })
-        assertTrue(eventually { abs(w.x - (before.x + 60)) <= 2 && abs(w.y - (before.y + 30)) <= 2 }, "moved by (60, 30): from $before to ${onEdt { w.location }}")
     }
 
     @Test fun maximiseAndRestoreChangeTheFrameAndTheButton() {
@@ -224,6 +241,20 @@ class CustomFrameWindowTest {
         assertTrue(eventually { w.bounds == normal }, "restored to $normal: ${onEdt { w.bounds }}")
         awaitNamed(w, WindowText.MAXIMIZE)
         assertTrue(eventually { w.undecoratedResizerThickness > 0.dp })
+    }
+
+    /** As an application does that keeps its window's place: no window state event says that the window is maximised then. */
+    @Test fun aWindowThatOpensMaximisedIsRestoredByItsButton() {
+        assumeFalse("needs a display", GraphicsEnvironment.isHeadless())
+        val w = start(WindowPlacement.Maximized)
+        assertTrue(eventually { w.width > 720 + 100 }, "maximised: ${onEdt { w.bounds }}")
+        assertNotNull(awaitNamed(w, WindowText.RESTORE))
+        press(w, WindowText.RESTORE)
+        assertTrue(eventually { w.width == 720 && w.height == 480 }, "restored: ${onEdt { w.bounds }}")
+        awaitNamed(w, WindowText.MAXIMIZE)
+        press(w, WindowText.MAXIMIZE)
+        assertTrue(eventually { w.width > 720 + 100 }, "maximised again: ${onEdt { w.bounds }}")
+        awaitNamed(w, WindowText.RESTORE)
     }
 
     @Test fun aDoubleClickOnTheTitleBarTogglesMaximise() {

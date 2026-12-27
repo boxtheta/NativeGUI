@@ -55,6 +55,7 @@ import org.boxtheta.ui.components.primitives.btProbe
 import org.boxtheta.ui.components.primitives.rememberRovingFocusState
 import org.boxtheta.ui.components.primitives.rovingFocusGroup
 import org.boxtheta.ui.components.primitives.rovingFocusItem
+import org.boxtheta.ui.components.primitives.startOffset
 import org.boxtheta.ui.theme.Bt
 import org.boxtheta.ui.theme.BtRadius
 import org.boxtheta.ui.theme.BtSpace
@@ -189,7 +190,7 @@ public fun SegmentedControl(
             m.measure(Constraints.fixed(w, SegmentedSpec.segmentHeight(size).roundToPx()))
         }
         val h = placeables.maxOfOrNull { it.height } ?: 0
-        layout(edges.last(), h) { placeables.forEachIndexed { i, p -> p.place(edges[i], 0) } }
+        layout(edges.last(), h) { placeables.forEachIndexed { i, p -> p.placeRelative(edges[i], 0) } }
     }
 }
 
@@ -252,8 +253,12 @@ private fun Segment(
             .btFocusRing(focused && enabled, BtRadius.radius0)
             .alpha(if (enabled) 1f else BtStates.DISABLED_ALPHA)
             .background(bg)
-            // border-left: 1px solid line-strong on every segment but the first, painted over the background
-            .drawBehind { if (index > 0) drawRect(border, size = Size(BtStroke.strokeHairline.toPx(), size.height)) }
+            // border-left (at the start): 1px solid line-strong on every segment but the first, painted over the
+            // background
+            .drawBehind {
+                val w = BtStroke.strokeHairline.toPx()
+                if (index > 0) drawRect(border, startOffset(0f, w), Size(w, size.height))
+            }
             .pointerHoverIcon(if (enabled) PointerIcon.Hand else PointerIcon.Default)
             .then(if (enabled) Modifier else Modifier.hoverable(source)) // :hover also matches a disabled button
             .selectable(

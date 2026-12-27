@@ -6,13 +6,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -93,7 +94,7 @@ internal object LoaderSpec {
     val InlineOverlayMinHeight = 240.dp
 
     /** bundle.js: `p.label || 'Loading'`. */
-    const val DEFAULT_LABEL = "Loading"
+    val DEFAULT_LABEL: String get() = Texts.controls.loader.loading
 
     /** `animation: bt-loader-turn 1.2s cubic-bezier(.65, 0, .35, 1) infinite`. */
     const val TURN_PERIOD_MILLIS = 1200
@@ -131,7 +132,8 @@ internal object LoaderSpec {
  * stay still and fade. [variant] `Tile` sets the mark in the `ink` tile. [label] is the status text, announced politely
  * and reported busy; [showLabel] also shows it under the mark. [overlay] covers the window on `surface` at
  * `z-modal` with the mark centred (pointer input below it is blocked, keyboard focus is not); with [inline] the
- * overlay fills its container instead (at least 240 px tall). One Loader per screen; small waits use Spinner.
+ * overlay fills its container instead (at least 240 px tall). One Loader per screen; a
+ * panel or a region that waits uses [MatrixSpinner], small waits use [Spinner].
  */
 @Composable
 public fun Loader(
@@ -175,7 +177,7 @@ public fun Loader(
 }
 
 /** `role="status"` (a polite live region) with the label as its name, reported busy; the label text inside is not read twice. */
-private fun Modifier.loaderStatus(label: String): Modifier = clearAndSetSemantics {
+internal fun Modifier.loaderStatus(label: String): Modifier = clearAndSetSemantics {
     contentDescription = label
     liveRegion = LiveRegionMode.Polite
     progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
@@ -196,7 +198,8 @@ private fun LoaderMark(modifier: Modifier, size: LoaderSize, variant: LoaderVari
         verticalArrangement = Arrangement.spacedBy(LoaderSpec.Gap),
     ) {
         val side = LoaderSpec.size(size)
-        Box(Modifier.size(side)) {
+        // The mark is the same in either layout direction, as the letters of a name are: its parts are not mirrored.
+        Box(Modifier.size(side), contentAlignment = AbsoluteAlignment.TopLeft) {
             if (tile) {
                 val ground = c.ink
                 Spacer(
@@ -209,26 +212,32 @@ private fun LoaderMark(modifier: Modifier, size: LoaderSize, variant: LoaderVari
             LoaderSpec.Paths.forEach { p -> LoaderPart(p, side, ink, clock, reduced) }
         }
         if (showLabel) {
-            val style = Bt.type.code.merge(
-                TextStyle(
-                    fontSize = LoaderSpec.LabelFontSize,
-                    lineHeight = LoaderSpec.LabelLineHeight,
-                    letterSpacing = LoaderSpec.LABEL_TRACKING_EM.em,
-                ),
-            )
-            // text-transform: uppercase, as the `label` style sets it.
-            val shown = btUppercase("label", label)
-            BtText(
-                shown,
-                Modifier.btProbe("bt-loader-label").btCssTextWidth(shown, style),
-                style = style,
-                color = c.inkMuted,
-                maxLines = 1,
-                softWrap = false,
-                overflow = TextOverflow.Visible,
-            )
+            LoaderLabel(label, "bt-loader-label")
         }
     }
+}
+
+/** The label that stands under a [Loader]'s mark, and under a [MatrixSpinner] (`.bt-loader-label`, `.bt-matrix-label`). */
+@Composable
+internal fun LoaderLabel(label: String, cssClass: String) {
+    val style = Bt.type.code.merge(
+        TextStyle(
+            fontSize = LoaderSpec.LabelFontSize,
+            lineHeight = LoaderSpec.LabelLineHeight,
+            letterSpacing = LoaderSpec.LABEL_TRACKING_EM.em,
+        ),
+    )
+    // text-transform: uppercase, as the `label` style sets it.
+    val shown = btUppercase("label", label)
+    BtText(
+        shown,
+        Modifier.btProbe(cssClass).btCssTextWidth(shown, style),
+        style = style,
+        color = Bt.colors.inkMuted,
+        maxLines = 1,
+        softWrap = false,
+        overflow = TextOverflow.Visible,
+    )
 }
 
 /**
@@ -245,7 +254,7 @@ private fun LoaderPart(part: LoaderPath, side: Dp, color: Color, clock: State<Lo
     val path = part.path
     Spacer(
         Modifier
-            .offset(left, top)
+            .absoluteOffset(left, top)
             .size(unit * b.width, unit * b.height)
             .btProbe(part.cssClass)
             .drawBehind {

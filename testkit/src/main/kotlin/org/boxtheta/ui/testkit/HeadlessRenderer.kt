@@ -14,17 +14,28 @@ import androidx.compose.ui.input.pointer.PointerButton
 import androidx.compose.ui.input.pointer.PointerButtons
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
 import org.boxtheta.ui.components.primitives.LocalProbeRecorder
 import org.boxtheta.ui.components.primitives.ProbeBox
 import org.boxtheta.ui.components.primitives.ProbeRecorder
 import org.boxtheta.ui.theme.LocalBtFrozenAnimations
+import org.jetbrains.skia.Bitmap
+import org.jetbrains.skia.ColorAlphaType
+import org.jetbrains.skia.ColorType
 import org.jetbrains.skia.EncodedImageFormat
+import org.jetbrains.skia.ImageInfo
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import kotlin.coroutines.CoroutineContext
 import kotlin.math.ceil
+import kotlin.math.max
 
 /** One headless render: the PNG, its size in dp (= CSS px), the scale, and the probe boxes in dp. */
 public class BtRender(
@@ -32,6 +43,17 @@ public class BtRender(
     public val widthDp: Int,
     public val heightDp: Int,
     public val scale: Int,
+    public val boxes: List<ProbeBox>,
+)
+
+/**
+ * One headless render as pixels, for tests that compare pictures: at 1x, so a pixel is a dp. [pixels] holds
+ * [width] × [height] colours (0xAARRGGBB) row by row, [boxes] the probe boxes.
+ */
+public class BtPicture(
+    public val width: Int,
+    public val height: Int,
+    public val pixels: IntArray,
     public val boxes: List<ProbeBox>,
 )
 
@@ -58,7 +80,7 @@ public object BtRenderer {
         dark: Boolean,
         scale: Int,
         reducedMotion: Boolean = false,
-        maxHeightDp: Int = 4000,
+        maxHeightDp: Int = 5000,
         heightDp: Int? = null,
         inputs: List<BtSceneInput> = emptyList(),
         content: @Composable () -> Unit,
@@ -84,6 +106,69 @@ public object BtRenderer {
         return BtRender(png, widthDp, height, scale, boxes)
     }
 
+    /**
+     * Renders [content] at 1x in the light theme and in [direction], as pixels: a faster way than [render] for a test
+     * that goes over many contents. The picture is [heightDp] tall or, without one, as tall as the content or the
+     * lowest probed layer, at most [maxHeightDp]. The clock runs in few long steps, which end every transition;
+     * coroutines are on [context], so that a test can keep a `delay` from passing. [inputs] are sent as in [render]; in
+     * a right-to-left render a [BtSceneInput.Drag] is mirrored in its node, so that it takes hold of the same thing.
+     */
+    @OptIn(ExperimentalComposeUiApi::class)
+    public fun picture(
+        widthDp: Int,
+        direction: LayoutDirection,
+        heightDp: Int? = null,
+        maxHeightDp: Int = 5000,
+        inputs: List<BtSceneInput> = emptyList(),
+        context: CoroutineContext = Dispatchers.Unconfined,
+        content: @Composable () -> Unit,
+    ): BtPicture {
+        val sceneHeight = heightDp ?: maxHeightDp
+        val recorder = ProbeRecorder()
+        var contentHeight = 0
+        val scene = ImageComposeScene(widthDp, sceneHeight, Density(1f), context) {
+            CompositionLocalProvider(
+                LocalBtFrozenAnimations provides true, LocalProbeRecorder provides recorder, LocalLayoutDirection provides direction,
+            ) {
+                Root(false, false, widthDp, Modifier.onSizeChanged { contentHeight = it.height }, content)
+            }
+        }
+        try {
+            var t = 0L
+            repeat(PICTURE_SETTLE_FRAMES) {
+                scene.render(t).close()
+                t += FRAME_NANOS
+            }
+            inputs.forEach { send(scene, it, 1f, direction) }
+            repeat(PICTURE_FRAMES) {
+                scene.render(t).close()
+                t += PICTURE_FRAME_NANOS
+            }
+            val image = scene.render(t)
+            try {
+                val boxes = recorder.boxes()
+                val lowest = boxes.maxOfOrNull { (it.y + it.h).toDouble() } ?: 0.0
+                val height = heightDp ?: ceil(max(contentHeight.toDouble(), lowest)).toInt().coerceIn(1, sceneHeight)
+                val pixels = Bitmap().use { bitmap ->
+                    bitmap.allocPixels(ImageInfo(widthDp, height, ColorType.BGRA_8888, ColorAlphaType.PREMUL))
+                    check(image.readPixels(bitmap)) { "the picture could not be read" }
+                    val bytes = checkNotNull(bitmap.readPixels()) { "the picture could not be read" }
+                    IntArray(widthDp * height).also { ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asIntBuffer().get(it) }
+                }
+                return BtPicture(widthDp, height, pixels, boxes)
+            } finally {
+                image.close()
+            }
+        } finally {
+            scene.close()
+        }
+    }
+
+    /** [picture]'s frames before the inputs, then after them, 100 ms apart. */
+    private const val PICTURE_SETTLE_FRAMES = 4
+    private const val PICTURE_FRAMES = 7
+    private const val PICTURE_FRAME_NANOS = 100_000_000L
+
     @Composable
     private fun Root(dark: Boolean, reducedMotion: Boolean, widthDp: Int, measure: Modifier, content: @Composable () -> Unit) {
         BtSceneRoot(dark, reducedMotion, Modifier.fillMaxSize()) {
@@ -106,8 +191,8 @@ public object BtRenderer {
         try {
             var t = 0L
             repeat(FRAMES) { frame ->
-                if (frame == INPUT_FRAME) inputs.forEach { send(scene, it, scale.toFloat()) }
-                // Every frame is a native image the size of the scene (64 MB at 2000×8000). Waiting for the
+                if (frame == INPUT_FRAME) inputs.forEach { send(scene, it, scale.toFloat(), LayoutDirection.Ltr) }
+                // Every frame is a native image the size of the scene (80 MB at 2000×10000). Waiting for the
                 // garbage collector to free them exhausts memory on Windows, which does not overcommit.
                 scene.render(t).close()
                 t += FRAME_NANOS
@@ -126,7 +211,7 @@ public object BtRenderer {
     }
 
     @OptIn(ExperimentalComposeUiApi::class)
-    private fun send(scene: ImageComposeScene, input: BtSceneInput, density: Float) {
+    private fun send(scene: ImageComposeScene, input: BtSceneInput, density: Float, direction: LayoutDirection) {
         when (input) {
             is BtSceneInput.Click -> {
                 val tagged = scene.semanticsOwners.firstNotNullOfOrNull { it.unmergedRootSemanticsNode.findTagged(input.testTag) }
@@ -140,9 +225,13 @@ public object BtRenderer {
             is BtSceneInput.Drag -> {
                 val node = scene.semanticsOwners.firstNotNullOfOrNull { it.unmergedRootSemanticsNode.findTagged(input.testTag) }
                     ?: error("render input: no node tagged ${input.testTag}")
-                val origin = node.boundsInWindow.topLeft
-                val from = origin + input.from * density
-                val to = origin + input.to * density
+                val bounds = node.boundsInWindow
+                fun at(p: Offset): Offset {
+                    val x = p.x * density
+                    return Offset(if (direction == LayoutDirection.Rtl) bounds.right - x else bounds.left + x, bounds.top + p.y * density)
+                }
+                val from = at(input.from)
+                val to = at(input.to)
                 val held = PointerButtons(isPrimaryPressed = true)
                 scene.sendPointerEvent(PointerEventType.Move, from)
                 scene.sendPointerEvent(PointerEventType.Press, from, buttons = held, button = PointerButton.Primary)

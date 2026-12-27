@@ -246,6 +246,6 @@ private fun AccordionBody(isOpen: Boolean, progress: Float, content: @Composable
         val w = if (constraints.hasBoundedWidth) minOf(constraints.maxWidth, maxWidthPx.roundToInt()) else maxWidthPx.roundToInt()
         val placeables = measurables.map { it.measure(Constraints(maxWidth = w)) }
         val h = (placeables.maxOfOrNull { it.height } ?: 0) + bottom.roundToPx()
-        layout(w, h) { if (shown) placeables.forEach { it.place(0, 0) } }
+        layout(w, h) { if (shown) placeables.forEach { it.placeRelative(0, 0) } }
     }
 }

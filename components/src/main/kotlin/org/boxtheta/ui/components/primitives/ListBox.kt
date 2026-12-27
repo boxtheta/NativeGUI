@@ -113,7 +113,7 @@ public fun ListBoxRow(
 ) {
     ListBoxRow(
         modifier, active, selected, enabled, danger, onClick, onHover, role,
-        trailing = trailingText?.let { t -> { BtText(t, style = Bt.type.code, color = Bt.colors.inkFaint, maxLines = 1) } },
+        trailing = trailingText?.let { t -> { BtText(t, style = Bt.type.code.forValue(), color = Bt.colors.inkFaint, maxLines = 1) } },
     ) {
         BtText(text, Modifier.weight(1f), maxLines = 1)
     }
