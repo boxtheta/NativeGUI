@@ -63,7 +63,7 @@ The editor is one Tab stop.
 | Page Up / Page Down | A viewport of rows. |
 | Tab | From the hex column to the text column; from the text column, leaves the editor. Shift + Tab goes back the same way: to the hex column, then out. Cmd/Ctrl + Tab leaves at once, from either column. |
 | 0–9, A–F | In the hex column: the first digit is held (shown as `A_`), the second writes the byte and moves on. |
-| Any character | In the text column: writes its UTF-8 bytes. |
+| Any character | In the text column: writes its UTF-8 bytes. A sign typed with AltGr, or with Option on macOS, is a character and no shortcut. |
 | Insert, or Cmd/Ctrl + I | Toggles Overwrite and Insert (refused when the size is fixed); Cmd/Ctrl + I is for keyboards without an Insert key. |
 | Backspace | Insert: removes the selection, or the byte before the cursor. Overwrite: moves back a byte without changing anything (overwrite never changes the size). |
 | Delete | Insert: removes the selection, or the byte under the cursor. Overwrite: writes 00 over the selection or the cursor byte. |
@@ -122,7 +122,7 @@ Text that does not fit is kept and marked, never refused. Changing a column's ty
 
 `Table.fromCsv(text, separator = ',', header = true, columns = null)` returns `TableCsvResult.Success(table, raggedRows)` or `Failure(line, column, message)`; `table.toCsv(separator, header, lineEnding = "\r\n")`. RFC 4180: records end with CRLF, LF or CR; a field starting with `"` runs to the next lone quote, `""` is a quote inside it, and it may hold separators and line breaks; a quote inside an unquoted field is text; text after a closing quote, and a quote that never closes, are failures with their position. A byte order mark is skipped; a last line break makes no empty record. Short records are padded with empty cells and reported in `raggedRows`; with `columns` given, long ones are cut. Without a header (or for missing names) columns are named A, B, C… When writing, a field is quoted when it holds the separator, a quote, CR or LF, or starts or ends with a space. Any separator but a quote or line break works (`;`, tab).
 
-The toolbar's Import CSV and Export buttons appear only when `onImportRequest` / `onExportRequest` are given; they call them and do nothing else (no file dialogs: the app reads and writes files). Import CSV is hidden when read-only. The clipboard carries ranges as TSV (tabs, LF, CSV quoting where needed), so ranges paste to and from spreadsheets.
+The toolbar's Import CSV and Export buttons appear only when `onImportRequest` / `onExportRequest` are given; they call them and do nothing else (no file dialogs: the app reads and writes files). Import CSV is hidden when read-only. The clipboard carries ranges as TSV (tabs, LF, CSV quoting where needed), so ranges paste to and from spreadsheets. What the table copies comes back as it was: a first cell that begins with U+FEFF is quoted, since a byte order mark before a text from elsewhere is skipped, and a column that ends with an empty cell has a last line end.
 
 ## Look
 
@@ -141,14 +141,16 @@ The grid grows with its rows up to `maxVisibleRows`, then scrolls both ways with
 | Gesture | Does |
 | --- | --- |
 | Click a cell | Makes it the active cell and focuses the grid. A click on an active choice cell opens its list (on release); a click on a checkbox's box toggles it. |
+| Click or drag in the cell being edited | Places the caret, or selects text; a double-click selects a word, a secondary click opens the text's own menu. A press anywhere else in the grid commits the edit, but one on a scrollbar. |
 | Drag | Selects a range; past an edge it scrolls. |
 | Shift-click | Extends the range to the cell. |
 | Double-click a cell | Edits it, keeping its text (a choice cell opens its list, a checkbox toggles). |
 | Click a row number / a header | Selects the row / the column; Shift-click or drag extends to more. Click the corner: everything. |
-| Double-click a header | Renames the column (Enter or Tab keeps the name, Esc drops it). |
+| Double-click a header | Renames the column (Enter or Tab keeps the name, Esc drops it). In the name's field the mouse does what it does in a cell being edited. |
 | Drag a header's right border | Resizes the column (not below 40 dp). |
 | Secondary click | The context menu, for the selection (a click outside it moves the active cell first): Insert row above / below, Insert column left / right, Move rows up / down, Copy, Paste, Clear cells, Rename column…, Type: text / number / choice / checkbox, Delete rows, Delete columns. A new Choice column offers the column's distinct values. |
 | Wheel | Scrolls; Shift + wheel scrolls sideways. |
+| Drag a scrollbar, or press beside its thumb | Scrolls, and leaves the selection, a cell being edited and the focus alone. |
 
 ## Keyboard
 
@@ -160,11 +162,11 @@ The grid is one Tab stop: when no cell is edited, Tab and Shift + Tab leave the 
 | Cmd/Ctrl + arrow | To the first or last row or column (the new-row line counts as last for ↓). With Shift, extends to it. |
 | Home / End | First / last column. Cmd/Ctrl + Home / End: A1 / the last cell. |
 | Page Up / Page Down | A viewport of rows. |
-| Typing | Edits the active cell, replacing its text with what is typed. On the new-row line, appends a row. |
+| Typing | Edits the active cell, replacing its text with what is typed. On the new-row line, appends a row. A sign typed with AltGr, or with Option on macOS, is typing and no shortcut. |
 | Enter, F2 | Edits the active cell keeping its text. On a choice cell, opens the list; on a checkbox, toggles. |
 | Enter (editing) | Commits and moves down (Shift: up). |
 | Tab (editing) | Commits and moves right (Shift: left), wrapping to the next or previous row. |
-| ↑ ↓ (editing) | Commit and move. ← → move the caret, except in a cell started by typing, where they commit and move. |
+| ↑ ↓ (editing) | Commit and move. ← → move the caret, except in a cell started by typing, where they commit and move until a press in the cell has placed the caret. |
 | Esc | Editing: drops the change. Else: collapses a range to the active cell; else does nothing, so a dialog around the grid gets it. |
 | Delete, Backspace | Empties the selected cells. |
 | Space | On a checkbox: sets every checkbox of the range to the opposite of the active one. On a choice cell: opens the list. |

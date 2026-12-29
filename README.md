@@ -86,10 +86,10 @@ repositories {
 }
 
 dependencies {
-    implementation("org.boxtheta:ui-components:0.5.1") // brings ui-theme
-    implementation("org.boxtheta:ui-terminal:0.5.1")   // optional
-    implementation("org.boxtheta:ui-editors:0.5.1")    // optional: HexEditor, TableEditor
-    implementation("org.boxtheta:ui-graph:0.5.1")      // optional: GraphEditor
+    implementation("org.boxtheta:ui-components:0.5.2") // brings ui-theme
+    implementation("org.boxtheta:ui-terminal:0.5.2")   // optional
+    implementation("org.boxtheta:ui-editors:0.5.2")    // optional: HexEditor, TableEditor
+    implementation("org.boxtheta:ui-graph:0.5.2")      // optional: GraphEditor
 }
 ```
 

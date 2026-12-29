@@ -34,6 +34,8 @@ public sealed interface TableCsvResult {
  * double. Records end with the line ending (CRLF by default), the last one too.
  */
 public object TableCsv {
+    private const val BYTE_ORDER_MARK = '\uFEFF'
+
     /** Reads [text]. With [header], the first record names the columns. [columns] fix the columns (their names win). */
     public fun read(text: String, separator: Char = ',', header: Boolean = true, columns: List<TableColumn>? = null): TableCsvResult {
         require(separator != '"' && separator != '\r' && separator != '\n') { "the separator cannot be a quote or a line break" }
@@ -82,15 +84,21 @@ public object TableCsv {
         return if (must) "\"" + field.replace("\"", "\"\"") + "\"" else field
     }
 
-    /** A rectangle of cells as the clipboard carries it: tab-separated, LF line ends, quoted as CSV where needed. */
+    /**
+     * A rectangle of cells as the clipboard carries it: tab-separated, LF line ends, quoted as CSV where needed, so that
+     * [fromTsv] gives the same cells. For that, a first cell that begins with U+FEFF is quoted too (it would be taken for
+     * a byte order mark), and a column that ends with an empty cell has a last line end (without it, that cell is none).
+     */
     public fun toTsv(cells: List<List<String>>): String = buildString {
         for ((i, r) in cells.withIndex()) {
             if (i > 0) append('\n')
             r.forEachIndexed { k, f ->
                 if (k > 0) append('\t')
-                append(quote(f, '\t'))
+                val quoted = quote(f, '\t')
+                append(if (isEmpty() && quoted.startsWith(BYTE_ORDER_MARK)) "\"$f\"" else quoted)
             }
         }
+        if (cells.size > 1 && cells.last().singleOrNull()?.isEmpty() == true) append('\n')
     }
 
     /**
@@ -114,7 +122,7 @@ public object TableCsv {
         val records = ArrayList<List<String>>()
         var fields = ArrayList<String>()
         val field = StringBuilder()
-        var i = if (text.startsWith('﻿')) 1 else 0
+        var i = if (text.startsWith(BYTE_ORDER_MARK)) 1 else 0
         val n = text.length
         var line = 1
         var lineStart = i

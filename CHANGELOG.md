@@ -2,6 +2,24 @@
 
 Versions of `org.boxtheta:ui-theme`, `ui-components`, `ui-terminal`, `ui-editors` and `ui-graph`, the newest first.
 
+## 0.5.2 (2026-12-29)
+
+Mends the keyboard and the mouse in the editors. No source has to change.
+
+- **`TableEditor`, `HexEditor`, `GraphEditor`: AltGr on Windows is no longer taken for Ctrl.** Windows reports AltGr as Ctrl with Alt. On a Polish
+  keyboard AltGr+X (ź) cut the selected cell, AltGr+A (ą) selected everything and AltGr+Z (ż) undid the last change. Now such a letter begins the cell,
+  as any other does, and is written into the hex editor's text column. The same holds for Option on macOS, which did nothing there.
+- **`TableEditor`:**
+  - A press inside the cell that is being edited places the text cursor, a drag selects text, a double-click a word, and a secondary click opens the
+    text's own menu. Before, the press closed the cell. A press anywhere else, but one on a scrollbar, still takes what was typed.
+  - A key without a character (Shift alone, F1) no longer opens the selected cell.
+  - Copied cells come back as they were: a first cell that begins with U+FEFF keeps that sign, and a column that ends with an empty cell keeps that cell.
+  - The field that renames a column takes the mouse in the same way. Before, a press inside it closed it.
+  - A press or drag on a scrollbar only scrolls. Before, it also selected the cells beside it and closed the cell that was being edited.
+  - A column's border follows the mouse for the whole drag. Before, the column took the first movement and stopped there.
+- The API is unchanged: what was compiled against 0.5.1 runs with 0.5.2.
+- Tested on macOS. AltGr, the mouse in an open cell and the copies were tried by hand on Windows 11 too. Not run on Linux.
+
 ## 0.5.1 (2026-12-27)
 
 **Why the number jumps.** The versions between 0.1.1 and 0.5.1 were made and used in private. We went on building our own applications with the

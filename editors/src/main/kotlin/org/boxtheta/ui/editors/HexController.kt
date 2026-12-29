@@ -19,16 +19,13 @@ import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.key.utf16CodePoint
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.Clipboard
 import androidx.compose.ui.platform.asAwtTransferable
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import org.boxtheta.ui.theme.BtPlatform
 import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.StringSelection
-import java.awt.event.KeyEvent.CHAR_UNDEFINED
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.max
@@ -76,6 +73,7 @@ internal class HexController(val view: HexEditorView) {
     var clipboard: Clipboard? = null
     var scope: CoroutineScope? = null
     var focusManager: FocusManager? = null
+    var system = KeySystem.current
     val bodyRequester = FocusRequester()
     var regions: List<HexRegion> = emptyList()
 
@@ -151,12 +149,14 @@ internal class HexController(val view: HexEditorView) {
 
     // ------------------------------------------------------------------ keys
 
-    private fun isPrimary(e: KeyEvent) = if (BtPlatform.isMac) e.isMetaPressed else e.isCtrlPressed
+    private fun isPrimary(e: KeyEvent) = if (system == KeySystem.Mac) e.isMetaPressed else e.isCtrlPressed
 
     fun onKey(e: KeyEvent): Boolean {
         if (e.type != KeyEventType.KeyDown || !enabled) return false
         val shift = e.isShiftPressed
-        val primary = isPrimary(e)
+        // What AltGr or Option types is typed, and no shortcut.
+        val typing = typesWithAlt(e, system)
+        val primary = isPrimary(e) && !typing
         val c = view.cursor
         if (e.key == Key.Tab) {
             if (e.isCtrlPressed || e.isMetaPressed) return leave(!shift)
@@ -185,6 +185,7 @@ internal class HexController(val view: HexEditorView) {
             }
             return true
         }
+        if (typing) return typed(e)
         if (e.isCtrlPressed && e.key == Key.Y) { redo(); return true }
         if (e.isCtrlPressed || e.isMetaPressed || e.isAltPressed) return false
         when (e.key) {
@@ -246,9 +247,7 @@ internal class HexController(val view: HexEditorView) {
     }
 
     private fun typed(e: KeyEvent): Boolean {
-        val cp = e.utf16CodePoint
-        // AWT gives a key that types nothing (Shift alone, F1) a character all the same, which Compose passes on.
-        if (cp < ' '.code || cp == 0x7F || cp == CHAR_UNDEFINED.code) return false
+        val cp = typedCharacter(e) ?: return false
         if (!editable) return true
         if (view.full && mode == HexMode.Overwrite && !canGrow) { refuse(HexWords.PAST_END); return true }
         if (view.column == HexColumn.Hex) {

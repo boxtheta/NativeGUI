@@ -92,4 +92,40 @@ class TableCsvTest {
         assertEquals(listOf(listOf("one"), listOf("two")), TableCsv.fromTsv("one\ntwo"))
         assertEquals(listOf(listOf("x\"y")), TableCsv.fromTsv("x\"y"))
     }
+
+    /** What the table puts on the clipboard comes back as it was: the pasted cells are the copied ones. */
+    @Test fun aCopyComesBackAsItWas() {
+        val mark = "\uFEFF"
+        for (cells in listOf(
+            listOf(listOf(mark + "one"), listOf("two")),
+            listOf(listOf(mark)),
+            listOf(listOf(mark + mark + "a", mark + "b")),
+            listOf(listOf("a"), listOf("")),
+            listOf(listOf(""), listOf("")),
+            listOf(listOf(""), listOf("a"), listOf(""), listOf("")),
+            listOf(listOf("a", ""), listOf("", "")),
+            listOf(listOf("")),
+        )) assertEquals(cells, TableCsv.fromTsv(TableCsv.toTsv(cells)), "$cells")
+        val rnd = Random(7)
+        val alphabet = listOf(mark, "\"", "\n", "\r", "\r\n", " ", "\t", "a", "é", "😀", "")
+        repeat(3000) {
+            val cols = rnd.nextInt(1, 4)
+            val cells = List(rnd.nextInt(1, 5)) { List(cols) { buildString { repeat(rnd.nextInt(0, 4)) { append(alphabet[rnd.nextInt(alphabet.size)]) } } } }
+            assertEquals(cells, TableCsv.fromTsv(TableCsv.toTsv(cells)))
+        }
+    }
+
+    @Test fun whatIsCopiedLooksAsBeforeWhereItCameBackBefore() {
+        assertEquals("a\n\nb", TableCsv.toTsv(listOf(listOf("a"), listOf(""), listOf("b"))))
+        assertEquals("a\t\n\t", TableCsv.toTsv(listOf(listOf("a", ""), listOf("", ""))))
+        assertEquals("a\t\uFEFFb", TableCsv.toTsv(listOf(listOf("a", "\uFEFFb"))))
+        assertEquals("", TableCsv.toTsv(listOf(listOf(""))))
+    }
+
+    @Test fun aByteOrderMarkBeforeATextFromElsewhereIsSkipped() {
+        assertEquals(listOf(listOf("a", "b")), TableCsv.fromTsv("\uFEFFa\tb"))
+        assertEquals(listOf(listOf("a\tb", "c")), TableCsv.fromTsv("\uFEFF\"a\tb\"\tc"))
+        assertEquals(listOf(listOf("x", "y")), read("\uFEFFx,y", header = false).rows)
+        assertEquals(listOf("name"), read("\uFEFFname\r\nx\r\n").columns.map { it.name })
+    }
 }

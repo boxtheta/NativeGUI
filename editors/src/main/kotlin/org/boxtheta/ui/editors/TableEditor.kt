@@ -23,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -61,6 +62,7 @@ import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.CollectionInfo
 import androidx.compose.ui.semantics.CollectionItemInfo
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -86,6 +88,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.boxtheta.ui.components.Button
 import org.boxtheta.ui.components.ButtonSize
@@ -370,8 +373,8 @@ private fun TableGrid(ctl: TableController, label: String, zebra: Boolean) {
     }
 }
 
-/** What a press started: selecting cells, rows or columns, or resizing column [column]. */
-private class TableDrag(val kind: Kind, val column: Int = -1, val startX: Float = 0f, val startW: Float = 0f) {
+/** What a press started: selecting cells, rows or columns, or resizing the column whose id is [column]. */
+private class TableDrag(val kind: Kind, val column: String = "", val startX: Float = 0f, val startW: Float = 0f) {
     enum class Kind { Cells, Rows, Columns, Resize }
 }
 
@@ -396,6 +399,7 @@ private fun TableGridBody(
     val focusColor = c.focus
     var coords by remember { mutableStateOf<LayoutCoordinates?>(null) }
     var resizeHover by remember { mutableStateOf(false) }
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     val sel = view.selection
     val activeName = ctl.cellName(view.row, view.column)
@@ -413,13 +417,19 @@ private fun TableGridBody(
     }
     val announcement = view.announcement
 
+    // The pointer's handler lives as long as the table is shown, so it asks for the layout and the rows as they are now:
+    // started anew with each layout it would lose the drag that changes it, a column's resizing at its first movement.
+    val currentGeo by rememberUpdatedState(geo)
+
     fun cellAt(p: Offset): Pair<Int, Int> {
+        val geo = currentGeo
         val r = floor((p.y - geo.header + view.scrollY) / geo.row).toInt().coerceIn(0, ctl.lastLine)
         val k = geo.columnAt(p.x - geo.gutter + view.scrollX).coerceAtLeast(0)
         return r to k
     }
 
     fun borderAt(p: Offset): Int {
+        val geo = currentGeo
         if (p.y >= geo.header || p.x < geo.gutter) return -1
         val handle = with(density) { TableEditorSpec.ResizeHandle.toPx() }
         val bx = p.x - geo.gutter + view.scrollX
@@ -449,18 +459,28 @@ private fun TableGridBody(
             }
             .focusable(ctl.enabled, source)
             .pointerHoverIcon(if (resizeHover) PointerIcon(Cursor(Cursor.E_RESIZE_CURSOR)) else PointerIcon.Default)
-            .pointerInput(ctl, geo) {
+            .pointerInput(ctl, rtl) {
                 var drag: TableDrag? = null
                 var choiceOnRelease = false
                 var anchorLine = 0
                 var lastPress = 0L
                 var lastCell = -1 to -1
+                // A button went down on a scrollbar and is still down: the bar has the pointer, wherever it goes.
+                var barHeld = false
                 awaitPointerEventScope {
                     while (true) {
                         val e = awaitPointerEvent()
                         val ch = e.changes.firstOrNull() ?: continue
+                        val geo = currentGeo
+                        val table = ctl.table
                         val p = ch.position
                         val shift = e.keyboardModifiers.pointerShift
+                        // Any event without the button ends them: a release outside the window may never come, and a drag
+                        // left over from one would select under a held bar.
+                        if (!e.buttons.isPrimaryPressed) { barHeld = false; drag = null }
+                        val bar = TableEditorSpec.ScrollbarThickness.toPx()
+                        val overBar = ctl.scrollsV && p.y >= geo.header && (if (rtl) p.x < bar else p.x >= size.width - bar) ||
+                            ctl.scrollsH && p.y >= size.height - bar && p.x >= geo.gutter
                         when (e.type) {
                             PointerEventType.Scroll -> {
                                 val unit = TableEditorSpec.ScrollPerUnit.toPx()
@@ -469,7 +489,21 @@ private fun TableGridBody(
                                 ch.consume()
                             }
                             PointerEventType.Press -> {
+                                if (barHeld || (overBar && drag == null)) {
+                                    // It only scrolls: the selection, an open cell and the focus stay as they are.
+                                    barHeld = e.buttons.isPrimaryPressed
+                                    lastCell = -1 to -1 // a click on a cell before and after is no double click
+                                    continue
+                                }
                                 if (!ctl.enabled) continue
+                                if (ctl.isInOpenCell(p.x, p.y, geo.gutter, geo.header)) {
+                                    // The cell editor's own: it places the cursor, selects text and has its menu. With
+                                    // the cursor placed, ← and → move it, in a cell begun by typing too.
+                                    view.draftByTyping = false
+                                    continue
+                                }
+                                // So is the field that renames a column.
+                                if (ctl.isInNameField(p.x, p.y, geo.gutter, geo.header)) continue
                                 if (view.draft != null) ctl.commit()
                                 if (view.renaming != null) ctl.commitRename()
                                 runCatching { ctl.gridRequester.requestFocus() }
@@ -492,7 +526,7 @@ private fun TableGridBody(
                                 if (!e.buttons.isPrimaryPressed) continue
                                 val border = borderAt(p)
                                 drag = when {
-                                    border >= 0 -> TableDrag(TableDrag.Kind.Resize, border, p.x, geo.w[border])
+                                    border >= 0 -> TableDrag(TableDrag.Kind.Resize, table.columns[border].id, p.x, geo.w[border])
                                     inHeader && inGutter -> { ctl.selectAll(); null }
                                     inHeader -> {
                                         if (double) { ctl.startRename(k); null } else {
@@ -545,14 +579,13 @@ private fun TableGridBody(
                                         TableDrag.Kind.Cells -> if (view.row < table.rowCount) ctl.moveTo(r, k, extend = true)
                                         TableDrag.Kind.Rows -> ctl.selectRows(anchorLine, r)
                                         TableDrag.Kind.Columns -> ctl.selectColumns(anchorLine, k)
-                                        TableDrag.Kind.Resize -> {
-                                            val col = table.columns[d.column]
+                                        TableDrag.Kind.Resize -> if (table.columns.any { it.id == d.column }) {
                                             val min = TableEditorSpec.MinColumnWidth.toPx()
-                                            view.widths[col.id] = max(min, d.startW + p.x - d.startX).toDp()
+                                            view.widths[d.column] = max(min, d.startW + p.x - d.startX).toDp()
                                         }
                                     }
                                 } else {
-                                    resizeHover = borderAt(p) >= 0
+                                    resizeHover = !barHeld && borderAt(p) >= 0
                                 }
                             }
                             PointerEventType.Release -> {
@@ -586,13 +619,13 @@ private fun TableGridBody(
         Box(Modifier.offset(gutterDp, 0.dp).requiredSize(wDp, headerDp).clipToBounds()) {
             TableHeaders(ctl, geo, styles)
         }
-        if (ctl.contentH > ctl.viewportH + 0.5f) {
+        if (ctl.scrollsV) {
             val adapter = remember(ctl) { TableScrollbar(ctl, vertical = true) }
             Box(Modifier.offset(0.dp, headerDp).requiredSize(with(density) { widthPx.toDp() }, hDp)) {
                 Scrollbar(adapter, Orientation.Vertical, Modifier.align(Alignment.CenterEnd))
             }
         }
-        if (ctl.contentW > ctl.viewportW + 0.5f) {
+        if (ctl.scrollsH) {
             val adapter = remember(ctl) { TableScrollbar(ctl, vertical = false) }
             Box(Modifier.offset(gutterDp, headerDp).requiredSize(wDp, hDp)) {
                 Scrollbar(adapter, Orientation.Horizontal, Modifier.align(Alignment.BottomStart))
@@ -846,14 +879,13 @@ private fun TableCellEditor(ctl: TableController, geo: TableGeometry, styles: Ta
         LaunchedEffect(Unit) { runCatching { ctl.editRequester.requestFocus() } }
         val style = styles.of(col.type).copy(color = c.ink, textAlign = if (col.type.align == TableAlign.End) androidx.compose.ui.text.style.TextAlign.End else androidx.compose.ui.text.style.TextAlign.Start)
         Box(
-            Modifier.offset { IntOffset(x, y) }.requiredSize(cw, ch).background(c.surface).padding(horizontal = TableEditorSpec.CellPaddingH),
-            contentAlignment = Alignment.CenterStart,
+            Modifier.offset { IntOffset(x, y) }.requiredSize(cw, ch).background(c.surface),
         ) {
             BasicTextField(
                 draft,
                 onValueChange = { view.draft = it },
                 modifier = Modifier
-                    .fillMaxWidth()
+                    .fillMaxSize()
                     .focusRequester(ctl.editRequester)
                     .onFocusChanged {
                         val was = ctl.editFocused
@@ -866,6 +898,13 @@ private fun TableCellEditor(ctl: TableController, geo: TableGeometry, styles: Ta
                 textStyle = style,
                 singleLine = true,
                 cursorBrush = SolidColor(c.signal),
+                // The field is as large as the cell, so that a press on the cell's padding goes to the text too. The text
+                // is as wide as the room between the paddings: a number stands at its right.
+                decorationBox = { text ->
+                    Box(Modifier.fillMaxSize().padding(horizontal = TableEditorSpec.CellPaddingH), contentAlignment = Alignment.CenterStart) {
+                        Box(Modifier.fillMaxWidth(), propagateMinConstraints = true) { text() }
+                    }
+                },
             )
         }
     }
@@ -944,15 +983,13 @@ private fun TableHeaders(ctl: TableController, geo: TableGeometry, styles: Table
             .drawWithContent {
                 drawContent()
                 outline(0f, 0f, size.width, size.height, TableEditorSpec.ActiveStroke.toPx(), c.signal)
-            }
-            .padding(horizontal = TableEditorSpec.CellPaddingH),
-        contentAlignment = Alignment.CenterStart,
+            },
     ) {
         BasicTextField(
             view.renameDraft,
             onValueChange = { view.renameDraft = it },
             modifier = Modifier
-                .fillMaxWidth()
+                .fillMaxSize()
                 .focusRequester(requester)
                 .onPreviewKeyEvent { e ->
                     if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
@@ -966,6 +1003,12 @@ private fun TableHeaders(ctl: TableController, geo: TableGeometry, styles: Table
             textStyle = styles.plain.copy(color = c.ink),
             singleLine = true,
             cursorBrush = SolidColor(c.signal),
+            // As large as the header's cell, as the cell editor is as large as its cell.
+            decorationBox = { text ->
+                Box(Modifier.fillMaxSize().padding(horizontal = TableEditorSpec.CellPaddingH), contentAlignment = Alignment.CenterStart) {
+                    Box(Modifier.fillMaxWidth(), propagateMinConstraints = true) { text() }
+                }
+            },
         )
     }
 }

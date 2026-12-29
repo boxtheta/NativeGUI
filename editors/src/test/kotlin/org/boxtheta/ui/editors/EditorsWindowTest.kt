@@ -206,6 +206,78 @@ class EditorsWindowTest {
         }
     }
 
+    /** Shift alone, a letter with Option (AltGr on Windows, which AWT reports as Ctrl with Alt) and presses in the open cell. */
+    @Test fun tableEditorTakesAltLettersAndPressesInTheOpenCell() {
+        val state = TableEditorState(TableFixtures.channels)
+        val h = open { Column(Modifier.padding(12.dp)) { TableEditor(state, Modifier.width(700.dp), toolbar = false, statusBar = true) } }
+        fun place(name: String, fromLeft: Int): Point = cell(h, name).screen.let { h.toCanvas(h.window, Point(it.x + fromLeft, it.y + it.height / 2)) }
+        val a2 = place("A2", 9)
+        val behind = place("A2", 150)
+        h.click(cell(h, "A1"))
+        h.modifierDown(KeyEvent.VK_SHIFT, InputEvent.SHIFT_DOWN_MASK)
+        h.key(KeyEvent.VK_DOWN, InputEvent.SHIFT_DOWN_MASK)
+        h.modifierUp(KeyEvent.VK_SHIFT)
+        assertTrue(h.eventually { state.view.selection == TableRange(0, 0, 1, 0) }, "Shift+Down selects two cells: ${state.view.selection}")
+        assertFalse(state.view.editing, "Shift opens no cell")
+
+        h.click(cell(h, "A2"))
+        val alt = InputEvent.ALT_DOWN_MASK or if (KeySystem.current == KeySystem.Windows) InputEvent.CTRL_DOWN_MASK else 0
+        if (KeySystem.current != KeySystem.Other) {
+            h.key(KeyEvent.VK_X, alt, 'ź')
+            assertTrue(h.eventually { state.view.draft?.text == "ź" }, "the letter begins the cell: '${state.view.draft?.text}'")
+            h.key(KeyEvent.VK_L, alt, 'ł')
+            assertTrue(h.eventually { state.view.draft?.text == "źł" }, "and the next is typed into it: '${state.view.draft?.text}'")
+        } else {
+            h.type("zl")
+        }
+        h.click(h.window, a2)
+        assertTrue(h.eventually { state.view.draft?.selection?.start == 0 }, "a press at its left places the cursor there: ${state.view.draft}")
+        h.type("a")
+        h.click(h.window, behind)
+        h.type("b")
+        assertTrue(h.eventually { state.view.draft?.text?.let { it.length == 4 && it.first() == 'a' && it.last() == 'b' } == true }, "typed at both ends: '${state.view.draft?.text}'")
+        assertFalse(state.canUndo, "nothing is committed yet")
+        h.drag(h.window, behind, a2)
+        assertTrue(h.eventually { state.view.draft?.selection?.length == 4 }, "a drag selects the text: ${state.view.draft?.selection}")
+        assertEquals(TableRange(1, 0, 1, 0), state.view.selection)
+        h.click(cell(h, "A3"))
+        assertTrue(h.eventually { !state.view.editing && state.table.cell(1, 0).length == 4 && state.view.row == 2 }, "a press on another cell commits: '${state.table.cell(1, 0)}'")
+    }
+
+    /** The mouse on what lies over the cells: a header's border, the field that renames a column, the scrollbar beside an open cell. */
+    @Test fun tableEditorResizesRenamesAndScrollsWithTheMouse() {
+        val state = TableEditorState(Table(TableFixtures.channelColumns, List(200) { listOf("r$it", "1", "auto", "true") }))
+        val h = open { Column(Modifier.padding(12.dp)) { TableEditor(state, Modifier.width(700.dp), label = "Rows", toolbar = false, statusBar = true, maxVisibleRows = 10) } }
+        val a1 = cell(h, "A1").screen
+        val scale = a1.height / TableEditorSpec.RowHeight.value
+        fun px(dp: Float) = (dp * scale).toInt()
+        fun at(x: Int, y: Int): Point = h.toCanvas(h.window, Point(x, y))
+        val header = a1.y - px(TableEditorSpec.HeaderHeight.value / 2)
+
+        h.drag(h.window, at(a1.x + a1.width, header), at(a1.x + a1.width + px(60f), header), steps = 12)
+        assertTrue(h.eventually { (state.view.widths["name"]?.value ?: 0f) in 217f..223f }, "160 and 60 more: ${state.view.widths["name"]}")
+
+        h.doubleClick(h.window, at(a1.x + px(60f), header))
+        assertTrue(h.eventually { state.view.renaming == 0 }, "a double click renames")
+        Thread.sleep(700) // the next press is no double click
+        h.click(h.window, at(a1.x + px(9f), header))
+        assertTrue(h.eventually { state.view.renaming == 0 && state.view.renameDraft.selection.let { it.start == 0 && it.collapsed } }, "the cursor at its start: ${state.view.renameDraft}")
+        h.type("x")
+        h.key(KeyEvent.VK_ENTER, 0, '\n')
+        assertTrue(h.eventually { state.table.columns[0].name == "xChannel" }, state.table.columns[0].name)
+
+        h.doubleClick(h.window, at(a1.x + px(60f), a1.y + a1.height / 2))
+        assertTrue(h.eventually { state.view.draft?.text == "r0" })
+        h.type("z")
+        val bar = h.await("Rows").screen.let { it.x + it.width } - px(4f)
+        h.drag(h.window, at(bar, a1.y + px(6f)), at(bar - px(80f), a1.y + px(120f)), steps = 12)
+        assertTrue(h.eventually { state.view.scrollY > px(500f) }, "scrolled to ${state.view.scrollY}")
+        assertEquals("r0z", state.view.draft?.text, "the cell is still open")
+        assertEquals(TableRange(0, 0, 0, 0), state.view.selection)
+        h.key(KeyEvent.VK_ENTER, 0, '\n')
+        assertTrue(h.eventually { state.table.cell(0, 0) == "r0z" }, state.table.cell(0, 0))
+    }
+
     // ---- In a dialog ----
 
     @Test fun inADialogWindowEscWithNothingToCancelClosesTheDialog() {

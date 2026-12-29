@@ -341,4 +341,27 @@ class TableKeyboardTest {
         key(Key.Enter)
         assertTrue(h.cell(0, 0).contains("!"))
     }
+
+    @Test fun aCopiedColumnIsPastedWithItsMarkAndItsEmptyEnd() = runComposeUiTest {
+        val h = TableHost(Table(TableFixtures.channelColumns, listOf(listOf("\uFEFFa", "1", "x", "true"), listOf("b", "2", "y", "true"), listOf("", "3", "z", "true"))))
+        showTable(h)
+        focusGrid()
+        key(Key.DirectionDown, Key.ShiftLeft); key(Key.DirectionDown, Key.ShiftLeft)
+        key(Key.C, primaryKey)
+        key(Key.DirectionRight)
+        key(Key.V, primaryKey)
+        assertEquals(listOf("\uFEFFa", "b", ""), h.table.rows.map { it[1] })
+        assertEquals(TableRange(0, 1, 2, 1), h.view.selection)
+    }
+
+    /** As in a window, where AWT reports Shift by itself too, with U+FFFF for its character. */
+    @Test fun shiftHeldForARangeOpensNoCell() = runComposeUiTest {
+        val h = TableHost()
+        showTable(h)
+        focusGrid()
+        assertFalse(awtKey(Key.ShiftLeft, shift = true))
+        awtKey(Key.DirectionDown, shift = true)
+        assertFalse(h.view.editing)
+        assertEquals(TableRange(0, 0, 1, 0), h.view.selection)
+    }
 }

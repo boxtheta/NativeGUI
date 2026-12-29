@@ -1,12 +1,7 @@
 package org.boxtheta.ui.editors
 
-import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEvent
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.isFocused
@@ -105,16 +100,6 @@ class HexKeyboardTest {
         assertEquals(-1, h.view.pendingNibble)
         assertEquals(8, h.bytes.size)
         assertEquals(1, h.state.changedCount)
-    }
-
-    /**
-     * Presses [key] as AWT reports it, with [char] for its character: U+FFFF (`CHAR_UNDEFINED`) for a key that types
-     * none, which the test's own key input never sends. Returns whether anything consumed the press.
-     */
-    @OptIn(InternalComposeUiApi::class)
-    private fun ComposeUiTest.awtKey(key: Key, char: Int = 0xFFFF, shift: Boolean = false): Boolean {
-        val e = KeyEvent(key, KeyEventType.KeyDown, codePoint = char, isShiftPressed = shift)
-        return runOnUiThread { (this as SkikoComposeUiTest).scene.sendKeyEvent(e) }.also { waitForIdle() }
     }
 
     @Test fun aKeyWithoutACharacterTypesNothing() = runComposeUiTest {

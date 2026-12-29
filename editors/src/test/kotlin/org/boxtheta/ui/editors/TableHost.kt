@@ -10,12 +10,14 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.boxtheta.ui.components.Button
 import org.boxtheta.ui.testkit.setBtContent
@@ -42,9 +44,10 @@ fun ComposeUiTest.showTable(
     firstRowNumber: Int = 1,
     maxVisibleRows: Int = TableEditorDefaults.MAX_VISIBLE_ROWS,
     width: Int = 720,
+    rtl: Boolean = false,
 ) {
     setBtContent {
-        CompositionLocalProvider(LocalClipboard provides h.clipboard) {
+        CompositionLocalProvider(LocalClipboard provides h.clipboard, LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {
             Column(Modifier.onKeyEvent { e -> if (e.type == KeyEventType.KeyDown && e.key == Key.Escape) { h.escapesSeen++; true } else false }) {
                 Button("Before", {}, Modifier.testTag("before"))
                 TableEditor(

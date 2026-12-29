@@ -16,7 +16,6 @@ import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.key.utf16CodePoint
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.Clipboard
 import androidx.compose.ui.platform.asAwtTransferable
@@ -24,7 +23,6 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import org.boxtheta.ui.theme.BtPlatform
 import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.StringSelection
 import kotlin.math.max
@@ -65,6 +63,7 @@ internal class TableController(val view: TableEditorView) {
     var clipboard: Clipboard? = null
     var scope: CoroutineScope? = null
     var focusManager: FocusManager? = null
+    var system = KeySystem.current
     val gridRequester = FocusRequester()
     val editRequester = FocusRequester()
 
@@ -92,6 +91,10 @@ internal class TableController(val view: TableEditorView) {
     val contentW: Float get() = if (colX.isEmpty()) 0f else colX.last() + colW.last()
     val maxScrollY: Float get() = max(0f, contentH - viewportH)
     val maxScrollX: Float get() = max(0f, contentW - viewportW)
+
+    /** Whether the table is too high or too wide for its place, so that it has a scrollbar. */
+    val scrollsV: Boolean get() = contentH > viewportH + 0.5f
+    val scrollsH: Boolean get() = contentW > viewportW + 0.5f
     val pageRows: Int get() = max(1, (viewportH / rowPx).toInt() - 1)
 
     fun cellName(row: Int, column: Int) = Table.cellName(row, column, firstRowNumber)
@@ -208,14 +211,16 @@ internal class TableController(val view: TableEditorView) {
 
     // ------------------------------------------------------------------ keys
 
-    private fun isPrimary(e: KeyEvent) = if (BtPlatform.isMac) e.isMetaPressed else e.isCtrlPressed
+    private fun isPrimary(e: KeyEvent) = if (system == KeySystem.Mac) e.isMetaPressed else e.isCtrlPressed
 
     /** Keys on the grid while no cell is being edited. */
     fun onKey(e: KeyEvent): Boolean {
         if (e.type != KeyEventType.KeyDown || !enabled) return false
         val shift = e.isShiftPressed
-        val primary = isPrimary(e)
-        val alt = e.isAltPressed
+        // What AltGr or Option types is typed, and no shortcut.
+        val typing = typesWithAlt(e, system)
+        val primary = isPrimary(e) && !typing
+        val alt = e.isAltPressed && !typing
         val sel = view.selection
         if (view.choiceOpen) return choiceKey(e)
         if (table.columnCount == 0) {
@@ -266,9 +271,8 @@ internal class TableController(val view: TableEditorView) {
             }
         }
         if (!primary && !alt) {
-            val cp = e.utf16CodePoint
-            if (cp >= 0x20 && cp != 0x7F && !Character.isISOControl(cp)) {
-                startEdit(String(Character.toChars(cp)), byTyping = true)
+            typedCharacter(e)?.let {
+                startEdit(String(Character.toChars(it)), byTyping = true)
                 return true
             }
         }
@@ -350,12 +354,26 @@ internal class TableController(val view: TableEditorView) {
         if (e.type != KeyEventType.KeyDown) return false
         if (onEditKey(e)) return true
         val d = view.draft ?: return false
-        if (isPrimary(e) || e.isAltPressed) return false
-        val cp = e.utf16CodePoint
-        if (cp < 0x20 || cp == 0x7F || Character.isISOControl(cp)) return false
-        val t = d.text + String(Character.toChars(cp))
+        if ((isPrimary(e) || e.isAltPressed) && !typesWithAlt(e, system)) return false
+        val t = d.text + String(Character.toChars(typedCharacter(e) ?: return false))
         view.draft = TextFieldValue(t, TextRange(t.length))
         return true
+    }
+
+    /** Whether [x], [y], in px from the grid's corner, is in the cell that is being edited, below the header and beside the gutter. */
+    fun isInOpenCell(x: Float, y: Float, gutter: Float, header: Float): Boolean {
+        if (view.draft == null || view.column !in colX.indices || x < gutter || y < header) return false
+        val left = gutter + colX[view.column] - view.scrollX
+        val top = header + view.row * rowPx - view.scrollY
+        return x >= left && x < left + colW[view.column] && y >= top && y < top + rowPx
+    }
+
+    /** Whether [x], [y], in px from the grid's corner, is in the field that renames a column, in the header and beside the gutter. */
+    fun isInNameField(x: Float, y: Float, gutter: Float, header: Float): Boolean {
+        val k = view.renaming ?: return false
+        if (k !in colX.indices || x < gutter || y >= header) return false
+        val left = gutter + colX[k] - view.scrollX
+        return x >= left && x < left + colW[k]
     }
 
     fun commit() {

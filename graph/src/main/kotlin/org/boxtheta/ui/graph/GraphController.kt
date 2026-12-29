@@ -25,6 +25,7 @@ import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.utf16CodePoint
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerEvent
 import androidx.compose.ui.input.pointer.PointerEventType
@@ -47,6 +48,7 @@ import kotlinx.coroutines.launch
 import org.boxtheta.ui.theme.BtPlatform
 import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.StringSelection
+import java.awt.event.KeyEvent.CHAR_UNDEFINED
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -132,6 +134,8 @@ internal class GraphController(
     var hasCustomContent: Boolean = false
     var density: Float = 1f
     var focusManager: FocusManager? = null
+    var onMac = BtPlatform.isMac
+    var onWindows = System.getProperty("os.name").startsWith("Windows")
     var snapToGrid: Boolean = true
     var onUndo: (() -> Boolean)? = null
     var onRedo: (() -> Boolean)? = null
@@ -863,7 +867,11 @@ internal class GraphController(
         return canvasKey(e)
     }
 
-    private fun isPrimary(e: KeyEvent): Boolean = if (BtPlatform.isMac) e.isMetaPressed else e.isCtrlPressed
+    private fun isPrimary(e: KeyEvent): Boolean = if (onMac) e.isMetaPressed else e.isCtrlPressed
+
+    /** Windows reports AltGr as Ctrl with Alt. What types a sign with them (ź is AltGr+X on a Polish keyboard) is no shortcut. */
+    private fun typesWithAltGr(e: KeyEvent): Boolean = onWindows && e.isCtrlPressed && e.isAltPressed &&
+        e.utf16CodePoint.let { it != CHAR_UNDEFINED.code && !Character.isISOControl(it) }
 
     private fun direction(key: Key): Pair<Int, Int>? = when (key) {
         Key.DirectionLeft -> -1 to 0
@@ -893,6 +901,7 @@ internal class GraphController(
 
     /** Commands that work wherever the cursor is (shortcuts with the primary modifier, and a few letters). */
     private fun commandKey(e: KeyEvent): Boolean {
+        if (typesWithAltGr(e)) return false
         val primary = isPrimary(e)
         when {
             primary && e.key == Key.Z -> if (e.isShiftPressed) redo() else undo()
