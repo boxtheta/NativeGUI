@@ -74,6 +74,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.boxtheta.ui.components.primitives.revealItem
 import org.boxtheta.ui.testkit.BtSceneRoot
+import org.boxtheta.ui.testkit.MenuKey
 import org.boxtheta.ui.testkit.setBtContent
 import org.boxtheta.ui.theme.BtColorTokens
 import org.boxtheta.ui.theme.BtText
@@ -417,7 +418,7 @@ class ListViewTest {
         waitForIdle()
         assertEquals(listOf("menu 4"), app.told(), "it is selected as it is")
 
-        press(Key.Menu)
+        press(MenuKey)
         onNode(isRoot()).performKeyInput { withKeyDown(Key.ShiftLeft) { pressKey(Key.F10) } }
         waitForIdle()
         assertEquals(listOf("menu 4", "menu 4"), app.told())
@@ -427,7 +428,7 @@ class ListViewTest {
         app.selected = null
         runOnIdle { app.state.requestScrollToItem(50) }
         waitForIdle()
-        press(Key.Menu)
+        press(MenuKey)
         assertEquals(listOf("select 0 ContextMenu", "menu 0"), app.told())
         assertEquals("row 0", shown().first())
         assertEquals(row("row 0").fetchSemanticsNode().boundsInWindow.bottomLeft, app.places.last())
@@ -485,7 +486,7 @@ class ListViewTest {
         val app = App()
         setBtContent { Numbers(app, 5, isSelectable = { false }) }
         list().requestFocus()
-        press(Key.DirectionDown, Key.MoveEnd, Key.Enter, Key.Menu)
+        press(Key.DirectionDown, Key.MoveEnd, Key.Enter, MenuKey)
         assertEquals(emptyList(), app.told())
     }
 
@@ -600,7 +601,7 @@ class ListViewTest {
         waitForIdle()
         onNodeWithText("Nothing here").assertExists()
         list().assertIsFocused()
-        press(Key.DirectionDown, Key.Menu)
+        press(Key.DirectionDown, MenuKey)
         assertEquals(emptyList(), app.told())
         assertEquals(BtColorTokens.light.focus, pixel(1f, 100f), "the focus is shown on the list")
         count = 3
@@ -828,7 +829,7 @@ class ListViewTest {
         val count = mutableIntStateOf(100)
         shrinking(app, count, { _, _ -> count.intValue = 5 })
         list().requestFocus()
-        press(Key.Menu)
+        press(MenuKey)
         assertEquals(listOf("select 99 ContextMenu"), app.told(), "no menu of a row that is not there any more")
 
         count.intValue = 10

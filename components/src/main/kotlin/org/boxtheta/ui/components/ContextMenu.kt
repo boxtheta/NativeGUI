@@ -14,9 +14,11 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.nativeKeyCode
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventType
@@ -40,6 +42,7 @@ import org.boxtheta.ui.components.primitives.OverlayDismissReason
 import org.boxtheta.ui.components.primitives.PositionedOverlay
 import org.boxtheta.ui.components.primitives.rememberRovingFocusState
 import org.boxtheta.ui.theme.BtSpace
+import java.awt.event.KeyEvent as AwtKeyEvent
 
 /** ContextMenu values without a token (bundle.js `ContextMenu`). */
 private object ContextMenuSpec {
@@ -70,14 +73,26 @@ private class ContextMenuPositionProvider(private val position: IntOffset, priva
 }
 
 /**
+ * Whether this is the key that asks for a context menu: the Menu key, or Shift+F10. It is so for going down and for going
+ * up, and whatever other modifiers are held. For a menu of the application's own; the components of the library ask the
+ * same.
+ *
+ * Compose's `Key.Menu` alone does not do: on the desktop the Menu key comes as `Key(KeyEvent.VK_CONTEXT_MENU)`, the code
+ * that Java has for it, which `Key.Menu` does not have. Both are taken here.
+ */
+public val KeyEvent.isContextMenuKey: Boolean
+    get() = key.nativeKeyCode == AwtKeyEvent.VK_CONTEXT_MENU || key == Key.Menu || (key == Key.F10 && isShiftPressed)
+
+/**
  * The [Menu] list opened at a point, placed by the app: at [position] (window coordinates; CSS px are dp)
  * while it is non-null, closed while it is null. The point is the menu's top-left corner; in a right-to-left layout
  * its top-right one, and the menu opens to the left of the pointer. This is how a row of a [TreeView] or [DataTable]
  * opens it from its own handler (convert their pixel positions with `LocalDensity`). [onClose] asks the owner to set
  * [position] to null: after Esc, Tab, a click outside, a window resize or a chosen item.
  *
- * [items] are the same as [Menu]'s; a chosen item runs its own `onSelect`, then [onSelect] with its id. The
- * menu stays 4 px inside the window, takes focus on its first enabled item, and the focus the window had
+ * [items] are the same as [Menu]'s; when one is chosen the menu closes, then its own `onSelect` runs and [onSelect] with
+ * its id. So [onClose] comes before them: what the menu was opened for has to outlast it, if they go by that. The menu
+ * stays 4 px inside the window, takes focus on its first enabled item, and the focus the window had
  * is back where it was when it closes. ↑/↓ move and wrap over disabled items, Home/End go to the first/last,
  * Enter or Space choose. [label] names it for assistive technology. Use it as a shortcut only: every item
  * must also be reachable from a visible control.
@@ -138,8 +153,7 @@ public fun ContextMenu(
                 }
             }
             .onKeyEvent { e ->
-                val opens = e.type == KeyEventType.KeyDown && (e.key == Key.Menu || (e.key == Key.F10 && e.isShiftPressed))
-                if (!opens) return@onKeyEvent false
+                if (e.type != KeyEventType.KeyDown || !e.isContextMenuKey) return@onKeyEvent false
                 val c = coordinates[0]
                 val bounds = if (c != null && c.isAttached) c.boundsInWindow() else null
                 openAt(if (bounds != null) Offset(if (rtl) bounds.right else bounds.left, bounds.bottom) else Offset.Zero)
@@ -183,9 +197,10 @@ private fun ContextMenuList(
 
     fun activate(action: MenuItem.Action) {
         if (!action.enabled) return
+        // Closed first, as MenuBar does it: what is chosen may not return for long (a FileDialog), and may open this menu again.
+        close()
         action.onSelect?.invoke()
         onSelect(action.id)
-        close()
     }
 
     val at = position ?: DpOffset.Zero

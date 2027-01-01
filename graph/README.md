@@ -139,7 +139,7 @@ Read-only shows the same graph with no editing; fields are read-only. Disabled i
 
 ## Keyboard
 
-The canvas is one Tab stop. A keyboard cursor moves over nodes and, inside a node, over its ports and fields; selection follows the cursor unless Cmd (Ctrl off macOS) is held.
+The canvas is one Tab stop. A keyboard cursor moves over nodes and, inside a node, over its ports and fields; selection follows the cursor unless Cmd (Ctrl off macOS) is held. With Alt held too (Option on macOS), a letter or a zoom key with Cmd or Ctrl is no shortcut: the key goes on to the parent. Windows reports AltGr so.
 
 | Key | Where | Does |
 | --- | --- | --- |

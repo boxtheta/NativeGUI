@@ -18,9 +18,12 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
@@ -147,6 +150,38 @@ class MenuTest {
         item("Datasheet (PDF)").press(Key.Spacebar)
         waitForIdle()
         assertEquals(listOf("item:pdf", "pdf"), log.selected)
+        trigger().assertIsFocused()
+    }
+
+    @Test fun aChosenItemRunsAfterTheMenuHasClosed() = runComposeUiTest {
+        val told = mutableListOf<String>()
+        setBtContent {
+            Box(Modifier.fillMaxSize()) {
+                Menu("Export", listOf(MenuItem.Action("pdf", "Datasheet", onSelect = { told += "item" })), onSelect = { told += "menu $it" }, onOpenChange = { told += "open $it" })
+            }
+        }
+        openWithKey(Key.Enter)
+        item("Datasheet").press(Key.Enter)
+        waitForIdle()
+        assertEquals(listOf("open true", "open false", "item", "menu pdf"), told)
+    }
+
+    @Test fun aDialogThatAChosenItemOpensHasTheFocus() = runComposeUiTest {
+        var asks by mutableStateOf(false)
+        setBtContent {
+            Box(Modifier.fillMaxSize()) {
+                Menu("Export", listOf(MenuItem.Action("ask", "Ask", onSelect = { asks = true })))
+                Dialog("Really?", open = asks, onClose = { asks = false }, actions = { Button("Yes", { asks = false }, Modifier.testTag("yes")) }) { }
+            }
+        }
+        openWithKey(Key.Enter)
+        item("Ask").press(Key.Enter)
+        waitForIdle()
+        item("Ask").assertDoesNotExist()
+        onNode(isFocused() and hasClickAction() and hasAnyAncestor(isRoot() and hasAnyDescendant(hasTestTag("yes")))).assertExists()
+        onNode(hasTestTag("yes")).press(Key.Escape)
+        waitForIdle()
+        onNode(hasTestTag("yes")).assertDoesNotExist()
         trigger().assertIsFocused()
     }
 

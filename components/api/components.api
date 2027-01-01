@@ -143,6 +143,7 @@ public final class org/boxtheta/ui/components/ComboboxKt {
 public final class org/boxtheta/ui/components/ContextMenuKt {
 	public static final fun ContextMenu--jowfBo (Ljava/util/List;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Landroidx/compose/ui/unit/DpOffset;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 	public static final fun ContextMenu-T60SxPE (Ljava/util/List;Landroidx/compose/ui/unit/DpOffset;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun isContextMenuKey-ZmokQxo (Ljava/lang/Object;)Z
 }
 
 public final class org/boxtheta/ui/components/DataTableColumn {

@@ -21,6 +21,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.v2.runComposeUiTest
+import org.boxtheta.ui.testkit.MenuKey
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -338,7 +339,7 @@ class GraphEditingTest {
         showEditor(h)
         canvas().requestFocus()
         press(Key.DirectionRight) // c1
-        press(Key.Menu)
+        press(MenuKey)
         onNode(hasText(GraphMenuText.COPY)).assertExists()
         onNode(hasText(GraphMenuText.COPY)).performClick()
         waitForIdle()

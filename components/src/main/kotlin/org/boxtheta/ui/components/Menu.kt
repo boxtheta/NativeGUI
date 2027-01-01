@@ -74,7 +74,8 @@ import org.boxtheta.ui.theme.btFocusVisibility
 public sealed interface MenuItem {
     /**
      * An action row: [label], an optional [shortcut] shown as a key cap, [danger] for destructive actions
-     * (`fault` text), [enabled] false to dim and skip it, and an [onSelect] called before the menu's own.
+     * (`fault` text), [enabled] false to dim and skip it, and an [onSelect] called once the menu has closed, before the
+     * menu's own.
      */
     @Immutable
     public data class Action(
@@ -94,8 +95,8 @@ public sealed interface MenuItem {
      * a right chevron instead of a shortcut; → or Enter or Space opens it on its first enabled item, the pointer
      * opens it on entering the row (no delay, as in the menu bar); ← or Esc closes that level only and puts focus
      * back on the row. In a right-to-left layout it opens to the left, and the chevron and the two arrow keys turn
-     * round. An action chosen in it runs as one of the menu's own: its `onSelect`, then the menu's `onSelect` with its
-     * id, and the whole menu closes. [enabled] false dims it and the keyboard skips it.
+     * round. An action chosen in it runs as one of the menu's own: the whole menu closes, then its `onSelect` runs and the
+     * menu's `onSelect` with its id. [enabled] false dims it and the keyboard skips it.
      */
     @Immutable
     public data class Submenu(
@@ -138,8 +139,9 @@ private enum class OpenFocus { None, First, Last }
 /**
  * A button labelled [label] that opens a list of actions [items] (the ARIA menu pattern), for secondary
  * actions. Click, Enter, Space or ↓ open it and focus the first enabled item (↑ the last); ↑/↓ move and wrap,
- * skipping disabled items; Home/End go to the first/last; Enter or Space (or a click) activate an item:
- * its own `onSelect`, then [onSelect] with its id, then the menu closes and focus returns to the trigger.
+ * skipping disabled items; Home/End go to the first/last; Enter or Space (or a click) activate an item: the menu
+ * closes ([onOpenChange]), then the item's own `onSelect` runs and [onSelect] with its id, and focus returns to the
+ * trigger. So what is chosen may open a dialog and wait for it: the menu is not in the way behind it.
  * Esc closes and returns focus; Tab closes and moves on from the trigger; a click outside closes. Controlled
  * with [open] and [onOpenChange]; uncontrolled when [open] is null. The list opens under the menu's box,
  * aligned to its [align] edge, on `surface-raised` with `shadow-overlay`; the trigger is a [Button] of
@@ -190,9 +192,10 @@ public fun Menu(
 
     fun activate(action: MenuItem.Action) {
         if (!action.enabled) return
+        // Closed first, as MenuBar does it: what is chosen may not return for long (a FileDialog), and may open this menu again.
+        close()
         action.onSelect?.invoke()
         onSelect(action.id)
-        close()
     }
 
     Box(modifier.btProbe("bt-menu")) {

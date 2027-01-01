@@ -103,10 +103,11 @@ object GalleryPages {
         org.boxtheta.ui.gallery.pages.PopoverPage,
         org.boxtheta.ui.gallery.pages.TerminalPage,
         // GraphEditor and JsonGraphEditor (src/graph/kotlin GraphPages.kt), then HexEditor and TableEditor
-        // (src/editors/kotlin EditorsPages.kt). The kiosk gallery (kiosk/) compiles this file without the graph and
-        // editors modules and supplies empty lists instead.
+        // (src/editors/kotlin EditorsPages.kt), then the charts (src/charts/kotlin ChartsPages.kt). The kiosk gallery
+        // (kiosk/) compiles this file without the graph, editors and charts modules and supplies empty lists instead.
         *graphPages.toTypedArray(),
         *editorsPages.toTypedArray(),
+        *chartsPages.toTypedArray(),
         org.boxtheta.ui.gallery.pages.OnScreenKeyboardPage,
         org.boxtheta.ui.gallery.pages.WindowPage,
         // Dock (src/multiwindow/kotlin MultiWindowPages.kt): its floating windows are windows of their own. The kiosk
@@ -126,12 +127,12 @@ object GalleryPages {
      * leaves them out of `geometry.json`, so `tools/compare` neither compares them nor lists them as missing a
      * reference; GalleryPagesTest does not look for their `preview.html`; the gallery labels their first section
      * as having no browser reference. Keep this list short: a component that gains a web preview leaves it. The
-     * graph pages (GraphEditor, JsonGraphEditor) and the multi-window pages (Dock) are all on it (the kiosk gallery
-     * has none).
+     * graph pages (GraphEditor, JsonGraphEditor), the charts pages and the multi-window pages (Dock) are all on it (the
+     * kiosk gallery has none).
      */
     val withoutBrowserReference: Set<String> =
         setOf("HexEditor", "TableEditor", "OnScreenKeyboard", "Window", "Responsive", "ScrollArea", "ListView", "RightToLeft") + graphPages.map { it.name } +
-            multiWindowPages.map { it.name }
+            chartsPages.map { it.name } + multiWindowPages.map { it.name }
 
     fun hasBrowserReference(page: GalleryPage): Boolean = page.name !in withoutBrowserReference
 

@@ -133,6 +133,46 @@ class GraphFramesAndViewTest {
         assertEquals(GraphPoint(64f, 350f), f.position)
     }
 
+    /**
+     * The cursor over a frame's edge comes and goes with the pointer. A press that is made before the next frame is drawn
+     * counts all the same, whether the cursor comes with that frame or goes.
+     */
+    @Test fun aPressCountsWhileTheCursorOfAnEdgeComesOrGoes() {
+        val edge = Offset(284f, 430f)
+        val header = Offset(100f, 344f)
+        val away = Offset(700f, 560f)
+        for (isDrawn in listOf(true, false)) for ((from, before) in listOf(edge to away, header to edge, header to away)) runComposeUiTest {
+            val h = Harness(framed())
+            showEditor(h)
+            mainClock.autoAdvance = isDrawn
+            // One call for each step: what the one before it changed is composed by then, or only while the button is held.
+            for (step in listOf<MouseInjectionScope.() -> Unit>(
+                { moveTo(before) }, { moveTo(from) }, { press() }, { moveTo(from + Offset(20f, 20f)) }, { moveTo(from + Offset(40f, 40f)) }, { release() },
+            )) canvas().performMouseInput(step)
+            mainClock.autoAdvance = true
+            waitForIdle()
+            val f = h.graph.frame("f1")!!
+            val case = "from $before to $from, ${if (isDrawn) "drawn" else "not drawn"} before the press"
+            if (from == edge) assertEquals(300f, f.width, case) else assertEquals(GraphPoint(64f, 370f), f.position, case)
+        }
+    }
+
+    @Test fun aButtonOverTheEdgeOfAFrameIsPressed() = runComposeUiTest {
+        val h = Harness(framed())
+        showEditor(h)
+        val zoomIn = onNodeWithContentDescription(GraphMenuText.ZOOM_IN, useUnmergedTree = true)
+        val at = zoomIn.fetchSemanticsNode().boundsInRoot.center - canvas().fetchSemanticsNode().boundsInRoot.topLeft
+        runOnIdle { h.viewport.pan = at - Offset(284f, 430f) } // the right edge of the frame runs under the middle of the button
+        waitForIdle()
+        canvas().performMouseInput { moveTo(at - Offset(0f, 60f)) }
+        canvas().performMouseInput { moveTo(at) }
+        canvas().performMouseInput { press() }
+        canvas().performMouseInput { release() }
+        waitForIdle()
+        assertTrue(h.viewport.zoom > 1f, "zoom ${h.viewport.zoom}")
+        assertTrue(h.edits.isEmpty())
+    }
+
     @Test fun clickingTheFrameBodyIsTheCanvasAndDoubleClickingTheHeaderRenames() = runComposeUiTest {
         val h = Harness(framed())
         showEditor(h)

@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import org.boxtheta.ui.components.primitives.btProbe
 import org.boxtheta.ui.testkit.BtPicture
 import org.boxtheta.ui.testkit.BtSceneInput
+import org.boxtheta.ui.testkit.MenuKey
 import org.boxtheta.ui.testkit.mirrorComparison
 import org.boxtheta.ui.testkit.renderAtDensities
 import org.boxtheta.ui.testkit.setBtContent
@@ -347,10 +348,10 @@ class RightToLeftLayoutTest {
         }
         val body = onNode(isFocusable() and hasAnyAncestor(hasTestTag("t")) and !hasText("NAME"))
         body.requestFocus()
-        body.performKeyInput { pressKey(Key.Menu) }
+        body.performKeyInput { pressKey(MenuKey) }
         for (tag in listOf("tree", "list")) {
             onNodeWithTag(tag).requestFocus()
-            key(tag, Key.Menu)
+            key(tag, MenuKey)
         }
         waitForIdle()
         val right = onNodeWithTag("t").getBoundsInRoot().right.value * density.density

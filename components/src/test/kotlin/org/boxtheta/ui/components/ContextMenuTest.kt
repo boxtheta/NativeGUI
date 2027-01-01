@@ -17,6 +17,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.pointer.PointerKeyboardModifiers
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.WindowInfo
@@ -35,6 +36,7 @@ import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performKeyPress
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
@@ -45,9 +47,15 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import org.boxtheta.ui.testkit.BtRenderer
+import org.boxtheta.ui.testkit.MenuKey
+import org.boxtheta.ui.testkit.pressFromAwt
 import org.boxtheta.ui.testkit.setBtContent
+import java.awt.event.InputEvent
+import java.awt.event.KeyEvent as AwtKeyEvent
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalTestApi::class)
@@ -89,7 +97,7 @@ class ContextMenuTest {
 
     private fun ComposeUiTest.openFromKeyboard() {
         regionNode().requestFocus()
-        regionNode().press(Key.Menu)
+        regionNode().press(MenuKey)
         waitForIdle()
     }
 
@@ -112,6 +120,27 @@ class ContextMenuTest {
         val bounds = menu().getBoundsInRoot()
         assertEquals(16f, bounds.left.value, 0.5f)
         assertEquals(16f + 180f, bounds.top.value, 0.5f)
+    }
+
+    @Test fun theMenuKeyIsKnownByTheCodeJavaSendsAndByComposesOwn() = runComposeUiTest {
+        // As it comes from a window, through Compose's own conversion.
+        val pressed = pressFromAwt(AwtKeyEvent.VK_CONTEXT_MENU)
+        assertNotEquals(Key.Menu, pressed.key, "if they are the same one day, the library need not tell them apart")
+        assertTrue(pressed.isContextMenuKey)
+        assertTrue(pressFromAwt(AwtKeyEvent.VK_F10, InputEvent.SHIFT_DOWN_MASK).isContextMenuKey)
+        assertFalse(pressFromAwt(AwtKeyEvent.VK_F10).isContextMenuKey)
+        assertFalse(pressFromAwt(AwtKeyEvent.VK_M).isContextMenuKey)
+
+        region()
+        regionNode().requestFocus()
+        regionNode().performKeyPress(pressed)
+        waitForIdle()
+        item("New node").assertIsFocused()
+        item("New node").press(Key.Escape)
+        menu().assertDoesNotExist()
+        regionNode().press(Key.Menu)
+        waitForIdle()
+        item("New node").assertIsFocused()
     }
 
     @Test fun shiftF10Opens() = runComposeUiTest {
@@ -238,6 +267,25 @@ class ContextMenuTest {
         item("New node").press(Key.Escape)
         waitForIdle()
         assertEquals(1, log.closes)
+        menu().assertDoesNotExist()
+    }
+
+    @Test fun aChosenItemRunsAfterTheMenuHasClosedAndMayOpenItAgain() = runComposeUiTest {
+        var position by mutableStateOf<DpOffset?>(DpOffset(50.dp, 60.dp))
+        val told = mutableListOf<String>()
+        val more = MenuItem.Action("more", "More", onSelect = { told += "item"; if (told.size < 4) position = DpOffset(200.dp, 60.dp) })
+        setBtContent {
+            Box(Modifier.fillMaxSize()) {
+                ContextMenu(listOf(more), position = position, onClose = { told += "close"; position = null }, onSelect = { told += "menu $it" })
+            }
+        }
+        item("More").performClick()
+        waitForIdle()
+        assertEquals(listOf("close", "item", "menu more"), told)
+        assertEquals(200f, menu().getBoundsInRoot().left.value, 0.5f) // it is open where the item wanted it
+        item("More").press(Key.Enter)
+        waitForIdle()
+        assertEquals(listOf("close", "item", "menu more"), told.drop(3))
         menu().assertDoesNotExist()
     }
 

@@ -1,6 +1,57 @@
 # Changes
 
-Versions of `org.boxtheta:ui-theme`, `ui-components`, `ui-terminal`, `ui-editors` and `ui-graph`, the newest first.
+Versions of `org.boxtheta:ui-theme`, `ui-components`, `ui-terminal`, `ui-editors`, `ui-graph` and `ui-charts`, the newest first.
+
+## 0.6.0 (2027-01-01)
+
+A new module for charts, and mends of the menus, the Menu key and the editors' keys. Most applications have nothing to change: what to look at stands in
+"To upgrade from 0.5.2" below.
+
+### New
+
+- **Module `ui-charts`**, for charts of data (`charts/README.md`):
+  - `LineChart`: curves of a table or a million measured values. Where several values share a column of pixels, the line is their mean, and a band behind it
+    reaches from the lowest to the highest, so that no peak is lost.
+  - `ChartStack`: charts one below the other over the same x axis, such as a file's addresses, with one marker, one chosen range and one zoom, and with what
+    an analysis found marked above them. Lines, or areas that add up.
+  - `Histogram`: a bar for each value, linear or logarithmic.
+  - `HeatMap`: a table with two axes, each cell in a shade of its value.
+  - All of them work with the pointer and with the keyboard, have a place for the application's context menu, are read out by a screen reader, and say when
+    they are empty, still at work or have failed.
+- **`ui-theme`:** four colours for the lines of a chart, `series1` to `series4`. They keep apart for people who do not tell red from green, on both grounds.
+- **`KeyEvent.isContextMenuKey`:** true for the Menu key and for Shift+F10, for an application that opens a menu of its own by key.
+
+### Mended
+
+- **The Menu key opens the context menus.** In a real window it did nothing: Java reports it under another code than Compose's `Key.Menu`, which the library
+  waited for. Shift+F10 always worked. This concerns `ContextMenu`, `DataTable`, `DescriptionList`, `DockLayout`, `ListView`, `TreeView` and `GraphEditor`.
+- **`Menu`, `ContextMenu`: the menu closes first, and then what was chosen runs**, as in the menu bar. Before, it closed only when that had returned, so it
+  stayed in the window behind a system dialog (`FileDialog`) until the dialog was answered. A choice can now also open the same menu again, at another place.
+- **`TableEditor`, `HexEditor`, `GraphEditor`: Alt with Ctrl and a letter is no longer taken for Ctrl with that letter.** Windows reports AltGr as Ctrl with
+  Alt. Since 0.5.2 a letter that types a sign with AltGr was typing, but one that types nothing was still a shortcut: on a German keyboard AltGr+X cut the
+  selected cell. Now none of their letters is a shortcut while Alt is held, on any system (Cmd+Option on macOS as well), nor are the graph editor's zoom
+  keys with Cmd or Ctrl (AltGr+0 types } on a German keyboard, and zoomed to 100 %). The arrows keep what they do with Alt.
+- **`GraphEditor`:** a zoom button that lies over the edge of a frame can be pressed. Before, the press was lost, as was a drag that began in the moment
+  in which the pointer left such an edge.
+
+### To upgrade from 0.5.2
+
+- **A `Menu` or `ContextMenu` whose closing clears something:** `onClose` of a `ContextMenu`, and `onOpenChange(false)` of a `Menu`, now come before the
+  item's `onSelect` and the menu's, not after. If `onClose` clears what the menu was opened for and `onSelect` reads it, it is gone by then: let the items
+  take it with them when the menu opens, or clear only the position. The compiler does not find these places. A pause before a dialog (`yield()`) is no
+  longer needed, and does no harm.
+- **Colours of your own:** the constructor of `BtColors` has four more parameters, `series1` to `series4`, and none of them has a default. An application
+  that makes a `BtColors` itself has to give them and to be compiled again. This is the only thing that was changed or removed in the API: everything else
+  that was compiled against 0.5.2 runs with 0.6.0.
+- **Keys of your own:** an application that compares with `Key.Menu` has the same fault as the library had, and can ask `isContextMenuKey` instead. A
+  shortcut of its own with Ctrl+Alt or Cmd+Option and a letter now also works while one of the three editors has the focus, which took the key before.
+- **The pointer over a `GraphEditor`** is always the editor's own: the arrow, or the one for an edge. Before, one that the application had set around the
+  editor showed there.
+
+### Known gaps
+
+- The x axis of a chart is linear only, and the y axis does not zoom.
+- Tested on macOS, Linux and Windows. The charts were tried by hand on macOS alone, without a trackpad's pinch and without a screen reader.
 
 ## 0.5.2 (2026-12-29)
 

@@ -53,7 +53,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -694,7 +693,7 @@ private fun DockTab(
                 if (e.type != KeyEventType.KeyDown) return@onKeyEvent false
                 when {
                     e.key == Key.Delete && panel.closable -> { state.close(panel.id); true }
-                    e.key == Key.Menu || (e.key == Key.F10 && e.isShiftPressed) -> { menuAtCorner(); true }
+                    e.isContextMenuKey -> { menuAtCorner(); true }
                     else -> false
                 }
             }

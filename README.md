@@ -19,7 +19,7 @@ Plugin Portal. `settings.gradle.kts` (and `build-logic/settings.gradle.kts`) dec
 
 Modules: `theme` (tokens, fonts, `BtTheme`), `components` (the components), `terminal` (Terminal, on JetBrains
 JediTerm), `editors` (HexEditor and TableEditor), `graph` (GraphEditor, a node graph editor; its document format is
-read and written with asnkit's JVM runtime), `testkit` (headless renderer, test host), `gallery` (the gallery,
+read and written with asnkit's JVM runtime), `charts` (LineChart, ChartStack, Histogram and HeatMap), `testkit` (headless renderer, test host), `gallery` (the gallery,
 `./gradlew screenshots` and `./gradlew splitScreenshots`).
 
 `design-system/` holds the design system the library implements: `tokens.json` and the fonts, from which
@@ -56,7 +56,8 @@ Rectangular clipping and scrolling containers do clip it. JediTerm comes from Je
 The `graph` module is a node graph editor for visual scripting (spec: `graph/README.md`; its document format:
 `graph/schema/boxtheta-graph.asn`).
 The `editors` module has a hex editor for bytes held in memory and a spreadsheet-like table editor of typed text
-cells with CSV import and export (spec: `editors/README.md`). On-screen numeric and text keyboards for touch panels
+cells with CSV import and export (spec: `editors/README.md`). The `charts` module draws data: lines and areas over a shared axis, bars, and tables in shades (spec:
+`charts/README.md`). On-screen numeric and text keyboards for touch panels
 are in `components` (spec: `components/OnScreenKeyboard.md`). Windows with a BoxTheta title bar and
 menu bar (`BtWindow`, `BtDialogWindow`; native frame and system menu bar on macOS, where `ApplicationMenuBar` keeps the
 application's menus there for windows that have none) are in `components` (spec:
@@ -86,12 +87,15 @@ repositories {
 }
 
 dependencies {
-    implementation("org.boxtheta:ui-components:0.5.2") // brings ui-theme
-    implementation("org.boxtheta:ui-terminal:0.5.2")   // optional
-    implementation("org.boxtheta:ui-editors:0.5.2")    // optional: HexEditor, TableEditor
-    implementation("org.boxtheta:ui-graph:0.5.2")      // optional: GraphEditor
+    implementation("org.boxtheta:ui-components:0.6.0") // brings ui-theme
+    implementation("org.boxtheta:ui-terminal:0.6.0")   // optional
+    implementation("org.boxtheta:ui-editors:0.6.0")    // optional: HexEditor, TableEditor
+    implementation("org.boxtheta:ui-graph:0.6.0")      // optional: GraphEditor
+    implementation("org.boxtheta:ui-charts:0.6.0")     // optional: LineChart, ChartStack, Histogram, HeatMap
 }
 ```
+
+`ui-charts` (the `charts` module) is there from 0.6.0 on. It needs nothing but the components.
 
 `ui-graph` (the `graph` module) is on Maven Central from 0.5.1 on: 0.1.0 was released without it. It brings
 asnkit's JVM runtime, `org.boxtheta:asnkitrt`, which is on Maven Central too.
@@ -172,7 +176,7 @@ BtLanguage.current = "de"   // a BCP 47 tag; at the start or at any time after, 
 The library does not go by the system's language by itself: an application without a translation would come out in two languages. What a
 translation lacks is shown in English. The library comes with English and Polish.
 
-**To translate it,** put a file for the language beside `en.json` in `src/main/texts/` of `components`, `editors`, `graph` and `terminal`: `de.json`,
+**To translate it,** put a file for the language beside `en.json` in `src/main/texts/` of `components`, `editors`, `graph`, `charts` and `terminal`: `de.json`,
 with the same keys. Values in braces (`{title}`) stay as they are; a text that goes by a number has a form for each case the language tells apart
 (`one`, `few`, `many`, `other`, … as Unicode's CLDR names them); a key with `@` before it is a note for whoever translates. The build fails when a
 translation has a key or a value in braces that English does not have, and says how much is missing. An application can also bring a language
@@ -191,7 +195,7 @@ CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) { �
 
 The components are mirrored then, and values keep their direction: numbers, units, paths and code read from left to right. A value inside a sentence is
 the application's to mark, with U+2066 before it and U+2069 after it, or `40 °C` in a Hebrew sentence is shown as `C° 40`. The editors and the graph
-are not mirrored.
+are not mirrored; of a chart the title is, and its axes run from left to right.
 
 **In the library's own code** a word on screen comes from `Texts`, which the build makes of `en.json` (`boxtheta.texts` in `build-logic`):
 `Texts.dock.closePanel(title = …)`. Ask for it when it is shown, and keep none in a `val` or in `remember`, or it stays in the old language. Errors for

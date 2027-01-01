@@ -13,7 +13,7 @@ plugins {
 
 group = "org.boxtheta"
 // Raised for every publish: Maven Central (like any Maven repository here) does not let a published version be replaced.
-version = "0.5.2"
+version = "0.6.0"
 
 kotlin {
     jvmToolchain(BtVersions.JDK)

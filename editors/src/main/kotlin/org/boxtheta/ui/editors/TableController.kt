@@ -224,20 +224,23 @@ internal class TableController(val view: TableEditorView) {
         val sel = view.selection
         if (view.choiceOpen) return choiceKey(e)
         if (table.columnCount == 0) {
-            if (primary && e.key == Key.Z) return if (shift) redo() else undo()
+            if (primary && !alt && e.key == Key.Z) return if (shift) redo() else undo()
             return false
         }
         if (alt && !primary) when (e.key) {
             Key.DirectionUp -> { moveRows(-1); return true }
             Key.DirectionDown -> { moveRows(1); return true }
         }
-        if (primary) when (e.key) {
+        // Not with Alt: on Windows that is also AltGr with a key that types nothing, such as X on a German keyboard.
+        if (primary && !alt) when (e.key) {
             Key.Z -> return if (shift) redo() else undo()
             Key.Y -> return redo()
             Key.A -> { selectAll(); return true }
             Key.C -> { copy(); return true }
             Key.X -> { cut(); return true }
             Key.V -> { paste(); return true }
+        }
+        if (primary) when (e.key) {
             Key.DirectionUp -> { moveTo(0, if (shift) view.extentColumn else view.column, shift); return true }
             Key.DirectionDown -> { moveTo(if (shift) table.rowCount - 1 else lastLine, if (shift) view.extentColumn else view.column, shift); return true }
             Key.DirectionLeft -> { moveTo(if (shift) view.extentRow else view.row, 0, shift); return true }

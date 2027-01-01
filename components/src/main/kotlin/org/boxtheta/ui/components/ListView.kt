@@ -42,7 +42,6 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isAltPressed
 import androidx.compose.ui.input.key.isCtrlPressed
 import androidx.compose.ui.input.key.isMetaPressed
-import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
@@ -310,6 +309,7 @@ private class ListControl(
         val at = r.focusIndex
         if (at < 0) return false
         if (e.isCtrlPressed || e.isMetaPressed || e.isAltPressed) return false
+        if (e.isContextMenuKey) return openMenuByKey(r, at)
         when (e.key) {
             Key.DirectionDown -> select(r, r.next(at, 1), at, 1)
             Key.DirectionUp -> select(r, r.next(at, -1), at, -1)
@@ -319,8 +319,6 @@ private class ListControl(
             Key.PageUp -> select(r, r.pageFrom(at, -1), at, -1)
             Key.Spacebar -> select(r, at, at, 0)
             Key.Enter, Key.NumPadEnter -> (r.onActivate ?: return false).invoke(at)
-            Key.Menu -> return openMenuByKey(r, at)
-            Key.F10 -> return e.isShiftPressed && openMenuByKey(r, at)
             else -> return false
         }
         return true

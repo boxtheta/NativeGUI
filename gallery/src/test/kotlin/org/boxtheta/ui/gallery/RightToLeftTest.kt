@@ -49,6 +49,7 @@ private val notMirrored: List<NotMirrored> = listOf(
     inside("bt-readout-value", "bt-slider-value", why = "72 °C: the unit follows its number to the right"),
     inside("bt-kbd-seq", why = "Ctrl+S is read from left to right"),
     placeOf("bt-code-line", why = "code runs from left to right, its line numbers at the left"),
+    inside("bt-chart", why = "the axes of a chart run from left to right, as a curve in a book does; its title, names and buttons are mirrored"),
     inside("bt-term-screen", why = "the screen of a terminal is a grid that begins at the left"),
     inside("bt-osk-numeric", "bt-osk-text", why = "7 8 9 and Q W E stand in this order on every keyboard"),
     // Marks that are the same everywhere.

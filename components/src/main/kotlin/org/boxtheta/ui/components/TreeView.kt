@@ -57,7 +57,6 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -487,7 +486,7 @@ public fun TreeView(
             e.key == outwards -> if (isOpen(n, expanded, loaded)) close(n) else if (r.parent != null) pick(r.parent)
             e.key == Key.Enter || e.key == Key.NumPadEnter -> onActivate?.invoke(n.id)
             e.key == Key.F2 && onRename != null && !n.disabled -> renaming = n.id
-            (e.key == Key.Menu || (e.key == Key.F10 && e.isShiftPressed)) && onContextMenu != null ->
+            e.isContextMenuKey && onContextMenu != null ->
                 rowCornerInWindow(n.id)?.let { onContextMenu(n.id, it) }
             TypeAhead.typeAheadChar(e) != null -> {
                 val j = typeAhead.onKey(e, flat.rows.map { it.node.label }, i) { !flat.rows[it].node.disabled }

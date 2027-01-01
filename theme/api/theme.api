@@ -42,7 +42,7 @@ public final class org/boxtheta/ui/theme/BtColorTokens {
 
 public final class org/boxtheta/ui/theme/BtColors {
 	public static final field $stable I
-	public synthetic fun <init> (Ljava/lang/String;JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getAnsiBlack-0d7_KjU ()J
 	public final fun getAnsiBlue-0d7_KjU ()J
 	public final fun getAnsiBrightBlack-0d7_KjU ()J
@@ -72,6 +72,10 @@ public final class org/boxtheta/ui/theme/BtColors {
 	public final fun getOnFault-0d7_KjU ()J
 	public final fun getOnSignal-0d7_KjU ()J
 	public final fun getOverlayScrim-0d7_KjU ()J
+	public final fun getSeries1-0d7_KjU ()J
+	public final fun getSeries2-0d7_KjU ()J
+	public final fun getSeries3-0d7_KjU ()J
+	public final fun getSeries4-0d7_KjU ()J
 	public final fun getSignal-0d7_KjU ()J
 	public final fun getSignalSoft-0d7_KjU ()J
 	public final fun getSignalStrong-0d7_KjU ()J

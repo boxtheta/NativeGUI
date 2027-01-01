@@ -2,6 +2,7 @@ package org.boxtheta.ui.components
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -47,14 +48,14 @@ class ContextMenuWindowTest {
         MenuItem.Action("delete", "Delete", danger = true),
     )
 
-    private fun open(): WindowTestHarness {
+    private fun open(inside: @Composable () -> Unit = {}): WindowTestHarness {
         assumeFalse("needs a display", GraphicsEnvironment.isHeadless())
         val h = WindowTestHarness().also { harness = it }
         // The custom frame: the canvas is the whole window, so window bounds and canvas bounds agree.
         h.start {
             TestBtWindow(h, size = DpSize(640.dp, 420.dp), title = "Context menu test", decoration = BtWindowDecoration.Custom) {
                 ContextMenu(items, Modifier.fillMaxSize(), onSelect = { selected += it }, label = "Actions", onClose = { closes.incrementAndGet() }) {
-                    Box(Modifier.fillMaxSize())
+                    Box(Modifier.fillMaxSize()) { inside() }
                 }
             }
         }
@@ -124,6 +125,15 @@ class ContextMenuWindowTest {
         h.key(KeyEvent.VK_ENTER)
         assertTrue(h.eventually { selected.toList() == listOf("deep2") }, "Enter chose Deep two: $selected")
         assertTrue(h.eventually { h.find("Actions") == null }, "the whole menu closed")
+    }
+
+    @Test fun theMenuKeyOpensItWhereTheFocusIs() {
+        val h = open { Button("Inside", {}) }
+        h.key(KeyEvent.VK_TAB)
+        h.key(KeyEvent.VK_CONTEXT_MENU)
+        list(h)
+        h.key(KeyEvent.VK_ENTER)
+        assertTrue(h.eventually { selected.toList() == listOf("cut") }, "the first item has the focus: $selected")
     }
 
     @Test fun nearTheRightAndBottomEdgesTheListAndSubmenusStayInside() {

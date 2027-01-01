@@ -169,7 +169,8 @@ internal class HexController(val view: HexEditorView) {
         }
         if (e.key == Key.MoveHome && (e.isCtrlPressed || e.isMetaPressed)) { move(0, shift); return true }
         if (e.key == Key.MoveEnd && (e.isCtrlPressed || e.isMetaPressed)) { move(maxCursor, shift); return true }
-        if (primary) {
+        // Not with Alt: on Windows that is also AltGr with a key that types nothing, such as X on a German keyboard.
+        if (primary && !e.isAltPressed) {
             when (e.key) {
                 Key.Z -> if (shift) redo() else undo()
                 Key.Y -> redo()
@@ -186,7 +187,7 @@ internal class HexController(val view: HexEditorView) {
             return true
         }
         if (typing) return typed(e)
-        if (e.isCtrlPressed && e.key == Key.Y) { redo(); return true }
+        if (e.isCtrlPressed && !e.isAltPressed && e.key == Key.Y) { redo(); return true }
         if (e.isCtrlPressed || e.isMetaPressed || e.isAltPressed) return false
         when (e.key) {
             Key.DirectionLeft -> move(c - 1, shift)

@@ -1,0 +1,72 @@
+{
+  "charts": {
+    "label": "Chart",
+    "@label": "The accessible name of a chart when the application gives none.",
+    "noData": "No data",
+    "@noData": "Stands in a chart that has nothing to show.",
+    "notRead": "Not read",
+    "@notRead": "Stands over a part of a chart whose values could not be read.",
+    "working": "{percent} done",
+    "@working": "Stands over the part of a chart that is still being worked out. {percent} is a number with its percent sign: 42 %.",
+    "percent": "{n} %",
+    "@percent": "A number in percent, written the way the language does.",
+    "measured": "{value} {unit}",
+    "@measured": "A value with its unit: 3,000 rpm.",
+    "place": "{title} {value}",
+    "@place": "In the box at the pointer: what an axis is of, and the value on it: Engine speed 3,000 rpm.",
+    "comma": ", ",
+    "@comma": "Between the parts of a list, with its space: 800 rpm, 24.0°.",
+    "sentences": ". ",
+    "@sentences": "Between two sentences that a screen reader reads out, with its space.",
+    "thousand": "{n}K",
+    "@thousand": "A short form for thousands on an axis: 100K.",
+    "million": "{n}M",
+    "@million": "A short form for millions on an axis: 10M.",
+    "billion": "{n}B",
+    "@billion": "A short form for thousands of millions on an axis: 2B.",
+    "range": "{from} – {to}",
+    "@range": "From one value to another, both included in the words around it: 0x1000 – 0x1FFF.",
+    "between": "from {low} to {high}",
+    "@between": "In the box at the pointer: the lowest and the highest of the values that share one column of pixels.",
+    "titled": "{title}, {unit}",
+    "@titled": "The title of a chart or of an axis with its unit: Engine speed, rpm.",
+    "counts": {
+      "findings": {
+        "one": "{n} finding",
+        "other": "{n} findings"
+      },
+      "times": {
+        "one": "{n} time",
+        "other": "{n} times"
+      }
+    },
+    "share": "{percent} of all",
+    "@share": "In the box at a bar: what part of everything counted it is. {percent} has its percent sign.",
+    "spoken": {
+      "extent": "{from} to {to}",
+      "@extent": "Read by a screen reader: where the chart's axis begins and ends.",
+      "series": "{name}: {low} to {high}",
+      "@series": "Read by a screen reader: a line's name with its lowest and its highest value.",
+      "value": "{name} {value}",
+      "@value": "Read by a screen reader: a line's name and its value at the marker.",
+      "noValue": "{name}: no value",
+      "at": "{place}: {values}",
+      "@at": "Read by a screen reader when the marker rests: its place, then the values there.",
+      "range": "Range {from} to {to}",
+      "@range": "Read by a screen reader when a range was chosen.",
+      "rangeCleared": "Range cleared",
+      "choiceCleared": "Nothing selected",
+      "@choiceCleared": "Read by a screen reader when the choice of a bar, of several or of a cell was taken back.",
+      "visible": "Showing {from} to {to}",
+      "@visible": "Read by a screen reader after zooming.",
+      "finding": "{name}, {place}",
+      "@finding": "Read by a screen reader: the finding the marker went to and its place.",
+      "highest": "Highest: {place}",
+      "@highest": "Read by a screen reader: the highest bar or cell of a chart, by its name and its value.",
+      "selected": "Selected: {what}",
+      "@selected": "Read by a screen reader: the bars that are chosen, and what they come to.",
+      "noFinding": "No further finding",
+      "emptyCell": "no value"
+    }
+  }
+}

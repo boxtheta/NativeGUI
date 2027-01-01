@@ -7,16 +7,18 @@ dependencies {
     implementation(project(":terminal"))
     implementation(project(":graph"))
     implementation(project(":editors"))
+    implementation(project(":charts"))
     implementation(project(":testkit"))
 }
 
-// The pages that need the editors module and those that need the graph module live in source folders of their own,
-// src/editors/kotlin and src/graph/kotlin, because the kiosk gallery (kiosk/) compiles src/main/kotlin without
-// those modules. So do the pages of components that open windows of their own (src/multiwindow/kotlin: Dock), which
+// The pages that need the editors, the graph or the charts module live in source folders of their own,
+// src/editors/kotlin, src/graph/kotlin and src/charts/kotlin, because the kiosk gallery (kiosk/) compiles
+// src/main/kotlin without those modules. So do the pages of components that open windows of their own (src/multiwindow/kotlin: Dock), which
 // the kiosk, one window, leaves out.
 kotlin.sourceSets.named("main") {
     kotlin.srcDir("src/editors/kotlin")
     kotlin.srcDir("src/graph/kotlin")
+    kotlin.srcDir("src/charts/kotlin")
     kotlin.srcDir("src/multiwindow/kotlin")
 }
 

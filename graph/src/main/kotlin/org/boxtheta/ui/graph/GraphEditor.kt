@@ -285,7 +285,8 @@ private fun GraphEditorImpl(
             }
             .onKeyEvent { ctl.onKey(it) }
             .focusable(enabled, canvasSource)
-            .then(if (edgeCursor != null) Modifier.pointerHoverIcon(edgeCursor) else Modifier)
+            // Always there: when it goes while a button is held, Compose takes the press from everything after it.
+            .pointerHoverIcon(edgeCursor ?: PointerIcon.Default)
             .pointerInput(ctl, enabled) {
                 if (!enabled) return@pointerInput
                 awaitPointerEventScope {

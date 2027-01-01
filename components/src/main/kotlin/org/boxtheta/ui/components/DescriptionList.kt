@@ -34,7 +34,6 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isAltPressed
 import androidx.compose.ui.input.key.isCtrlPressed
 import androidx.compose.ui.input.key.isMetaPressed
-import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
@@ -300,8 +299,7 @@ private fun Modifier.copyableRow(copying: DescriptionCopying, item: DescriptionI
             copying.copy(item)
             return true
         }
-        if (e.isCtrlPressed || e.isMetaPressed || e.isAltPressed) return false
-        if (e.key != Key.Menu && (e.key != Key.F10 || !e.isShiftPressed)) return false
+        if (e.isCtrlPressed || e.isMetaPressed || e.isAltPressed || !e.isContextMenuKey) return false
         val row = place[0]?.takeIf { it.isAttached } ?: return false
         openMenu(row.startEdgeInWindow(row.size.height.toFloat(), layout))
         return true

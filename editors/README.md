@@ -54,7 +54,7 @@ Bytes per row: Auto is 16 when the width holds 16 (with the scrollbar), else 8, 
 
 ## Keyboard
 
-The editor is one Tab stop.
+The editor is one Tab stop. With Alt held too (Option on macOS), a letter with Cmd or Ctrl is no shortcut: the key goes on to the parent. Windows reports AltGr so.
 
 | Key | Does |
 | --- | --- |
@@ -154,7 +154,7 @@ The grid grows with its rows up to `maxVisibleRows`, then scrolls both ways with
 
 ## Keyboard
 
-The grid is one Tab stop: when no cell is edited, Tab and Shift + Tab leave the grid.
+The grid is one Tab stop: when no cell is edited, Tab and Shift + Tab leave the grid. With Alt held too (Option on macOS), a letter with Cmd or Ctrl is no shortcut: the key goes on to the parent. Windows reports AltGr so.
 
 | Key | Does |
 | --- | --- |

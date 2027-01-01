@@ -48,6 +48,7 @@ import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.rightClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.test.withKeyDown
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.LayoutDirection
@@ -55,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import org.boxtheta.ui.components.SplitPaneOrientation.Horizontal
 import org.boxtheta.ui.components.SplitPaneOrientation.Vertical
 import org.boxtheta.ui.testkit.BtRenderer
+import org.boxtheta.ui.testkit.MenuKey
 import org.boxtheta.ui.testkit.setBtContent
 import org.boxtheta.ui.theme.BtText
 import kotlin.test.Test
@@ -232,7 +234,7 @@ class DockLayoutTest {
         val state = DockState(ide())
         host(state)
         tab("Explorer").performClick()
-        keys(tab("Explorer"), Key.Menu)
+        keys(tab("Explorer"), MenuKey)
         onNode(hasText("Move to Bottom") and hasClickAction()).performClick()
         waitForIdle()
         assertEquals("V[H[V[editor|log,terminal]|properties]|explorer]", state.shape())
@@ -715,10 +717,24 @@ class DockLayoutTest {
         host(DockState(dockLayout { stack("file", "log") }), listOf(file(title), panel("log")))
         assertEquals(240f, bounds(tab(title)).width / density.density, 0.5f)
         restOn(tab(title))
-        // Longer than a line of the tooltip, so it stands on two lines of the greatest width.
+        // Longer than a line of the tooltip, so it stands on lines of the greatest width. How many it takes, and how high they
+        // are, is up to the font that the machine has for these letters.
         val b = bounds(tooltip(title))
         assertEquals(240f, b.width / density.density, 0.5f)
-        assertEquals(32f, b.height / density.density, 4f) // the fallback font's lines can be a pixel or two taller
+        val layouts = mutableListOf<TextLayoutResult>()
+        tooltip(title).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        val text = layouts.single()
+        val lines = 0 until text.lineCount
+        fun width(line: Int) = text.getLineRight(line) - text.getLineLeft(line)
+        val said = lines.joinToString { "${text.getLineStart(it)} to ${text.getLineEnd(it)}: ${text.getLineLeft(it)}..${text.getLineRight(it)}" }
+        assertTrue(text.lineCount > 1, said)
+        assertEquals(title.length, text.getLineEnd(lines.last), said)
+        assertFalse(text.hasVisualOverflow || lines.any(text::isLineEllipsized), said)
+        // Each line stands inside the bubble and is filled (it and the next would not fit on one), and all of them make its height.
+        val space = text.getBoundingBox(title.indexOf(' ')).width
+        for (i in lines) assertTrue(text.getLineLeft(i) >= -0.5f && text.getLineRight(i) <= b.width + 0.5f, said)
+        for (i in lines.drop(1)) assertTrue(width(i - 1) + space + width(i) > b.width, said)
+        assertEquals(text.getLineBottom(lines.last), b.height, 1f, said)
     }
 
     @Test fun aLineBreakInATitleIsASpaceInTheTab() = runComposeUiTest {

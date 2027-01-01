@@ -45,6 +45,7 @@ import org.jetbrains.skia.Image
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalTestApi::class)
@@ -211,6 +212,23 @@ class TextFieldTest {
         dst.performKeyInput { withKeyDown(shortcut) { pressKey(Key.V) } }
         waitForIdle()
         dst.assertTextEquals("450")
+    }
+
+    /** The field is Compose's, which compares the modifiers as a whole. With Alt it is another key, as AltGr gives it on Windows. */
+    @Test fun altWithTheShortcutKeyIsNoShortcut() = runComposeUiTest {
+        val clipboard = MemoryClipboard()
+        setBtContent {
+            CompositionLocalProvider(LocalClipboard provides clipboard) { TextField("Target clock", Modifier.testTag("f"), defaultValue = "450") }
+        }
+        val f = input("f")
+        f.requestFocus()
+        f.performTextInputSelection(TextRange(0, 3))
+        for (key in listOf(Key.C, Key.X)) {
+            f.performKeyInput { withKeyDown(shortcut) { withKeyDown(Key.AltLeft) { pressKey(key) } } }
+            waitForIdle()
+            f.assertTextEquals("450")
+            assertNull(clipboard.entry)
+        }
     }
 
     @Test fun errorIsExposedAndShownWithItsPrefix() = runComposeUiTest {

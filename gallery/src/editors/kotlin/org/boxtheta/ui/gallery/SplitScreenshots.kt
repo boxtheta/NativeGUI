@@ -77,14 +77,14 @@ private val PanelMargin = Margin - BtSpace.space4
  */
 internal class SplitScene(val name: String, val widthDp: Int, val content: @Composable () -> Unit)
 
-/** The GraphEditor scene comes last, from src/graph/kotlin GraphPages.kt. */
+/** GraphEditor and the charts come last, from src/graph/kotlin GraphPages.kt and src/charts/kotlin ChartsPages.kt. */
 private val scenes = listOf(
     SplitScene("Window", 960) { WindowSplit() },
     SplitScene("OnScreenKeyboard", 960) { TextKeyboardSplit() },
     SplitScene("OnScreenKeyboard-numeric", 392) { NumericKeypadSplit() },
     SplitScene("HexEditor", 1016) { HexEditorSplit() },
     SplitScene("TableEditor", 960) { TableEditorSplit() },
-) + graphSplitScenes
+) + graphSplitScenes + chartsSplitScenes
 
 /**
  * Renders the desktop-only components headless in the light and the dark theme at 2x and writes each pair, joined

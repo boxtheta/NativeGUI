@@ -45,6 +45,7 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.test.withKeyDown
 import androidx.compose.ui.unit.dp
 import org.boxtheta.ui.testkit.BtRenderer
+import org.boxtheta.ui.testkit.MenuKey
 import org.boxtheta.ui.testkit.setBtContent
 import org.boxtheta.ui.theme.BtColorTokens
 import kotlin.test.Test
@@ -190,6 +191,12 @@ class DataTableMultiSelectTest {
         assertEquals(listOf("bravo"), selected())
         body().keys(Key.A, mods = listOf(Key.MetaLeft)); waitForIdle()
         assertEquals(6, selected().size)
+        // With Alt neither does: AltGr+A on Windows is Ctrl+Alt+A.
+        body().keys(Key.DirectionDown); waitForIdle()
+        for (command in listOf(Key.CtrlLeft, Key.MetaLeft)) {
+            body().keys(Key.A, mods = listOf(command, Key.AltLeft)); waitForIdle()
+            assertEquals(1, selected().size)
+        }
     }
 
     @Test fun escIsLeftToTheParentAndEnterActivatesTheLead() = runComposeUiTest {
@@ -234,7 +241,7 @@ class DataTableMultiSelectTest {
         assertEquals(listOf<Any>("c", "f"), seen.menus)
         // The menu key: the lead's menu, inside the selection.
         body().keys(Key.DirectionUp, mods = listOf(Key.ShiftLeft)); waitForIdle()
-        body().keys(Key.Menu); waitForIdle()
+        body().keys(MenuKey); waitForIdle()
         assertEquals(listOf("echo", "foxtrot"), selected())
         assertEquals(listOf<Any>("c", "f", "e"), seen.menus)
     }

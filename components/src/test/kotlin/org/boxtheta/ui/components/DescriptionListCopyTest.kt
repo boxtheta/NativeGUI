@@ -57,6 +57,7 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.test.withKeyDown
 import androidx.compose.ui.unit.dp
 import org.boxtheta.ui.testkit.BtRenderer
+import org.boxtheta.ui.testkit.MenuKey
 import org.boxtheta.ui.testkit.setBtContent
 import org.boxtheta.ui.theme.BtColorTokens
 import org.boxtheta.ui.theme.BtPlatform
@@ -211,9 +212,9 @@ class DescriptionListCopyTest {
         row("Checksum").assertIsFocused()
         left.clear()
         press(Key.C, primary)
-        press(Key.Menu)
+        press(MenuKey)
         press(Key.F10, Key.ShiftLeft)
-        assertEquals(listOf(Key.C, Key.Menu, Key.F10), left.filter { it != primary && it != Key.ShiftLeft })
+        assertEquals(listOf(Key.C, MenuKey, Key.F10), left.filter { it != primary && it != Key.ShiftLeft })
         row("Checksum").performMouseInput { rightClick() }
         waitForIdle()
         copyItem().assertDoesNotExist()
@@ -236,7 +237,7 @@ class DescriptionListCopyTest {
         row("Path").requestFocus()
         press(Key.DirectionDown)
         val r = row("Size").getBoundsInRoot()
-        press(Key.Menu)
+        press(MenuKey)
         copyItem().assertIsFocused()
         val m = menu("Size").getBoundsInRoot()
         assertEquals(r.left.value, m.left.value, 0.5f)
@@ -320,7 +321,7 @@ class DescriptionListCopyTest {
         press(Key.DirectionUp)
         assertEquals(l.surface, under("Size"))
         assertEquals(l.signal, under("Path"))
-        press(Key.Menu)
+        press(MenuKey)
         copyItem().assertIsFocused()
         assertEquals(l.signal, under("Path"))
     }

@@ -29,6 +29,7 @@ import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import org.boxtheta.ui.testkit.BtRenderer
+import org.boxtheta.ui.testkit.MenuKey
 import org.boxtheta.ui.testkit.setBtContent
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -70,7 +71,7 @@ class MenuSubmenuTest {
     private fun SemanticsNodeInteraction.press(a: Key, b: Key? = null) = performKeyInput { listOfNotNull(a, b).forEach { pressKey(it) } }
     private fun ComposeUiTest.open() {
         onNode(hasTestTag("region")).requestFocus()
-        onNode(hasTestTag("region")).press(Key.Menu)
+        onNode(hasTestTag("region")).press(MenuKey)
         waitForIdle()
     }
 

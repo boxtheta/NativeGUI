@@ -31,6 +31,7 @@ import androidx.compose.ui.test.rightClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.test.withKeyDown
 import androidx.compose.ui.unit.dp
+import org.boxtheta.ui.testkit.MenuKey
 import org.boxtheta.ui.testkit.setBtContent
 import org.boxtheta.ui.theme.BtPlatform
 import kotlin.test.Test
@@ -134,14 +135,14 @@ class DataTableSelectionCauseTest {
         table()
         assertEquals(listOf("ContextMenu c", "menu c"), rightClick("c"))
         assertEquals(listOf("menu c"), rightClick("c"), "it is selected already")
-        assertEquals(listOf("menu c"), press(Key.Menu))
+        assertEquals(listOf("menu c"), press(MenuKey))
         assertEquals(listOf("menu c"), press(Key.F10, Key.ShiftLeft))
     }
 
     @Test fun theMenuKeyWithNothingSelectedSelectsTheFocusedRowForItsMenu() = runComposeUiTest {
         table()
         body().requestFocus()
-        assertEquals(listOf("ContextMenu a", "menu a"), press(Key.Menu))
+        assertEquals(listOf("ContextMenu a", "menu a"), press(MenuKey))
         assertEquals(listOf("a"), selected())
     }
 

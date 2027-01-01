@@ -50,8 +50,8 @@ class TokensTest {
             assertEquals(c.tableZebraB, c.entries.toMap()["table-zebra-b"])
             assertEquals(c.surfaceSunken, c.entries.toMap()["surface-sunken"])
         }
-        // The supplement no longer carries colours, so there is no colour warning.
-        assertTrue(BtTokensInfo.warnings.none { "is not in tokens.json" in it || "table-zebra" in it }, BtTokensInfo.warnings.toString())
+        // Of colours, the supplement has only the series of the charts, each with its warning.
+        assertEquals((1..4).map { "series-$it" }, BtTokensInfo.warnings.filter { "is not in tokens.json" in it }.map { it.substringAfter("'").substringBefore("'") })
     }
 
     @Test fun everyTextStyleIsGenerated() {

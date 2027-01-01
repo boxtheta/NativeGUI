@@ -1,0 +1,50 @@
+{
+  "charts": {
+    "label": "Wykres",
+    "noData": "Brak danych",
+    "notRead": "Nie odczytano",
+    "working": "Gotowe: {percent}",
+    "percent": "{n}%",
+    "measured": "{value} {unit}",
+    "place": "{title} {value}",
+    "comma": ", ",
+    "sentences": ". ",
+    "thousand": "{n} tys.",
+    "million": "{n} mln",
+    "billion": "{n} mld",
+    "range": "{from} – {to}",
+    "between": "od {low} do {high}",
+    "titled": "{title}, {unit}",
+    "counts": {
+      "findings": {
+        "one": "{n} znalezisko",
+        "few": "{n} znaleziska",
+        "many": "{n} znalezisk",
+        "other": "{n} znaleziska"
+      },
+      "times": {
+        "one": "{n} raz",
+        "few": "{n} razy",
+        "many": "{n} razy",
+        "other": "{n} razu"
+      }
+    },
+    "share": "{percent} całości",
+    "spoken": {
+      "extent": "od {from} do {to}",
+      "series": "{name}: od {low} do {high}",
+      "value": "{name} {value}",
+      "noValue": "{name}: brak wartości",
+      "at": "{place}: {values}",
+      "range": "Zakres od {from} do {to}",
+      "rangeCleared": "Zakres usunięty",
+      "choiceCleared": "Nic nie wybrano",
+      "visible": "Widok od {from} do {to}",
+      "finding": "{name}, {place}",
+      "highest": "Najwyżej: {place}",
+      "selected": "Wybrane: {what}",
+      "noFinding": "Nie ma dalszych znalezisk",
+      "emptyCell": "brak wartości"
+    }
+  }
+}

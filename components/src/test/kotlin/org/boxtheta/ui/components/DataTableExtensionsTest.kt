@@ -46,6 +46,7 @@ import androidx.compose.ui.test.withKeyDown
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import org.boxtheta.ui.testkit.BtRenderer
+import org.boxtheta.ui.testkit.MenuKey
 import org.boxtheta.ui.testkit.renderAtDensities
 import org.boxtheta.ui.testkit.setBtContent
 import org.boxtheta.ui.theme.BtColorTokens
@@ -154,7 +155,7 @@ class DataTableExtensionsTest {
         table(ev)
         body().requestFocus()
         // Nothing selected: the focused row is the first, which is selected before the menu.
-        body().performKeyInput { pressKey(Key.Menu) }
+        body().performKeyInput { pressKey(MenuKey) }
         waitForIdle()
         assertEquals(listOf("select a", "menu a"), ev.log)
         val a = row("Name: (Default)").fetchSemanticsNode().boundsInWindow
@@ -176,7 +177,7 @@ class DataTableExtensionsTest {
             }
         }
         body().requestFocus()
-        body().performKeyInput { pressKey(Key.Menu) }
+        body().performKeyInput { pressKey(MenuKey) }
         waitForIdle()
         assertEquals(1, seen)
     }
@@ -248,7 +249,7 @@ class DataTableExtensionsTest {
         waitForIdle()
         assertEquals(listOf("empty"), ev.log)
         body().requestFocus()
-        body().performKeyInput { pressKey(Key.Menu) }
+        body().performKeyInput { pressKey(MenuKey) }
         waitForIdle()
         assertEquals(listOf("empty", "empty"), ev.log)
         val table = onNodeWithTag("t").fetchSemanticsNode().boundsInWindow
@@ -347,6 +348,6 @@ class DataTableExtensionsTest {
 }
 
 private fun Modifier.onKeyEventCounter(onKey: () -> Unit): Modifier = onKeyEvent { e ->
-    if (e.type == KeyEventType.KeyDown && e.key == Key.Menu) onKey()
+    if (e.type == KeyEventType.KeyDown && e.key == MenuKey) onKey()
     false
 }

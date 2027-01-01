@@ -25,7 +25,6 @@ import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.key.utf16CodePoint
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerEvent
 import androidx.compose.ui.input.pointer.PointerEventType
@@ -45,10 +44,10 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import org.boxtheta.ui.components.isContextMenuKey
 import org.boxtheta.ui.theme.BtPlatform
 import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.StringSelection
-import java.awt.event.KeyEvent.CHAR_UNDEFINED
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -135,7 +134,6 @@ internal class GraphController(
     var density: Float = 1f
     var focusManager: FocusManager? = null
     var onMac = BtPlatform.isMac
-    var onWindows = System.getProperty("os.name").startsWith("Windows")
     var snapToGrid: Boolean = true
     var onUndo: (() -> Boolean)? = null
     var onRedo: (() -> Boolean)? = null
@@ -869,10 +867,6 @@ internal class GraphController(
 
     private fun isPrimary(e: KeyEvent): Boolean = if (onMac) e.isMetaPressed else e.isCtrlPressed
 
-    /** Windows reports AltGr as Ctrl with Alt. What types a sign with them (ź is AltGr+X on a Polish keyboard) is no shortcut. */
-    private fun typesWithAltGr(e: KeyEvent): Boolean = onWindows && e.isCtrlPressed && e.isAltPressed &&
-        e.utf16CodePoint.let { it != CHAR_UNDEFINED.code && !Character.isISOControl(it) }
-
     private fun direction(key: Key): Pair<Int, Int>? = when (key) {
         Key.DirectionLeft -> -1 to 0
         Key.DirectionRight -> 1 to 0
@@ -901,8 +895,10 @@ internal class GraphController(
 
     /** Commands that work wherever the cursor is (shortcuts with the primary modifier, and a few letters). */
     private fun commandKey(e: KeyEvent): Boolean {
-        if (typesWithAltGr(e)) return false
         val primary = isPrimary(e)
+        // Not with Alt: Windows reports AltGr as Ctrl with Alt, whether the key types a sign with it (ź is AltGr+X on a Polish
+        // keyboard) or nothing (X on a German one).
+        if (e.isAltPressed && (primary || e.isCtrlPressed)) return false
         when {
             primary && e.key == Key.Z -> if (e.isShiftPressed) redo() else undo()
             (primary || e.isCtrlPressed) && e.key == Key.Y -> redo()
@@ -913,7 +909,7 @@ internal class GraphController(
             primary && e.key == Key.G -> frameSelection()
             primary && e.key == Key.A -> selectAll()
             primary -> return false
-            e.key == Key.Menu || (e.key == Key.F10 && e.isShiftPressed) -> contextKey()
+            e.isContextMenuKey -> contextKey()
             e.key == Key.A && e.isShiftPressed && !e.isAltPressed -> openAddMenu(
                 focusNode?.let { graph.node(it) }?.let { geometry.nodeBounds(it).topRight + Offset(GraphEditorSpec.GridStep.value * 2, 0f) }
                     ?: viewport.visibleWorld.center,
@@ -968,6 +964,7 @@ internal class GraphController(
                 selection.clear()
                 announcement = Texts.graph.announce.selectionCleared
             }
+            isPrimary(e) && e.isAltPressed -> return false // AltGr with 0 types a } on a German keyboard
             e.key == Key.Equals || e.key == Key.Plus || e.key == Key.NumPadAdd -> zoomIn()
             e.key == Key.Minus || e.key == Key.NumPadSubtract -> zoomOut()
             e.key == Key.Zero || e.key == Key.NumPad0 -> zoomKey(null)

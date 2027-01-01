@@ -14,7 +14,32 @@
       "reason": "bundle.css .bt-readout-value and the reference harness set tabular-nums on data-lg"
     }
   },
-  "colors": {},
+  "colors": {
+    "series-1": {
+      "light": "#1C46D6",
+      "dark": "#7D9BFF",
+      "usage": "First series of a chart; the value of signal",
+      "reason": "the design system has no colours for several series side by side, and signal, caution and the terminal's colours fail as such a set"
+    },
+    "series-2": {
+      "light": "#A65E00",
+      "dark": "#CF8A1E",
+      "usage": "Second series of a chart",
+      "reason": "the design system has no colours for several series side by side, and signal, caution and the terminal's colours fail as such a set"
+    },
+    "series-3": {
+      "light": "#9C1F96",
+      "dark": "#E66ABD",
+      "usage": "Third series of a chart",
+      "reason": "the design system has no colours for several series side by side, and signal, caution and the terminal's colours fail as such a set"
+    },
+    "series-4": {
+      "light": "#0B8F88",
+      "dark": "#249C7C",
+      "usage": "Fourth series of a chart; a fifth is ink-faint",
+      "reason": "the design system has no colours for several series side by side, and signal, caution and the terminal's colours fail as such a set"
+    }
+  },
   "fontFiles": [
     {
       "declared": "fonts/JetBrainsMono-wght].ttf",

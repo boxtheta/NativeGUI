@@ -1045,7 +1045,7 @@ private fun <R> TableBox(
     fun onMultiKey(m: MultiSelect, e: KeyEvent): Boolean {
         if (e.type != KeyEventType.KeyDown || e.isAltPressed) return false
         val primary = e.isCtrlPressed || e.isMetaPressed
-        if (!primary && (e.key == Key.Menu || (e.key == Key.F10 && e.isShiftPressed))) return keyboardMenu()
+        if (!primary && e.isContextMenuKey) return keyboardMenu()
         if (rows.isEmpty()) return false
         val cur = focusIndex.coerceIn(rows.indices)
         val target = when (e.key) {
@@ -1081,7 +1081,7 @@ private fun <R> TableBox(
     fun onBodyKey(e: KeyEvent): Boolean {
         if (multi != null) return onMultiKey(multi, e)
         if (e.type != KeyEventType.KeyDown || e.isCtrlPressed || e.isMetaPressed || e.isAltPressed) return false
-        if (e.key == Key.Menu || (e.key == Key.F10 && e.isShiftPressed)) return keyboardMenu()
+        if (e.isContextMenuKey) return keyboardMenu()
         if (rows.isEmpty()) return false
         val cur = focusIndex.coerceIn(rows.indices)
         fun go(i: Int) = select(i, SelectionCause.Keyboard)

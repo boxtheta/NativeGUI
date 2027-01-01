@@ -27,4 +27,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "NativeGUI"
 
-include(":theme", ":components", ":terminal", ":editors", ":graph", ":testkit", ":gallery")
+include(":theme", ":components", ":terminal", ":editors", ":graph", ":charts", ":testkit", ":gallery")

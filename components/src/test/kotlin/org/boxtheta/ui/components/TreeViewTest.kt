@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import org.boxtheta.ui.components.primitives.TypeAhead
 import org.boxtheta.ui.testkit.BtRenderer
+import org.boxtheta.ui.testkit.MenuKey
 import org.boxtheta.ui.testkit.setBtContent
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.test.Test
@@ -364,7 +365,7 @@ class TreeViewTest {
         val bounds = row("eth0").fetchSemanticsNode().boundsInWindow
         treeNode().requestFocus()
         treeNode().performKeyInput { withKeyDown(Key.ShiftLeft) { pressKey(Key.F10) } }
-        keys(Key.Menu)
+        keys(MenuKey)
         assertEquals(2, ev.menus.size)
         ev.menus.forEach { (id, p) ->
             assertEquals("hw/net/ifaces/eth0", id)

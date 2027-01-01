@@ -33,6 +33,14 @@ class TypedKeysTest {
     private fun primary(system: KeySystem, key: Key, letter: Char, shift: Boolean = false) =
         if (system == KeySystem.Mac) press(key, letter.code, meta = true, shift = shift) else press(key, letter.uppercaseChar() - '@', ctrl = true, shift = shift)
 
+    /**
+     * The command key of [system] with Alt and [key], from which no sign comes. On Windows it is also what AltGr gives with a
+     * key that has no third sign, such as X on a German keyboard: without a character or with Ctrl's control character.
+     */
+    private fun withAlt(system: KeySystem, key: Key, letter: Char, shift: Boolean = false): List<KeyEvent> =
+        if (system == KeySystem.Mac) listOf(press(key, letter.code, meta = true, alt = true, shift = shift))
+        else listOf(none, letter.uppercaseChar() - '@').map { press(key, it, ctrl = true, alt = true, shift = shift) }
+
     private class TableRig(system: KeySystem) {
         val state = TableEditorState(TableFixtures.channels)
         val view get() = state.view
@@ -143,6 +151,35 @@ class TypedKeysTest {
         }
     }
 
+    @Test fun altWithTheCommandKeyAndALetterIsNoShortcutOfTheTable() {
+        fun isTaken(system: KeySystem, e: KeyEvent): Boolean {
+            val t = TableRig(system)
+            // A change to undo and one to do again.
+            for (text in listOf("one", "two")) t.state.apply(TableEdit.SetCells(0, 0, listOf(listOf(text))))
+            t.state.undo()
+            t.ctl.table = t.state.table
+            val used = t.ctl.onKey(e)
+            return used || t.state.table.cell(0, 0) != "one" || t.view.selection != TableRange(0, 0, 0, 0) || t.draft != null || t.view.announcement != ""
+        }
+        val letters = listOf(Key.Z to 'z', Key.Y to 'y', Key.A to 'a', Key.C to 'c', Key.X to 'x', Key.V to 'v')
+        val taken = KeySystem.entries.associateWith { system ->
+            letters.filter { (key, letter) -> listOf(false, true).any { shift -> withAlt(system, key, letter, shift).any { isTaken(system, it) } } }.map { it.second }
+        }
+        assertEquals(KeySystem.entries.associateWith { emptyList() }, taken)
+    }
+
+    @Test fun altWithTheCommandKeyAndZUndoesNothingInATableWithoutColumns() {
+        for (system in KeySystem.entries) {
+            val t = TableRig(system)
+            t.state.apply(TableEdit.RemoveColumns(0, 4))
+            t.ctl.table = t.state.table
+            for (e in withAlt(system, Key.Z, 'z')) assertFalse(t.ctl.onKey(e), "$system")
+            assertEquals(0, t.state.table.columnCount, "$system")
+            assertTrue(t.ctl.onKey(primary(system, Key.Z, 'z')))
+            assertEquals(4, t.state.table.columnCount, "$system: undo without Alt")
+        }
+    }
+
     @Test fun aKeyWithoutACharacterBeginsNoCell() {
         for (system in KeySystem.entries) for (key in listOf(Key.ShiftLeft, Key.CapsLock, Key.F1, Key.CtrlLeft, Key.MetaLeft)) {
             val t = TableRig(system)
@@ -172,6 +209,31 @@ class TypedKeysTest {
             assertContentEquals(ByteArray(8) { it.toByte() }, h.bytes, "$key")
             assertNull(h.view.anchor, "$key selects nothing")
         }
+    }
+
+    @Test fun altWithTheCommandKeyAndALetterIsNoShortcutOfTheHexEditor() {
+        val letters = listOf(
+            Key.Z to 'z', Key.Y to 'y', Key.A to 'a', Key.C to 'c', Key.X to 'x', Key.V to 'v', Key.F to 'f', Key.G to 'g', Key.I to 'i',
+        )
+        fun isTaken(system: KeySystem, column: HexColumn, e: KeyEvent): Boolean {
+            val h = HexRig(system)
+            h.view.column = column
+            for (b in 1..2) h.state.apply(HexEdit.Overwrite(0, HexBytes.of(byteArrayOf(b.toByte()))))
+            h.state.undo()
+            h.ctl.bytes = h.state.bytes
+            val used = h.ctl.onKey(e)
+            return used || h.bytes[0] != 1.toByte() || h.view.anchor != null || h.view.mode != HexMode.Overwrite || h.view.searchBar != null || h.view.announcement != ""
+        }
+        for (column in HexColumn.entries) {
+            val taken = KeySystem.entries.associateWith { system ->
+                letters.filter { (key, letter) ->
+                    listOf(false, true).any { shift -> withAlt(system, key, letter, shift).any { isTaken(system, column, it) } }
+                }.map { it.second }
+            }
+            assertEquals(KeySystem.entries.associateWith { emptyList() }, taken, "$column")
+        }
+        // Ctrl+Y is redo on macOS too, beside Cmd+Y.
+        assertFalse(isTaken(KeySystem.Mac, HexColumn.Hex, press(Key.Y, 0x19, ctrl = true, alt = true)), "Ctrl+Option+Y")
     }
 
     @Test fun shortcutsOfTheHexEditorAreWhatTheyWere() {
